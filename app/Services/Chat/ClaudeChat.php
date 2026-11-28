@@ -9,7 +9,7 @@ class ClaudeChat
 {
     public static function configured(): bool
     {
-        return filled(env('ANTHROPIC_API_KEY')) || filled(env('ANTHROPIC_AUTH_TOKEN'));
+        return filled(config('sparkhouse.chat.api_key')) || filled(config('sparkhouse.chat.auth_token'));
     }
 
     /**
@@ -19,7 +19,8 @@ class ClaudeChat
      */
     public function reply(array $system, array $messages): array
     {
-        $client = new Client();
+        $key = config('sparkhouse.chat.api_key');
+        $client = filled($key) ? new Client(apiKey: $key) : new Client(authToken: config('sparkhouse.chat.auth_token'));
         $message = $client->beta->messages->create(
             model: config('sparkhouse.chat.model'),
             maxTokens: 4000,

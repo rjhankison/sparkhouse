@@ -29,6 +29,9 @@ return [
         'effort' => env('SPARKHOUSE_CHAT_EFFORT', 'low'),
         'daily_limit' => (int) env('SPARKHOUSE_CHAT_DAILY_LIMIT', 40),
         'max_photos' => 4,
+        // Read through config (not env() in code) so it works with config:cache and tests can switch it off.
+        'api_key' => env('ANTHROPIC_API_KEY'),
+        'auth_token' => env('ANTHROPIC_AUTH_TOKEN'),
     ],
 
     'ntfy' => [

@@ -4,15 +4,24 @@ namespace Tests\Feature;
 
 use App\Filament\Pages\Style;
 use App\Filament\Pages\Swipe;
+use App\Filament\Resources\Listings\Pages\ListListings;
+use App\Http\Responses\LoginResponse;
 use App\Models\Listing;
 use App\Models\ListingFeedback;
 use App\Models\User;
 use App\Models\WishlistItem;
+use App\Services\Chat\ClaudeChat;
+use App\Services\Craigslist;
 use App\Services\ListingScorer;
 use App\Services\PreferenceLearner;
 use App\Services\RoomFit;
+use App\Services\SellerMessage;
+use App\Services\TallFit;
+use App\Services\UpgradeAdvisor;
 use Database\Seeders\HomePlanSeeder;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -110,7 +119,7 @@ class SwipeAndFitTest extends TestCase
     public function test_table_decline_asks_why(): void
     {
         $a = $this->listing('sofa', 'Floral sofa');
-        Livewire::test(\App\Filament\Resources\Listings\Pages\ListListings::class)
+        Livewire::test(ListListings::class)
             ->callTableAction('decline', $a, data: ['reasons' => ['wrong_style'], 'note' => 'Not florals']);
         $this->assertSame('dismissed', $a->fresh()->status);
         $this->assertSame('Not florals', ListingFeedback::first()->note);
@@ -135,13 +144,13 @@ class SwipeAndFitTest extends TestCase
         $this->assertSame('later', $bunk->fresh()->status);
         $page->assertSee('All caught up')->call('showTab', 'later')->assertSee('Solid oak Amish bunk bed')->assertSee('Not asked yet');
 
-        $msg = app(\App\Services\SellerMessage::class)->for($bunk->fresh());
+        $msg = app(SellerMessage::class)->for($bunk->fresh());
         $this->assertStringContainsString('Is your solid oak amish bunk bed still available?', $msg);
         $this->assertStringContainsString('a few photos', $msg);
         $this->assertStringContainsString('measurements', $msg);
         $this->assertStringContainsString('weight limit for the top bunk', $msg);
         $this->assertStringContainsString('ladder', $msg);
-        $this->assertSame('+16085550142', app(\App\Services\SellerMessage::class)->phone($bunk));
+        $this->assertSame('+16085550142', app(SellerMessage::class)->phone($bunk));
         $page->assertSee('mail.google.com/mail/?view=cm', false)->assertSee('sms:+16085550142', false);
 
         $page->call('markAsked', $bunk->id)->assertSee('Asked');
@@ -162,12 +171,12 @@ class SwipeAndFitTest extends TestCase
     public function test_phones_land_on_swipe_after_login(): void
     {
         $iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1';
-        $this->assertTrue(\App\Http\Responses\LoginResponse::isPhone($iphone));
-        $this->assertFalse(\App\Http\Responses\LoginResponse::isPhone('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15'));
+        $this->assertTrue(LoginResponse::isPhone($iphone));
+        $this->assertFalse(LoginResponse::isPhone('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15'));
 
-$respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toResponse(\Illuminate\Http\Request::create('/login', 'POST', server: ['HTTP_USER_AGENT' => $ua]))->getTargetUrl();
+        $respond = fn (string $ua) => (new LoginResponse)->toResponse(Request::create('/login', 'POST', server: ['HTTP_USER_AGENT' => $ua]))->getTargetUrl();
         $this->assertSame(Swipe::getUrl(), $respond($iphone));
-        $this->assertSame(rtrim(\Filament\Facades\Filament::getUrl(), '/'), rtrim($respond('Mozilla/5.0 (Macintosh)'), '/'));
+        $this->assertSame(rtrim(Filament::getUrl(), '/'), rtrim($respond('Mozilla/5.0 (Macintosh)'), '/'));
         // A deep link still wins on a phone.
         session()->put('url.intended', url('/listings'));
         $this->assertSame(url('/listings'), $respond($iphone));
@@ -177,7 +186,7 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
     {
         $page = '<img src="https://images.craigslist.org/00a0a_aaa111_600x450.jpg"><a href="https://images.craigslist.org/00a0a_aaa111_50x50c.jpg"></a>'
             .'<script>var imgList = [{"url":"https:\\/\\/images.craigslist.org\\/00b0b_bbb222_1200x900.jpg"},{"url":"https:\\/\\/images.craigslist.org\\/00c0c_ccc333_600x450.jpg"}]</script>';
-        $pics = app(\App\Services\Craigslist::class)->parseImages($page);
+        $pics = app(Craigslist::class)->parseImages($page);
         $this->assertSame([
             'https://images.craigslist.org/00a0a_aaa111_600x450.jpg',
             'https://images.craigslist.org/00b0b_bbb222_600x450.jpg',
@@ -194,7 +203,7 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
 
     public function test_upgrade_score_and_ideas(): void
     {
-        $up = new \App\Services\UpgradeAdvisor;
+        $up = new UpgradeAdvisor;
         $oak = $up->advise('Solid oak dresser, dovetail drawers, some scratches, dated brass pulls', $this->item('kids-dresser'));
         $junk = $up->advise('Particle board dresser, one drawer broken', $this->item('kids-dresser'));
         $this->assertGreaterThanOrEqual(8, $oak['score']);
@@ -209,7 +218,7 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
 
     public function test_tall_fit(): void
     {
-        $tall = new \App\Services\TallFit;
+        $tall = new TallFit;
         $this->assertSame('warn', $tall->check('Cute loveseat', $this->item('sofa'))['status']);
         $this->assertSame('good', $tall->check('Deep seat sofa 90" x 40" x 34"', $this->item('sofa'))['status']);
         $this->assertSame('warn', $tall->check('Sofa 72" x 32"', $this->item('sofa'))['status']);
@@ -234,7 +243,7 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
 
     public function test_sections_load_with_spa_navigation_and_animations(): void
     {
-        $this->assertTrue(\Filament\Facades\Filament::getPanel('admin')->hasSpaMode());
+        $this->assertTrue(Filament::getPanel('admin')->hasSpaMode());
         $this->assertSame('#1d6b52', config('livewire.navigate.progress_bar_color'));
         $html = $this->get(Swipe::getUrl())->assertOk()->getContent();
         $this->assertStringContainsString('window.__shLoading', $html);
@@ -247,7 +256,7 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
 
     public function test_ask_claude_on_a_card(): void
     {
-        $fake = new class extends \App\Services\Chat\ClaudeChat
+        $fake = new class extends ClaudeChat
         {
             public array $calls = [];
 
@@ -258,32 +267,28 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
                 return ['text' => 'Yes. **79" x 42"** takes about 3/5 of the 11\'6" wall.', 'input_tokens' => 100, 'output_tokens' => 20, 'refused' => false];
             }
         };
-        $this->app->instance(\App\Services\Chat\ClaudeChat::class, $fake);
+        $this->app->instance(ClaudeChat::class, $fake);
         $bunk = $this->listing('bunk-bed', 'Crate loft bunk', ['image_url' => 'https://images.craigslist.org/00a_x_600x450.jpg', 'dimensions' => '79 x 42"']);
 
-        putenv('ANTHROPIC_API_KEY=');
+        config(['sparkhouse.chat.api_key' => null, 'sparkhouse.chat.auth_token' => null]);
         Livewire::test(Swipe::class)->set('question', 'Fit?')->call('ask', $bunk->id)->assertSee('ANTHROPIC_API_KEY');
         $this->assertCount(0, $fake->calls);
 
-        putenv('ANTHROPIC_API_KEY=sk-test');
-        try {
-            Livewire::test(Swipe::class)->set('question', 'Will it fit in both kids rooms?')->call('ask', $bunk->id)
-                ->assertSee('Will it fit in both kids rooms?')->assertSee('<strong>79', false)->assertSet('question', '');
-            $call = $fake->calls[0];
-            $this->assertStringContainsString('6\'5"', $call['system'][0]['text']);
-            $this->assertStringContainsString('fractions', $call['system'][0]['text']);
-            $this->assertSame('user', $call['messages'][0]['role']);
-            $this->assertCount(1, $call['messages']);
-            $this->assertSame('image', $call['messages'][0]['content'][0]['type']);
-            $this->assertStringContainsString('Crate loft bunk', $call['messages'][0]['content'][1]['text']);
-            $this->assertSame(2, $bunk->chats()->count());
+        config(['sparkhouse.chat.api_key' => 'sk-test']);
+        Livewire::test(Swipe::class)->set('question', 'Will it fit in both kids rooms?')->call('ask', $bunk->id)
+            ->assertSee('Will it fit in both kids rooms?')->assertSee('<strong>79', false)->assertSet('question', '');
+        $call = $fake->calls[0];
+        $this->assertStringContainsString('6\'5"', $call['system'][0]['text']);
+        $this->assertStringContainsString('fractions', $call['system'][0]['text']);
+        $this->assertSame('user', $call['messages'][0]['role']);
+        $this->assertCount(1, $call['messages']);
+        $this->assertSame('image', $call['messages'][0]['content'][0]['type']);
+        $this->assertStringContainsString('Crate loft bunk', $call['messages'][0]['content'][1]['text']);
+        $this->assertSame(2, $bunk->chats()->count());
 
-            // Follow-ups carry the history; the daily cap stops runaway cost.
-            config(['sparkhouse.chat.daily_limit' => 1]);
-            Livewire::test(Swipe::class)->set('question', 'Weight limit?')->call('ask', $bunk->id)->assertSee("today's limit");
-            $this->assertCount(1, $fake->calls);
-        } finally {
-            putenv('ANTHROPIC_API_KEY');
-        }
+        // Follow-ups carry the history; the daily cap stops runaway cost.
+        config(['sparkhouse.chat.daily_limit' => 1]);
+        Livewire::test(Swipe::class)->set('question', 'Weight limit?')->call('ask', $bunk->id)->assertSee("today's limit");
+        $this->assertCount(1, $fake->calls);
     }
 }
