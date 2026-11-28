@@ -82,6 +82,14 @@ class ListingScoringTest extends TestCase
         $this->assertStringContainsString('too big', implode(' ', $huge['reasons']));
     }
 
+    public function test_design_book_quality_signals_count(): void
+    {
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $r = (new ListingScorer)->score(['title' => 'Sofa', 'price' => 250, 'location' => 'Madison',
+            'body' => '8-way hand-tied springs, kiln-dried hardwood frame'], $this->item('sofa'));
+        $this->assertStringContainsString('8-way hand-tied springs', implode(' ', $r['reasons']));
+    }
+
     public function test_dimension_and_weight_parsing(): void
     {
         $this->assertSame([84, 36, 30], ListingScorer::dimensions('Measures 84"W x 36"D x 30"H'));

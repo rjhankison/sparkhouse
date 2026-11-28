@@ -39,6 +39,22 @@ class ListingScorer
         return [];
     }
 
+    /** Built-in quality words plus any from the imported design book (quality_signals). */
+    public static function qualityWords(): array
+    {
+        static $cache = null;
+        if ($cache !== null && ! app()->runningUnitTests()) {
+            return $cache;
+        }
+        $signals = DesignImporter::design()['quality_signals'] ?? [];
+        $norm = fn (array $w) => array_values(array_unique(array_map('mb_strtolower', $w)));
+
+        return $cache = [
+            'good' => $norm(array_merge(self::QUALITY_GOOD, $signals['positive'] ?? [])),
+            'bad' => $norm(array_merge(self::QUALITY_BAD, $signals['negative'] ?? [])),
+        ];
+    }
+
     private static function hasWord(string $text, string $word): bool
     {
         return (bool) preg_match('/(?<![a-z])'.preg_quote($word, '/').'(?![a-z])/', $text);
@@ -101,8 +117,9 @@ class ListingScorer
         }
 
         if ($item->quality_matters ?? true) {
-            $good = array_values(array_filter(self::QUALITY_GOOD, fn ($w) => self::hasWord($text, $w)));
-            $bad = array_values(array_filter(self::QUALITY_BAD, fn ($w) => self::hasWord($text, $w)));
+            $words = self::qualityWords();
+            $good = array_values(array_filter($words['good'], fn ($w) => self::hasWord($text, $w)));
+            $bad = array_values(array_filter($words['bad'], fn ($w) => self::hasWord($text, $w)));
             if ($good) {
                 $s += min(count($good), 3);
                 $why[] = 'quality: '.implode(', ', array_slice($good, 0, 3));
