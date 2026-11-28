@@ -14,6 +14,7 @@ class ListingPoller
         private Craigslist $craigslist,
         private ListingScorer $scorer,
         private Ntfy $ntfy,
+        private RoomSuggester $suggester,
     ) {}
 
     /**
@@ -70,6 +71,7 @@ class ListingPoller
                         if ($r['score'] !== null && $this->isRepost($item->id, $L)) {
                             $r = ['score' => null, 'reasons' => ['repost of a listing already seen'], 'weight' => null];
                         }
+                        $suggestion = $r['score'] !== null ? $this->suggester->suggest($L, $item) : ['room' => null, 'text' => null];
                         $listing = new Listing([
                             'wishlist_item_id' => $item->id,
                             'source' => 'craigslist',
@@ -83,6 +85,8 @@ class ListingPoller
                             'reasons' => $r['reasons'],
                             'weight_limit_lbs' => $r['weight'],
                             'dimensions' => $r['dimensions'] ?? null,
+                            'suggested_room' => $suggestion['room'],
+                            'suggestion' => $suggestion['text'],
                             'status' => $r['score'] === null ? 'rejected' : 'new',
                             'first_seen_at' => now(),
                             'last_seen_at' => now(),
@@ -129,7 +133,7 @@ class ListingPoller
         }
 
         if ($firstRun && $hits->isNotEmpty()) {
-            $top = $hits->take(5)->map(fn ($h) => "- {$h->title} ({$h->priceLabel()})")->implode("\n");
+            $top = $hits->take(5)->map(fn ($h) => "- {$h->title} ({$h->priceLabel()})".($h->suggested_room ? " for the {$h->suggested_room}" : ''))->implode("\n");
             $this->ntfy->send("Sparkhouse alerts are live: {$hits->count()} matches to start", $top."\nOpen Sparkhouse for the full list.", tags: 'tada');
             Listing::whereIn('id', $hits->pluck('id'))->update(['notified_at' => now()]);
 
@@ -141,7 +145,8 @@ class ListingPoller
             $item = $h->wishlistItem;
             $this->ntfy->send(
                 trim($h->priceLabel().' '.$h->title),
-                "For: {$item->name}\n".($h->location ? "{$h->location}\n" : '').implode('; ', $h->reasons ?? []),
+                ($h->suggested_room ? "For the {$h->suggested_room}: " : "For: {$item->name}. ").($h->suggestion ?? '')
+                    ."\n".implode('; ', $h->reasons ?? []).($h->location ? " · {$h->location}" : ''),
                 click: $h->url,
                 priority: $item->priority === 1 ? 'high' : 'default',
             );

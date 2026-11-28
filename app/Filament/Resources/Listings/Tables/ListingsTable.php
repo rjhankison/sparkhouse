@@ -30,6 +30,13 @@ class ListingsTable
                     ->weight('medium')
                     ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true)
                     ->description(fn (Listing $r) => $r->wishlistItem?->name),
+                TextColumn::make('suggested_room')
+                    ->label('Room idea')
+                    ->badge()
+                    ->color('primary')
+                    ->description(fn (Listing $r) => $r->suggestion, position: 'below')
+                    ->wrap()
+                    ->placeholder('—'),
                 TextColumn::make('price')
                     ->formatStateUsing(fn ($state, Listing $r) => $r->priceLabel())
                     ->sortable(),

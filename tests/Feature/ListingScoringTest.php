@@ -101,6 +101,15 @@ class ListingScoringTest extends TestCase
         $this->assertNull($s->score($row('Glider patio sofa'), $this->item('sofa'))['score']);
     }
 
+    public function test_smoke_free_is_not_a_warning(): void
+    {
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $r = (new ListingScorer)->score(['title' => 'Oak dresser', 'price' => 80, 'location' => 'Madison', 'body' => 'From a smoke-free, pet free home.'], $this->item('kids-dresser'));
+        $this->assertStringNotContainsString('watch out', implode(' ', $r['reasons']));
+        $r = (new ListingScorer)->score(['title' => 'Oak dresser', 'price' => 80, 'location' => 'Madison', 'body' => 'Some smoke smell.'], $this->item('kids-dresser'));
+        $this->assertStringContainsString('watch out', implode(' ', $r['reasons']));
+    }
+
     public function test_dimension_and_weight_parsing(): void
     {
         $this->assertSame([84, 36, 30], ListingScorer::dimensions('Measures 84"W x 36"D x 30"H'));

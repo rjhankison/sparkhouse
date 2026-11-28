@@ -118,8 +118,10 @@ class ListingScorer
 
         if ($item->quality_matters ?? true) {
             $words = self::qualityWords();
+            // "smoke free" and "pet free" are good news, not warnings.
+            $plain = preg_replace('/\b(smoke|smoking|pet|pets)[\s-]*free\b|\bnon[\s-]*smok\w*|\bno (smoke|smoking|pets)\b/', ' ', $text);
             $good = array_values(array_filter($words['good'], fn ($w) => self::hasWord($text, $w)));
-            $bad = array_values(array_filter($words['bad'], fn ($w) => self::hasWord($text, $w)));
+            $bad = array_values(array_filter($words['bad'], fn ($w) => self::hasWord($plain, $w)));
             if ($good) {
                 $s += min(count($good), 3);
                 $why[] = 'quality: '.implode(', ', array_slice($good, 0, 3));

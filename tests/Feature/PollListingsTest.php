@@ -31,7 +31,10 @@ class PollListingsTest extends TestCase
         }
         Http::fake([
             'madison.craigslist.org/search/*' => fn () => Http::response($this->searchHtml),
-            'madison.craigslist.org/fuo/*' => Http::response(file_get_contents(base_path('tests/fixtures/craigslist-posting.html'))),
+            // Only the bunk bed listing has the 800 lb description; others have a plain one.
+            'madison.craigslist.org/fuo/*' => fn (Request $r) => Http::response(str_contains($r->url(), 'bunk') || str_contains($r->url(), 'heavy-duty')
+                ? file_get_contents(base_path('tests/fixtures/craigslist-posting.html'))
+                : '<section id="postingbody">Nice condition, smoke free home.</section>'),
             'ntfy.sh/*' => Http::response('{}'),
         ]);
     }
@@ -60,6 +63,22 @@ class PollListingsTest extends TestCase
         $pushes = array_slice($this->pushes(), 1);
         $this->assertCount(1, $pushes);
         $this->assertStringContainsString('Free Solid oak kids cubby bench', $pushes[0]);
+    }
+
+    public function test_alerts_say_which_room_and_how_to_use_it(): void
+    {
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $this->fakeCraigslist();
+        $this->artisan('sparkhouse:poll')->assertSuccessful();
+
+        $bunk = Listing::where('external_id', 'cl-7801234567')->first();
+        $this->assertSame('Bedroom 2 (kids)', $bunk->suggested_room);
+        $this->assertStringContainsString('Use it as the full-over-full bunk', $bunk->suggestion);
+
+        $this->fakeCraigslist(str_replace(['7801234569', 'Kids cubby bench w/ hooks'], ['7801234570', 'Solid oak kids cubby bench w/ hooks'], file_get_contents(base_path('tests/fixtures/craigslist-search.html'))));
+        $this->artisan('sparkhouse:poll')->assertSuccessful();
+        $push = Http::recorded(fn (Request $r) => str_contains($r->url(), 'ntfy.sh'))->last()[0];
+        $this->assertStringContainsString('For the Entry drop zone: Use it as the cubby bench', $push->body());
     }
 
     public function test_reposts_do_not_alert_twice(): void
