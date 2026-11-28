@@ -30,9 +30,20 @@ NTFY_TOPIC=your-private-topic
 
 **Alerts:** install the ntfy app on your phone and subscribe to the same topic name. Anyone who knows the topic can read it, so keep it unguessable.
 
-**Schedule:** keep the scheduler running. Simplest is a terminal tab with `php artisan schedule:work`. To have it start on login, add a LaunchAgent that runs `php artisan schedule:run` every minute (Herd's PHP lives at `~/Library/Application Support/Herd/bin/php`). Alerts pause while the Mac sleeps.
+**Schedule:** searches run from the Laravel scheduler (every 2 hours, 7 AM to 9 PM Central). Herd has no daemon support, so a LaunchAgent keeps `php artisan schedule:work` running and restarts it on login:
 
-**Phone access:** `herd share` (Expose) gives a public HTTPS link. Open it on your phone and use Share → Add to Home Screen to install the app. Everything sits behind your Filament login.
+```sh
+cp deploy/com.sparkhouse.scheduler.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sparkhouse.scheduler.plist
+```
+
+Remove it with `launchctl bootout gui/$(id -u)/com.sparkhouse.scheduler`. Alerts pause while the Mac sleeps.
+
+**Phone access:** `herd share` (Expose) gives a public HTTPS link. Open it on your phone and use Share → Add to Home Screen to install the app (a PWA needs HTTPS; `herd secure` covers the Mac itself). Long-press the icon for a **Swipe** shortcut. Everything sits behind your Filament login.
+
+**Swipe matches:** one match at a time. Right (or the heart) keeps it, left passes and asks why, with preset reasons and a note. Each swipe teaches the scorer: words you keep passing on for style or color lose points, price and size limits are learned per item, and towns you call too far drop. The Style page shows what it learned.
+
+**Size fit:** listing sizes (84"W x 36"D, "60 inches wide", 72 x 38 x 30) are checked against the planned spot in the design book's to-scale layouts, then the room, then the doors on the way in (36" front door, 30-32" bedroom doors, a guessed 30" basement door) and the stair turn. Things that come apart, like bunk beds, skip the door check.
 
 ## Commands
 

@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Listing;
+
+/** Re-scores saved listings that are still undecided (new or filtered out). Sends no alerts. */
+class Rescorer
+{
+    public function __construct(private ListingScorer $scorer, private RoomSuggester $suggester) {}
+
+    /** @return array{changed:int, reposts:int} */
+    public function run(): array
+    {
+        $changed = 0;
+        Listing::with('wishlistItem')->whereIn('status', ['new', 'rejected'])->whereNull('decided_at')->orderBy('id')
+            ->chunkById(200, function ($chunk) use (&$changed) {
+                foreach ($chunk as $l) {
+                    if (! $l->wishlistItem) {
+                        continue;
+                    }
+                    $L = ['title' => $l->title, 'body' => $l->body ?? '', 'price' => $l->price, 'location' => $l->location];
+                    $r = $this->scorer->score($L, $l->wishlistItem);
+                    $status = $r['score'] === null ? 'rejected' : 'new';
+                    $score = $r['score'] ?? -1;
+                    if ($score !== $l->score || $status !== $l->status) {
+                        $changed++;
+                    }
+                    $sg = $r['score'] !== null ? $this->suggester->suggest($L, $l->wishlistItem) : ['room' => null, 'text' => null];
+                    $l->update(['suggested_room' => $sg['room'], 'suggestion' => $sg['text'], 'score' => $score, 'reasons' => $r['reasons'],
+                        'status' => $status, 'fit' => $r['fit'] ?? null,
+                        'weight_limit_lbs' => $r['weight'] ?? $l->weight_limit_lbs, 'dimensions' => $r['dimensions'] ?? $l->dimensions]);
+                }
+            });
+        // Hide reposts: keep the oldest of each item/title/price group.
+        $dupes = Listing::where('status', 'new')->get()
+            ->groupBy(fn ($l) => $l->wishlist_item_id.'|'.mb_strtolower($l->title).'|'.$l->price)
+            ->flatMap(fn ($g) => $g->sortBy('first_seen_at')->slice(1));
+        foreach ($dupes as $d) {
+            $d->update(['status' => 'rejected', 'reasons' => ['repost of a listing already seen']]);
+        }
+
+        return ['changed' => $changed, 'reposts' => $dupes->count()];
+    }
+}

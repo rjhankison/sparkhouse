@@ -88,7 +88,7 @@ class RoomSuggester
         return 3 * $hits($words($slot['name'])) + $hits($words($slot['look_for'] ?? '')) + $headBonus;
     }
 
-    private static function label(string $name): string
+    public static function label(string $name): string
     {
         $n = preg_replace('/\s*\(.*?\)\s*/', ' ', $name);
         $n = preg_replace('/,\s*\d.*$/', '', $n);   // "Sofa, 3-seat" -> "Sofa"

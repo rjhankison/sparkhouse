@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Models\Listing;
+use App\Models\ListingFeedback;
+use App\Models\WishlistItem;
+use App\Services\PreferenceLearner;
+use BackedEnum;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Builder;
+
+/** One match at a time: swipe right to keep, left to pass and say why. */
+class Swipe extends Page
+{
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHandThumbUp;
+
+    protected static ?int $navigationSort = 2;
+
+    protected static ?string $navigationLabel = 'Swipe matches';
+
+    protected static ?string $title = 'Swipe matches';
+
+    protected static ?string $slug = 'swipe';
+
+    protected string $view = 'filament.pages.swipe';
+
+    /** Only show matches for one wishlist item. */
+    public ?int $itemId = null;
+
+    /** Listing waiting for decline feedback. */
+    public ?int $askFor = null;
+
+    public array $reasons = [];
+
+    public string $note = '';
+
+    /** Last decision, for undo. */
+    public ?int $lastId = null;
+
+    public static function getNavigationBadge(): ?string
+    {
+        $n = self::queue()->count();
+
+        return $n ? (string) $n : null;
+    }
+
+    public static function queue(?int $itemId = null): Builder
+    {
+        return Listing::query()->with('wishlistItem')
+            ->where('status', 'new')
+            ->whereNull('decided_at')
+            ->where('score', '>=', config('sparkhouse.alert_score') - 2)
+            ->when($itemId, fn (Builder $query) => $query->where('wishlist_item_id', $itemId))
+            ->orderByDesc('score')->orderByDesc('first_seen_at');
+    }
+
+    public function keep(int $id): void
+    {
+        $l = Listing::findOrFail($id);
+        $l->update(['status' => 'interested', 'decided_at' => now()]);
+        app(PreferenceLearner::class)->record($l, 'keep');
+        $this->lastId = $id;
+    }
+
+    public function decline(int $id): void
+    {
+        $l = Listing::findOrFail($id);
+        $l->update(['status' => 'dismissed', 'decided_at' => now()]);
+        $this->lastId = $id;
+        $this->askFor = $id;
+        $this->reasons = [];
+        $this->note = '';
+    }
+
+    public function toggleReason(string $key): void
+    {
+        if (! isset(ListingFeedback::REASONS[$key])) {
+            return;
+        }
+        $this->reasons = in_array($key, $this->reasons, true)
+            ? array_values(array_diff($this->reasons, [$key]))
+            : [...$this->reasons, $key];
+    }
+
+    public function saveFeedback(): void
+    {
+        if ($l = Listing::find($this->askFor)) {
+            app(PreferenceLearner::class)->record($l, 'decline', $this->reasons, trim($this->note));
+            if ($this->reasons || trim($this->note) !== '') {
+                Notification::make()->title('Thanks, noted')->body('Future matches will take this into account.')->send();
+            }
+        }
+        $this->askFor = null;
+        $this->reasons = [];
+        $this->note = '';
+    }
+
+    public function undo(): void
+    {
+        $l = Listing::find($this->lastId);
+        if (! $l) {
+            return;
+        }
+        $l->feedback()->latest('id')->first()?->delete();
+        $l->update(['status' => 'new', 'decided_at' => null]);
+        app(PreferenceLearner::class)->rebuild();
+        $this->lastId = null;
+        $this->askFor = null;
+    }
+
+    protected function getViewData(): array
+    {
+        $q = self::queue($this->itemId);
+        $current = $this->askFor ? Listing::with('wishlistItem')->find($this->askFor) : $q->first();
+
+        return [
+            'card' => $current,
+            'left' => $q->count(),
+            'items' => WishlistItem::whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
+                ->where('score', '>=', config('sparkhouse.alert_score') - 2))->orderBy('priority')->pluck('name', 'id'),
+            'reasonOptions' => ListingFeedback::REASONS,
+        ];
+    }
+}

@@ -184,18 +184,13 @@ class ListingScorer
         }
 
         $dims = self::dimensions($text);
-        if ($dims && $item->max_length_in) {
-            if ($dims[0] > $item->max_length_in) {
-                $s -= 4;
-                $why[] = "{$dims[0]}\" long, too big for its spot (max {$item->max_length_in}\")";
-            } elseif ($item->max_width_in && isset($dims[1]) && $dims[1] > $item->max_width_in) {
-                $s -= 3;
-                $why[] = "{$dims[1]}\" deep, too big for its spot (max {$item->max_width_in}\")";
-            } else {
-                $s += 1;
-                $why[] = 'fits the room';
-            }
-        }
+        $fit = app(RoomFit::class)->check($text, $item);
+        match ($fit['status']) {
+            'fits' => [$s += 2, $why[] = mb_strtolower($fit['label'])],
+            'tight' => [$why[] = 'tight fit: '.lcfirst(rtrim($fit['notes'][1] ?? $fit['notes'][0], '.'))],
+            'too_big' => [$s -= 5, $why[] = 'too big: '.lcfirst(rtrim($fit['notes'][0], '.'))],
+            default => $fit['label'] === 'No size listed' ? [$why[] = 'no size listed, ask for measurements'] : null,
+        };
 
         $loc = mb_strtolower($listing['location'] ?? '');
         if ($loc !== '' && collect(array_slice(config('sparkhouse.nearby_towns'), 0, 6))->contains(fn ($t) => str_contains($loc, $t))) {
@@ -220,9 +215,13 @@ class ListingScorer
             }
         }
 
+        [$learned, $learnedWhy] = PreferenceLearner::apply($text, $item->slug, $price, $listing['location'] ?? null, RoomFit::measure($text)['w']);
+        $s += $learned;
+        array_push($why, ...$learnedWhy);
+
         // Lower-priority guesses need a better listing to alert.
         $s -= max(0, $item->priority - 2);
 
-        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null];
+        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null, 'fit' => $fit];
     }
 }

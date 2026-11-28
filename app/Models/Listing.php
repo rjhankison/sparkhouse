@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Listing extends Model
 {
@@ -21,6 +22,8 @@ class Listing extends Model
     {
         return [
             'reasons' => 'array',
+            'fit' => 'array',
+            'decided_at' => 'datetime',
             'notified_at' => 'datetime',
             'first_seen_at' => 'datetime',
             'last_seen_at' => 'datetime',
@@ -30,6 +33,11 @@ class Listing extends Model
     public function wishlistItem(): BelongsTo
     {
         return $this->belongsTo(WishlistItem::class);
+    }
+
+    public function feedback(): HasMany
+    {
+        return $this->hasMany(ListingFeedback::class);
     }
 
     public function priceLabel(): string

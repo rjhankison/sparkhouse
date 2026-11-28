@@ -72,6 +72,9 @@ class Style extends Page
             'confirmedCurrent' => self::confirmedCurrent(),
             'feedback' => array_reverse(Setting::get('style_feedback', [])),
             'gallery' => $this->gallery($d),
+            'learned' => \App\Services\PreferenceLearner::current(),
+            'reasonLabels' => \App\Models\ListingFeedback::REASONS,
+            'itemNames' => \App\Models\WishlistItem::pluck('name', 'slug')->all(),
         ];
     }
 

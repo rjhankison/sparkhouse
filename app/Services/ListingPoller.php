@@ -89,6 +89,7 @@ class ListingPoller
                             'reasons' => $r['reasons'],
                             'weight_limit_lbs' => $r['weight'],
                             'dimensions' => $r['dimensions'] ?? null,
+                            'fit' => $r['fit'] ?? null,
                             'suggested_room' => $suggestion['room'],
                             'suggestion' => $suggestion['text'],
                             'status' => $r['score'] === null ? 'rejected' : 'new',
@@ -158,7 +159,7 @@ class ListingPoller
             $h->update(['notified_at' => now()]);
         }
         if ($hits->count() > $max) {
-            $this->ntfy->send('+'.($hits->count() - $max).' more Sparkhouse matches', 'Open Sparkhouse to see them.');
+            $this->ntfy->send('+'.($hits->count() - $max).' more Sparkhouse matches', 'Tap to swipe through them.', click: rtrim(config('app.url'), '/').'/swipe');
         }
     }
 

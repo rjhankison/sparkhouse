@@ -3,6 +3,10 @@
 namespace App\Filament\Resources\Listings\Tables;
 
 use App\Models\Listing;
+use App\Models\ListingFeedback;
+use App\Services\PreferenceLearner;
+use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\Textarea;
 use App\Models\WishlistItem;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -65,6 +69,14 @@ class ListingsTable
                     ->limitList(4)
                     ->size('sm')
                     ->color('gray'),
+                TextColumn::make('fit.label')
+                    ->label('Size')
+                    ->badge()
+                    ->color(fn (Listing $r) => match ($r->fit['status'] ?? null) {
+                        'fits' => 'success', 'tight' => 'warning', 'too_big' => 'danger', default => 'gray',
+                    })
+                    ->tooltip(fn (Listing $r) => implode(' ', $r->fit['notes'] ?? []) ?: null)
+                    ->placeholder('—'),
                 TextColumn::make('weight_limit_lbs')->label('Holds')->suffix(' lb')->toggleable(),
                 TextColumn::make('dimensions')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('location')->toggleable(),
@@ -101,14 +113,26 @@ class ListingsTable
                     ->iconButton()
                     ->color('danger')
                     ->visible(fn (Listing $r) => in_array($r->status, ['new', 'interested'], true))
-                    ->action(function (Listing $r) {
-                        $r->update(['status' => 'dismissed']);
+                    ->modalHeading('Pass on this one?')
+                    ->modalDescription('Saying why helps future matches. Both fields are optional.')
+                    ->modalSubmitActionLabel('Pass')
+                    ->modalWidth('md')
+                    ->schema([
+                        CheckboxList::make('reasons')->label("What didn't you like?")->options(ListingFeedback::REASONS)->columns(2),
+                        Textarea::make('note')->label('Anything else?')->rows(2),
+                    ])
+                    ->action(function (Listing $r, array $data) {
+                        $r->update(['status' => 'dismissed', 'decided_at' => now()]);
+                        app(PreferenceLearner::class)->record($r, 'decline', $data['reasons'] ?? [], $data['note'] ?? null);
                         Notification::make()->title('Declined')->body($r->title)->send();
                     }),
                 ActionGroup::make([
                     Action::make('interested')
                         ->icon('heroicon-m-star')
-                        ->action(fn (Listing $r) => $r->update(['status' => 'interested'])),
+                        ->action(function (Listing $r) {
+                            $r->update(['status' => 'interested', 'decided_at' => now()]);
+                            app(PreferenceLearner::class)->record($r, 'keep');
+                        }),
                     Action::make('bought')
                         ->label('Bought it')
                         ->icon('heroicon-m-check-badge')
@@ -130,7 +154,7 @@ class ListingsTable
                 BulkAction::make('dismiss')
                     ->label('Decline selected')
                     ->icon('heroicon-m-x-mark')
-                    ->action(fn (Collection $records) => $records->each->update(['status' => 'dismissed'])),
+                    ->action(fn (Collection $records) => $records->each->update(['status' => 'dismissed', 'decided_at' => now()])),
             ]);
     }
 }
