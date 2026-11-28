@@ -4,10 +4,10 @@
     <button type="button" onclick="history.length > 1 ? history.back() : (location.href = '/swipe')" aria-label="Back">
         <x-filament::icon icon="heroicon-o-chevron-left" class="h-6 w-6" /><span>Back</span>
     </button>
-    <a href="/swipe" class="{{ request()->is('swipe') ? 'on' : '' }}"><x-filament::icon icon="heroicon-o-hand-thumb-up" class="h-6 w-6" /><span>Swipe</span></a>
-    <a href="/listings" class="{{ request()->is('listings*') ? 'on' : '' }}"><x-filament::icon icon="heroicon-o-sparkles" class="h-6 w-6" /><span>Matches</span></a>
-    <a href="/rooms" class="{{ request()->is('rooms*') ? 'on' : '' }}"><x-filament::icon icon="heroicon-o-home-modern" class="h-6 w-6" /><span>Rooms</span></a>
-    <a href="/" class="{{ request()->is('/') ? 'on' : '' }}"><x-filament::icon icon="heroicon-o-squares-2x2" class="h-6 w-6" /><span>Home</span></a>
+    <a href="/swipe" wire:navigate class="{{ request()->is('swipe') ? 'on' : '' }}"><x-filament::icon icon="heroicon-o-hand-thumb-up" class="h-6 w-6" /><span>Swipe</span></a>
+    <a href="/listings" wire:navigate class="{{ request()->is('listings*') ? 'on' : '' }}"><x-filament::icon icon="heroicon-o-sparkles" class="h-6 w-6" /><span>Matches</span></a>
+    <a href="/rooms" wire:navigate class="{{ request()->is('rooms*') ? 'on' : '' }}"><x-filament::icon icon="heroicon-o-home-modern" class="h-6 w-6" /><span>Rooms</span></a>
+    <a href="/" wire:navigate class="{{ request()->is('/') ? 'on' : '' }}"><x-filament::icon icon="heroicon-o-squares-2x2" class="h-6 w-6" /><span>Home</span></a>
 </nav>
 @endauth
 <style>
@@ -19,6 +19,10 @@
         .dark .sh-appnav { background: rgb(28 25 23 / .96); }
         .sh-appnav a, .sh-appnav button { display: grid; justify-items: center; gap: .1rem; font-size: .68rem; font-weight: 600; color: rgb(120 113 108); padding: .2rem 0; }
         .sh-appnav .on { color: rgb(29 107 82); }
+        .sh-appnav a { position: relative; transition: color .15s; }
+        .sh-appnav a::before { content: ''; position: absolute; top: -.35rem; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--sh-green, #1d6b52); transform: scaleX(0); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+        .sh-appnav a.on::before { transform: scaleX(1); }
+        .sh-appnav a:active, .sh-appnav button:active { transform: scale(.92); }
         body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
     }
 </style>
@@ -35,35 +39,44 @@
 </div>
 <script>
 (() => {
-    const v = document.getElementById('sh-viewer'), body = document.getElementById('sh-viewer-body');
+    // With SPA navigation this script runs again on every page; listeners go on once, and the
+    // viewer's elements are looked up fresh because the body is swapped.
+    if (window.__shViewer) return;
+    window.__shViewer = true;
+    const $ = (id) => document.getElementById(id);
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-    const close = () => { v.hidden = true; body.innerHTML = ''; document.documentElement.style.overflow = ''; };
+    const close = () => { const v = $('sh-viewer'); if (!v) return; v.hidden = true; $('sh-viewer-body').innerHTML = ''; document.documentElement.style.overflow = ''; };
     const open = (url, kind) => {
+        const v = $('sh-viewer'), body = $('sh-viewer-body');
+        if (!v) { location.href = url; return; }
         body.innerHTML = '';
         if (kind === 'pdf') {
             const f = document.createElement('iframe'); f.src = url; f.title = 'Document'; body.appendChild(f);
         } else {
             const img = document.createElement('img'); img.src = url; img.alt = '';
+            img.className = 'sh-loading-img';
+            img.addEventListener('load', () => img.classList.remove('sh-loading-img'));
             img.addEventListener('dblclick', () => img.classList.toggle('zoom'));
             body.appendChild(img);
         }
-        document.getElementById('sh-viewer-zoom').hidden = kind === 'pdf';
+        $('sh-viewer-zoom').hidden = kind === 'pdf';
         v.hidden = false; document.documentElement.style.overflow = 'hidden';
     };
-    document.getElementById('sh-viewer-close').addEventListener('click', close);
-    document.getElementById('sh-viewer-zoom').addEventListener('click', () => body.querySelector('img')?.classList.toggle('zoom'));
-    v.addEventListener('click', (e) => { if (e.target === v || e.target === body) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !v.hidden) close(); });
     document.addEventListener('click', (e) => {
+        if (e.target.closest('#sh-viewer-close')) { close(); return; }
+        if (e.target.closest('#sh-viewer-zoom')) { $('sh-viewer-body')?.querySelector('img')?.classList.toggle('zoom'); return; }
+        if (e.target === $('sh-viewer') || e.target === $('sh-viewer-body')) { close(); return; }
         const a = e.target.closest('a[href]');
         if (!a || a.closest('#sh-viewer') || e.metaKey || e.ctrlKey) return;
         const url = new URL(a.getAttribute('href'), location.href);
         const path = url.pathname.toLowerCase();
         const image = /\.(png|jpe?g|webp|gif|svg)$/.test(path) || url.hostname === 'images.craigslist.org';
-        if (image) { e.preventDefault(); open(url.href, 'img'); return; }
-        if (path.endsWith('.pdf') && url.origin === location.origin) { e.preventDefault(); open(url.href, 'pdf'); return; }
+        if (image) { e.preventDefault(); e.stopPropagation(); open(url.href, 'img'); return; }
+        if (path.endsWith('.pdf') && url.origin === location.origin) { e.preventDefault(); e.stopPropagation(); open(url.href, 'pdf'); return; }
         if (standalone && url.origin !== location.origin && !a.target) a.target = '_blank';
     }, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sh-viewer')?.hidden) close(); });
+    document.addEventListener('livewire:navigate', close);
 })();
 </script>
 <style>
@@ -74,6 +87,7 @@
     .sh-viewer-bar button { padding: .45rem .8rem; border-radius: 999px; background: rgb(255 255 255 / .15); color: #fff; }
     .sh-viewer-body { overflow: auto; display: grid; place-items: center; padding: .5rem .5rem calc(.5rem + env(safe-area-inset-bottom)); touch-action: pan-x pan-y pinch-zoom; -webkit-overflow-scrolling: touch; }
     .sh-viewer-body img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; border-radius: .25rem; }
+    .sh-viewer-body img.sh-loading-img { min-width: 60vw; min-height: 40vh; background: linear-gradient(100deg, #292524 30%, #57534e 50%, #292524 70%); background-size: 250% 100%; animation: sh-shimmer 1.3s ease-in-out infinite; }
     .sh-viewer-body img.zoom { max-width: none; max-height: none; width: 250%; }
     .sh-viewer-body iframe { width: 100%; height: 100%; border: 0; background: #fff; border-radius: .25rem; }
 </style>

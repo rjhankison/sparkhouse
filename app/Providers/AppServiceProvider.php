@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Navigation progress bar in the house palette (pwa/loading.blade.php adds the gradient).
+        config(['livewire.navigate.progress_bar_color' => '#1d6b52']);
     }
 }

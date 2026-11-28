@@ -68,7 +68,7 @@
                 $fit = $card->fit ?? null;
                 $fitClass = match ($fit['status'] ?? null) { 'fits' => 'ok', 'tight' => 'warn', 'too_big' => 'bad', default => 'muted' };
             @endphp
-            <div class="sw-card" wire:key="card-{{ $card->id }}"
+            <div class="sw-card" wire:key="card-{{ $card->id }}" wire:loading.class="sw-busy sh-shimmer" wire:target="keep, decline, later, undo"
                  x-data="{ dx: 0, x0: null, gone: 0,
                     typing(e) { return ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) },
                     down(e) { if (e.target.closest('a, button, details, textarea, input, select')) return; this.x0 = e.clientX; e.currentTarget.setPointerCapture?.(e.pointerId) },
@@ -175,13 +175,13 @@
                 </div>
             </div>
             <div class="sw-actions">
-                <button type="button" class="sw-round nope" wire:click="decline({{ $card->id }})" aria-label="Pass">
+                <button type="button" class="sw-round nope" wire:click="decline({{ $card->id }})" wire:loading.attr="disabled" wire:target="keep, decline, later" aria-label="Pass">
                     <x-filament::icon icon="heroicon-m-x-mark" class="h-8 w-8" />
                 </button>
-                <button type="button" class="sw-round later" wire:click="later({{ $card->id }})" aria-label="Later: need more info" title="Later: need more info">
+                <button type="button" class="sw-round later" wire:click="later({{ $card->id }})" wire:loading.attr="disabled" wire:target="keep, decline, later" aria-label="Later: need more info" title="Later: need more info">
                     <x-filament::icon icon="heroicon-m-clock" class="h-6 w-6" />
                 </button>
-                <button type="button" class="sw-round keep" wire:click="keep({{ $card->id }})" aria-label="Keep">
+                <button type="button" class="sw-round keep" wire:click="keep({{ $card->id }})" wire:loading.attr="disabled" wire:target="keep, decline, later" aria-label="Keep">
                     <x-filament::icon icon="heroicon-m-heart" class="h-8 w-8" />
                 </button>
             </div>
@@ -204,6 +204,14 @@
         .dark .sw-card { background: rgb(41 37 36); }
         .sw-photo { position: relative; aspect-ratio: 4 / 3; background: rgb(120 113 108 / .15); cursor: grab; touch-action: pan-y; }
         .sw-photo { cursor: default; touch-action: auto; }
+        .sw-photo { background: linear-gradient(100deg, rgb(120 113 108 / .14) 30%, rgb(200 150 62 / .22) 50%, rgb(120 113 108 / .14) 70%); background-size: 250% 100%; animation: sh-shimmer 1.3s ease-in-out infinite; }
+        .sw-card { animation: sw-in .38s cubic-bezier(.2, .8, .2, 1.15) both; transition: opacity .2s, filter .2s; }
+        .sw-card.sw-busy { opacity: .6; filter: saturate(.5); pointer-events: none; }
+        @keyframes sw-in { from { opacity: 0; scale: .94; translate: 0 14px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+        .sw-round { transition: transform .12s, opacity .2s; }
+        .sw-round:active { transform: scale(.9); }
+        .sw-round:disabled { opacity: .5; }
+        @media (prefers-reduced-motion: reduce) { .sw-card, .sw-photo { animation: none; } }
         .sw-strip { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
         .sw-strip::-webkit-scrollbar { display: none; }
         .sw-strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; user-select: none; }

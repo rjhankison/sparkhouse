@@ -232,6 +232,19 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
         $this->get(Swipe::getUrl())->assertOk()->assertSee('sh-appnav', false)->assertSee('history.back()', false)->assertSee('sh-viewer', false);
     }
 
+    public function test_sections_load_with_spa_navigation_and_animations(): void
+    {
+        $this->assertTrue(\Filament\Facades\Filament::getPanel('admin')->hasSpaMode());
+        $this->assertSame('#1d6b52', config('livewire.navigate.progress_bar_color'));
+        $html = $this->get(Swipe::getUrl())->assertOk()->getContent();
+        $this->assertStringContainsString('window.__shLoading', $html);
+        $this->assertStringContainsString('sh-shimmer', $html);
+        $this->assertStringContainsString('href="/listings" wire:navigate', $html);
+        $this->assertStringContainsString('window.__shViewer', $html);
+        // Loading styles sit in the head so SPA page swaps don't re-run them.
+        $this->assertLessThan(strpos($html, '</head>'), strpos($html, 'window.__shLoading'));
+    }
+
     public function test_ask_claude_on_a_card(): void
     {
         $fake = new class extends \App\Services\Chat\ClaudeChat

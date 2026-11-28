@@ -36,6 +36,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->font('Inter')
             ->sidebarCollapsibleOnDesktop()
+            // Move between sections without full reloads; pwa.loading styles the progress bar and skeleton.
+            ->spa()
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => Blade::render(<<<'HTML'
                 <link rel="manifest" href="/manifest.webmanifest">
                 <meta name="theme-color" content="#1d6b52">
@@ -43,6 +45,7 @@ class AdminPanelProvider extends PanelProvider
                 <meta name="apple-mobile-web-app-capable" content="yes">
                 <meta name="apple-mobile-web-app-title" content="Sparkhouse">
                 HTML))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('pwa.loading'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => new \Illuminate\Support\HtmlString(
                 "<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }</script>"
             ))
