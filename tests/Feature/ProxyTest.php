@@ -17,4 +17,11 @@ class ProxyTest extends TestCase
             ->assertDontSee('http://abc.sharedwithexpose.com', false)
             ->assertSee('/manifest.webmanifest', false);
     }
+
+    public function test_manifest_has_its_content_type(): void
+    {
+        $r = $this->get('/manifest.webmanifest')->assertOk();
+        $this->assertSame('application/manifest+json', $r->headers->get('Content-Type'));
+        $this->assertSame('Sparkhouse', json_decode($r->streamedContent() ?: file_get_contents($r->getFile()->getPathname()), true)['name']);
+    }
 }

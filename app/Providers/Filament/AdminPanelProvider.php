@@ -29,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('')
             ->login()
             ->brandName('Sparkhouse')
-            ->favicon(asset('icons/icon-192.png'))
+            ->favicon('/icons/icon-192.png')
             ->colors([
                 'primary' => Color::Emerald,
                 'gray' => Color::Stone,

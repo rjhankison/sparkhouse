@@ -120,6 +120,6 @@ class SwipeAndFitTest extends TestCase
     {
         $this->listing('bunk-bed', 'Oak bunk', ['fit' => ['status' => 'fits', 'label' => 'Fits Bedroom 2 (kids)', 'notes' => ['Fits the spot.'], 'slot' => null, 'room' => null]]);
         $this->get(Swipe::getUrl())->assertOk()->assertSee('Oak bunk')->assertSee('Fits Bedroom 2 (kids)');
-        $this->assertStringContainsString('/swipe', file_get_contents(public_path('manifest.webmanifest')));
+        $this->assertStringContainsString('/swipe', file_get_contents(resource_path('pwa/manifest.webmanifest')));
     }
 }
