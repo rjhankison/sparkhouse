@@ -85,9 +85,16 @@ class ListingScorer
         ];
     }
 
+    /** Whole word or phrase, allowing a plural: "cat" matches "cats" but not "location" or "catalog". */
     private static function hasWord(string $text, string $word): bool
     {
-        return (bool) preg_match('/(?<![a-z])'.preg_quote($word, '/').'(?![a-z])/', $text);
+        return (bool) preg_match('/(?<![a-z0-9])'.preg_quote(mb_strtolower($word), '/').'(?:s|es)?(?![a-z0-9])/u', $text);
+    }
+
+    /** Matches at the start of a word, so stems work: "cubb" matches "cubby" and "cubbies". */
+    private static function startsWord(string $text, string $stem): bool
+    {
+        return (bool) preg_match('/(?<![a-z0-9])'.preg_quote(mb_strtolower($stem), '/').'/u', $text);
     }
 
     /** Weight limits stated in text, e.g. "rated 800 lbs" or "holds 250lb". */
@@ -110,18 +117,18 @@ class ListingScorer
         $title = mb_strtolower($listing['title']);
 
         $must = $item->must_any ?? [];
-        if ($must && ! collect($must)->contains(fn ($k) => str_contains($text, $k))) {
+        if ($must && ! collect($must)->contains(fn ($k) => self::startsWord($text, $k))) {
             return ['score' => null, 'reasons' => ['no required keyword'], 'weight' => null];
         }
         foreach ($item->exclude ?? [] as $bad) {
-            if (str_contains($text, $bad)) {
+            if (self::hasWord($text, $bad)) {
                 return ['score' => null, 'reasons' => ["excluded: {$bad}"], 'weight' => null];
             }
         }
 
         $s = 3;
         $why = [];
-        $hits = array_values(array_filter($item->boost ?? [], fn ($b) => str_contains($text, $b)));
+        $hits = array_values(array_filter($item->boost ?? [], fn ($b) => self::hasWord($text, $b)));
         if ($hits) {
             $s += min(count($hits), 3);
             $why[] = 'has '.implode(', ', array_slice($hits, 0, 3));

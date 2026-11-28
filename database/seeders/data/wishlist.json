@@ -55,11 +55,7 @@
         "steel",
         "metal",
         "commercial",
-        "military",
-        "450",
-        "500",
-        "600",
-        "800"
+        "military"
       ],
       "min_weight_lbs": 250,
       "notes": "Top bunk must be rated for an adult. Alerts show any weight limit found in the listing; if none is stated, look up the model and ask the seller. Full-over-full (about 57\" x 80\") fits the 10x11 room. Plan on new mattresses rather than used.",
@@ -416,8 +412,6 @@
       ],
       "boost": [
         "counter",
-        "24",
-        "26",
         "set of 2",
         "set of 3",
         "backs"

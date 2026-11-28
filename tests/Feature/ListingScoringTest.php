@@ -123,6 +123,14 @@ class ListingScoringTest extends TestCase
         $this->assertStringContainsString('style clash', implode(' ', $clash['reasons']));
     }
 
+    public function test_excludes_match_whole_words_only(): void
+    {
+        $r = (new ListingScorer)->score(['title' => 'Solid oak Amish-made bunk bed', 'price' => 700, 'location' => 'Madison',
+            'body' => 'Dedicated kids room, great location. Converts to two twins.'], $this->item('bunk-bed'));
+        $this->assertNotNull($r['score'], implode('; ', $r['reasons']));
+        $this->assertNull((new ListingScorer)->score(['title' => 'Cat bunk bed for two cats', 'price' => 40, 'location' => 'Madison'], $this->item('bunk-bed'))['score']);
+    }
+
     public function test_dimension_and_weight_parsing(): void
     {
         $this->assertSame([84, 36, 30], ListingScorer::dimensions('Measures 84"W x 36"D x 30"H'));
