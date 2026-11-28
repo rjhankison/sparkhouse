@@ -16,8 +16,11 @@ class ListingPoller
         private Ntfy $ntfy,
     ) {}
 
-    /** @param  Closure(string):void|null  $log */
-    public function run(bool $dry = false, ?Closure $log = null): PollRun
+    /**
+     * @param  Closure(string):void|null  $log
+     * @param  array<int>|null  $onlyItemIds  search just these wishlist items (manual runs)
+     */
+    public function run(bool $dry = false, ?Closure $log = null, ?array $onlyItemIds = null): PollRun
     {
         $log ??= fn () => null;
         $delay = (float) config('sparkhouse.craigslist.delay_seconds');
@@ -27,7 +30,10 @@ class ListingPoller
         $hits = [];
         $blocked = null;
 
-        foreach (WishlistItem::where('active', true)->orderBy('priority')->get() as $item) {
+        $items = WishlistItem::query()
+            ->when($onlyItemIds, fn ($q) => $q->whereIn('id', $onlyItemIds), fn ($q) => $q->where('active', true))
+            ->orderBy('priority')->get();
+        foreach ($items as $item) {
             foreach ($item->categories() as $cat) {
                 foreach ($item->queries as $q) {
                     try {

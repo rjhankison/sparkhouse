@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\WishlistItems\Tables;
 
+use App\Filament\Actions\SearchActions;
 use App\Models\WishlistItem;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -46,6 +47,7 @@ class WishlistItemsTable
                         ->icon('heroicon-m-magnifying-glass')
                         ->url(fn (WishlistItem $r) => $r->handSearchLinks()[$site], shouldOpenInNewTab: true)
                 )->all())->label('Search by hand')->icon('heroicon-m-magnifying-glass')->button()->outlined()->size('sm'),
+                SearchActions::forRecord()->iconButton()->tooltip('Search Craigslist now'),
                 EditAction::make(),
             ]);
     }

@@ -1,0 +1,60 @@
+{
+ "_readme": "Room images exported from the Spark St design book. card = plan + furniture key; plan = to-scale plan only (1 grid square = 1 ft). Room ids match spark-design.json. Regenerate when the design changes.",
+ "moodboard": "moodboard.png",
+ "rooms": {
+  "great-room": {
+   "name": "Great room",
+   "card": "great-room.png",
+   "plan_png": "great-room-plan.png",
+   "plan_svg": "great-room-plan.svg"
+  },
+  "kitchen": {
+   "name": "Kitchen",
+   "card": "kitchen.png",
+   "plan_png": "kitchen-plan.png",
+   "plan_svg": "kitchen-plan.svg"
+  },
+  "dining": {
+   "name": "Dining",
+   "card": "dining.png",
+   "plan_png": "dining-plan.png",
+   "plan_svg": "dining-plan.svg"
+  },
+  "primary": {
+   "name": "Primary bedroom",
+   "card": "primary.png",
+   "plan_png": "primary-plan.png",
+   "plan_svg": "primary-plan.svg"
+  },
+  "kids": {
+   "name": "Kids' room (BR2)",
+   "card": "kids.png",
+   "plan_png": "kids-plan.png",
+   "plan_svg": "kids-plan.svg"
+  },
+  "br3": {
+   "name": "Bedroom 3",
+   "card": "br3.png",
+   "plan_png": "br3-plan.png",
+   "plan_svg": "br3-plan.svg"
+  },
+  "basement": {
+   "name": "Basement",
+   "card": "basement.png",
+   "plan_png": "basement-plan.png",
+   "plan_svg": "basement-plan.svg"
+  },
+  "garage": {
+   "name": "Garage",
+   "card": "garage.png",
+   "plan_png": "garage-plan.png",
+   "plan_svg": "garage-plan.svg"
+  },
+  "entry": {
+   "name": "Entry drop zone",
+   "card": "entry.png",
+   "plan_png": "entry-plan.png",
+   "plan_svg": "entry-plan.svg"
+  }
+ }
+}

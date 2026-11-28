@@ -48,8 +48,33 @@ class PanelPagesTest extends TestCase
         $this->get(WishlistItemResource::getUrl('create'))->assertOk();
         $this->get(RoomResource::getUrl())->assertOk()->assertSee('Great room');
         $this->get(RoomResource::getUrl('edit', ['record' => Room::first()]))->assertOk()->assertSee('Style guide');
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $great = Room::where('name', 'Great room')->first();
+        $this->assertNotEmpty($great->layouts);
+        $this->assertContains('style/great-room.png', $great->style_images);
+        $this->get(RoomResource::getUrl('view', ['record' => $great]))->assertOk()
+            ->assertSee('storage/style/great-room.png', false)
+            ->assertSee('Warm Midwest Modern')
+            ->assertSee('Sofa, 3-seat');
         $this->get(MoveTaskResource::getUrl())->assertOk()->assertSee('Lay basement flooring');
         $this->get(GroceryItemResource::getUrl())->assertOk()->assertSee('Frozen pizza');
+    }
+
+    public function test_search_one_item_from_the_dashboard(): void
+    {
+        config(['sparkhouse.craigslist.delay_seconds' => 0]);
+        \Illuminate\Support\Facades\Http::fake([
+            'madison.craigslist.org/search/*' => \Illuminate\Support\Facades\Http::response(file_get_contents(base_path('tests/fixtures/craigslist-search.html'))),
+            'madison.craigslist.org/*' => \Illuminate\Support\Facades\Http::response(file_get_contents(base_path('tests/fixtures/craigslist-posting.html'))),
+            '*' => \Illuminate\Support\Facades\Http::response('{}'),
+        ]);
+        $cubbies = WishlistItem::where('slug', 'cubbies')->first();
+        \Livewire\Livewire::test(\App\Filament\Pages\Dashboard::class)
+            ->callAction('searchOne', data: ['item' => $cubbies->id])
+            ->assertHasNoActionErrors();
+        \Illuminate\Support\Facades\Http::assertSent(fn ($r) => str_contains($r->url(), 'query=cubby'));
+        \Illuminate\Support\Facades\Http::assertNotSent(fn ($r) => str_contains($r->url(), 'query=bunk'));
+        $this->assertTrue(Listing::where('wishlist_item_id', $cubbies->id)->exists());
     }
 
     public function test_marking_bought_stops_the_search(): void

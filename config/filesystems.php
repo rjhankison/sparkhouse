@@ -41,7 +41,8 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            // Relative so images also work through a share link (herd share / Expose).
+            'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
