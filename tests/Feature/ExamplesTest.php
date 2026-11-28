@@ -15,6 +15,7 @@ use App\Services\ListingScorer;
 use Database\Seeders\HomePlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -121,5 +122,34 @@ class ExamplesTest extends TestCase
         $this->assertSame(1, Swipe::queue()->count());
         $this->item('office')->update(['active' => false]);
         $this->assertSame(0, Swipe::queue()->count());
+    }
+
+    public function test_pinterest_picks_show_on_the_item_and_can_be_chosen(): void
+    {
+        $sofa = $this->item('sofa');
+        $picks = $sofa->picks();
+        $this->assertNotEmpty($picks);
+        $this->assertStringStartsWith('https://i.pinimg.com/', $picks[0]['image_url']);
+        $this->assertSame('GR.1', $picks[0]['code']);
+
+        $page = Livewire::test(EditWishlistItem::class, ['record' => $sofa->getRouteKey()])
+            ->assertSee('Pinterest picks')->assertSee('Use as example');
+        $page->call('usePick', $picks[0]['key'])->assertDispatched('examples-changed')->assertSee('✓ Your example');
+        $ex = $sofa->examples()->first();
+        $this->assertSame('pick', $ex->source);
+        $this->assertSame($picks[0]['image_url'], $ex->image_url);
+        $this->assertContains('cognac', $ex->words);
+
+        $page->call('dropPick', $picks[0]['key']);
+        $this->assertSame(0, $sofa->examples()->count());
+    }
+
+    public function test_import_saves_pick_images(): void
+    {
+        Storage::fake('public');
+        Http::fake(['i.pinimg.com/*' => Http::response('jpg', 200, ['Content-Type' => 'image/jpeg'])]);
+        $this->artisan('sparkhouse:import-design')->expectsOutputToContain('Pinterest picks saved')->assertSuccessful();
+        $p = $this->item('sofa')->picks()[0];
+        $this->assertStringContainsString('/storage/picks/', $p['src']);
     }
 }

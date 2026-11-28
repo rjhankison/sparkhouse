@@ -67,6 +67,16 @@ class WishlistItemForm
                     ->schema([
                         Text::make(fn (?WishlistItem $record) => self::links($record?->handSearchLinks() ?? [])),
                     ]),
+                Section::make('Pinterest picks')
+                    ->description('Looks from the design book for this piece. Tap "Use as example" on the ones you like; matches that look like them rank higher.')
+                    ->visible(fn (?WishlistItem $record) => $record && $record->picks())
+                    ->columnSpanFull()
+                    ->schema([
+                        Text::make(fn (?WishlistItem $record) => new HtmlString(view('filament.wishlist.picks', [
+                            'picks' => $record?->picks() ?? [],
+                            'chosenUrls' => $record?->examples()->pluck('image_url')->filter()->all() ?? [],
+                        ])->render())),
+                    ]),
                 Section::make('Shop for ideas')
                     ->description('New pieces at stores, to find the look you want. Paste a link you like under Examples below, and used pieces like it rank higher.')
                     ->visible(fn (?WishlistItem $record) => $record !== null)

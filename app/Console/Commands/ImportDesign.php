@@ -23,7 +23,7 @@ class ImportDesign extends Command
             return self::FAILURE;
         }
         $r = $importer->import($file, $images);
-        $this->info("Updated {$r['rooms']} rooms, imported {$r['images']} images.");
+        $this->info("Updated {$r['rooms']} rooms, imported {$r['images']} images, {$r['picks']} Pinterest picks saved.");
         if ($r['unmatched']) {
             $this->warn('No app room for: '.implode(', ', $r['unmatched']));
         }

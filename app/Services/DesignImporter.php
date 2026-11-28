@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Room;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -104,7 +105,39 @@ class DesignImporter
 
         $images = $imagesDir && is_dir($imagesDir) ? $this->importImages($imagesDir) : 0;
 
-        return ['rooms' => $count, 'images' => $images, 'unmatched' => $unmatched];
+        return ['rooms' => $count, 'images' => $images, 'unmatched' => $unmatched, 'picks' => $this->downloadPicks($design)];
+    }
+
+    /** Where a Pinterest pick's image is kept, so it shows even if Pinterest is slow or the pin goes away. */
+    public static function pickPath(string $imageUrl): string
+    {
+        return 'picks/'.md5($imageUrl).'.jpg';
+    }
+
+    /** Saves each item's Pinterest pick images once. Returns how many are stored. */
+    private function downloadPicks(array $design): int
+    {
+        $n = 0;
+        $items = collect($design['rooms'] ?? [])->flatMap(fn ($r) => array_merge($r['items'] ?? [], $r['extras'] ?? []));
+        foreach ($items->flatMap(fn ($i) => $i['examples'] ?? []) as $p) {
+            $url = $p['image_url'] ?? null;
+            if (! $url) {
+                continue;
+            }
+            $path = self::pickPath($url);
+            if (! Storage::disk('public')->exists($path)) {
+                try {
+                    $res = Http::timeout(15)->get($url);
+                    if ($res->successful() && str_starts_with((string) $res->header('Content-Type'), 'image/')) {
+                        Storage::disk('public')->put($path, $res->body());
+                    }
+                } catch (\Throwable) {
+                }
+            }
+            $n += Storage::disk('public')->exists($path) ? 1 : 0;
+        }
+
+        return $n;
     }
 
     private function styleGuide(array $style, array $srcs): string

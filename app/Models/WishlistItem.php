@@ -7,6 +7,7 @@ use App\Services\DesignImporter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class WishlistItem extends Model
 {
@@ -72,6 +73,29 @@ class WishlistItem extends Model
         $sort = fn ($c) => preg_replace_callback('/\d+/', fn ($m) => str_pad($m[0], 3, '0', STR_PAD_LEFT), $c);
 
         return self::$codes = array_map(fn ($c) => collect($c)->unique()->sortBy($sort)->values()->all(), $map);
+    }
+
+    /**
+     * Pinterest picks from the design book for this item.
+     *
+     * @return array<int, array{key:string, src:string, image_url:string, source_url:?string, why:?string, code:?string}>
+     */
+    public function picks(): array
+    {
+        $d = DesignImporter::design() ?? [];
+        $disk = Storage::disk('public');
+
+        return collect($d['rooms'] ?? [])->flatMap(fn ($r) => array_merge($r['items'] ?? [], $r['extras'] ?? []))
+            ->filter(fn ($i) => ($i['wishlist_id'] ?? null) === $this->slug)
+            ->flatMap(fn ($i) => collect($i['examples'] ?? [])->map(fn ($p) => $p + ['code' => $i['code'] ?? null]))
+            ->filter(fn ($p) => ! empty($p['image_url']))
+            ->unique('image_url')
+            ->map(function ($p) use ($disk) {
+                $path = DesignImporter::pickPath($p['image_url']);
+
+                return ['key' => md5($p['image_url']), 'src' => $disk->exists($path) ? $disk->url($path) : $p['image_url'],
+                    'image_url' => $p['image_url'], 'source_url' => $p['source_url'] ?? null, 'why' => $p['why'] ?? null, 'code' => $p['code']];
+            })->values()->all();
     }
 
     public function examples(): HasMany

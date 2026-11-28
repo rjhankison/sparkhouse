@@ -33,6 +33,18 @@ class Examples
         return array_values($found);
     }
 
+    /** A Pinterest pick from the design book, chosen as the look for this item. */
+    public function fromPick(WishlistItem $item, array $pick): WishlistExample
+    {
+        $why = (string) ($pick['why'] ?? '');
+
+        return $item->examples()->updateOrCreate(['image_url' => $pick['image_url']], [
+            'source' => 'pick', 'url' => $pick['source_url'] ?? null, 'store' => 'Pinterest',
+            'title' => Str::limit($why ?: 'Pinterest pick', 250, ''),
+            'words' => self::lookWords($why), 'notes' => $pick['code'] ?? null,
+        ]);
+    }
+
     public function fromListing(Listing $l, ?string $notes = null): WishlistExample
     {
         $text = $l->title.' '.$l->body.' '.$l->dimensions;

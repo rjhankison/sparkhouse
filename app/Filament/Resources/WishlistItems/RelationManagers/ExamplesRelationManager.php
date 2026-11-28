@@ -18,6 +18,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Livewire\Attributes\On;
 
 /** Pieces Rich likes, from a store link or a match. Thrift matches that look like them rank higher. */
 class ExamplesRelationManager extends RelationManager
@@ -25,6 +26,12 @@ class ExamplesRelationManager extends RelationManager
     protected static string $relationship = 'examples';
 
     protected static ?string $title = 'Examples to look for';
+
+    #[On('examples-changed')]
+    public function examplesChanged(): void
+    {
+        // Re-render after a pick is chosen on the page above.
+    }
 
     public function form(Schema $schema): Schema
     {
