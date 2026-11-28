@@ -59,6 +59,12 @@ class PlanRooms
         return self::has($name) ? $name : (self::LEGACY[$name] ?? null);
     }
 
+    /** "the Great Room", but "Bedroom #2" (a numbered room reads without "the"). */
+    public static function the(string $name): string
+    {
+        return str_contains($name, '#') ? $name : "the {$name}";
+    }
+
     public static function anchor(string $name): string
     {
         return 'room-'.Str::slug(str_replace('#', '', $name));

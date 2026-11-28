@@ -142,11 +142,11 @@ class RoomFit
         $within = fn (float $f, int $pad) => $long <= $sl * $f + $pad && (! $short || $short <= $ss * $f + $pad);
 
         [$status, $rank, $note] = match (true) {
-            $within(1.0, 4) => ['fits', 0, "{$size} fits {$spot} in the {$roomName}."],
+            $within(1.0, 4) => ['fits', 0, "{$size} fits {$spot} in ".PlanRooms::the($roomName).'.'],
             $within(1.15, 6) => ['tight', 1, "{$size} is a bit over {$spot}; still workable."],
             // Room minus a 36" walkway on one side.
-            $roomLong && $long <= min($roomLong - 12, $sl * 1.5) && (! $short || $short <= min($roomShort - 36, $ss * 1.5 + 6)) => ['tight', 2, "{$size} is bigger than {$spot} but fits the {$roomName} if the layout shifts."],
-            default => ['too_big', 3, "{$size} won't fit {$spot}; the {$roomName} is ".Dim::feet($roomLong, $roomShort).'.'],
+            $roomLong && $long <= min($roomLong - 12, $sl * 1.5) && (! $short || $short <= min($roomShort - 36, $ss * 1.5 + 6)) => ['tight', 2, "{$size} is bigger than {$spot} but fits ".PlanRooms::the($roomName).' if the layout shifts.'],
+            default => ['too_big', 3, "{$size} won't fit {$spot}; ".PlanRooms::the($roomName).' is '.Dim::feet($roomLong, $roomShort).'.'],
         };
 
         if ($status !== 'too_big' && $roomLong) {

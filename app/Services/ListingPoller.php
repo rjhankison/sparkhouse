@@ -144,7 +144,7 @@ class ListingPoller
         }
 
         if ($firstRun && $hits->isNotEmpty()) {
-            $top = $hits->take(5)->map(fn ($h) => "- {$h->title} ({$h->priceLabel()})".($h->suggested_room ? " for the {$h->suggested_room}" : ''))->implode("\n");
+            $top = $hits->take(5)->map(fn ($h) => "- {$h->title} ({$h->priceLabel()})".($h->suggested_room ? ' for '.PlanRooms::the($h->suggested_room) : ''))->implode("\n");
             $this->ntfy->send("Sparkhouse alerts are live: {$hits->count()} matches to start", $top."\nOpen Sparkhouse for the full list.", tags: 'tada');
             Listing::whereIn('id', $hits->pluck('id'))->update(['notified_at' => now()]);
 
@@ -156,7 +156,7 @@ class ListingPoller
             $item = $h->wishlistItem;
             $this->ntfy->send(
                 trim($h->priceLabel().' '.$h->title),
-                ($h->suggested_room ? "For the {$h->suggested_room}: " : "For: {$item->name}. ").($h->suggestion ?? '')
+                ($h->suggested_room ? 'For '.PlanRooms::the($h->suggested_room).': ' : "For: {$item->name}. ").($h->suggestion ?? '')
                     ."\n".implode('; ', $h->reasons ?? []).($h->location ? " · {$h->location}" : ''),
                 click: $h->url,
                 attach: $h->image_url,

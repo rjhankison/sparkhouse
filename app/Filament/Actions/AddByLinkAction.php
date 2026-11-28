@@ -45,7 +45,7 @@ class AddByLinkAction
                 $l = $r['listing'];
                 Notification::make()
                     ->title('Added: score '.$l->score.($l->fit['label'] ?? null ? ' · '.$l->fit['label'] : ''))
-                    ->body(collect([$l->suggested_room ? 'For the '.$l->suggested_room : $l->wishlistItem->name, $l->fit['notes'][0] ?? null])->filter()->implode('. '))
+                    ->body(collect([$l->suggested_room ? 'For '.\App\Support\PlanRooms::the($l->suggested_room) : $l->wishlistItem->name, $l->fit['notes'][0] ?? null])->filter()->implode('. '))
                     ->success()->send();
             });
     }

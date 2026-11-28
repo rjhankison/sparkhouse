@@ -108,7 +108,7 @@
                 </div>
                 <div class="sw-body" x-on:pointerdown="down($event)" x-on:pointermove="move($event)" x-on:pointerup="up()" x-on:pointercancel="up()">
                     @if ($card->suggested_room)
-                        <a class="sw-room" href="{{ \App\Support\PlanRooms::url($card->suggested_room) }}" title="See it on the floor plan">For the {{ $card->suggested_room }} ›</a>
+                        <a class="sw-room" href="{{ \App\Support\PlanRooms::url($card->suggested_room) }}" title="See it on the floor plan">For {{ \App\Support\PlanRooms::the($card->suggested_room) }} ›</a>
                     @else
                         <span class="sw-room">{{ $card->wishlistItem?->label() }}</span>
                     @endif

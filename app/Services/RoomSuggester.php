@@ -22,7 +22,7 @@ class RoomSuggester
 
             return [
                 'room' => $room,
-                'text' => $room ? trim("For the {$room}. ".Str::of($item->notes ?? '')->before('. ')->finish('.')) : null,
+                'text' => $room ? trim('For '.PlanRooms::the($room).'. '.Str::of($item->notes ?? '')->before('. ')->finish('.')) : null,
             ];
         }
 

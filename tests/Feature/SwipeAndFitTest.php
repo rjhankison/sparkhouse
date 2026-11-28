@@ -139,7 +139,7 @@ class SwipeAndFitTest extends TestCase
             'suggested_room' => 'Bedroom #2', 'fit' => ['status' => 'unknown', 'label' => 'No size listed', 'notes' => [], 'slot' => null, 'room' => null]]);
 
         $page = Livewire::test(Swipe::class)
-            ->assertSee('For the Bedroom #2')->assertSee('Style 7/10')->assertSee('Email in Gmail')
+            ->assertSee('For Bedroom #2')->assertSee('Style 7/10')->assertSee('Email in Gmail')
             ->call('later', $bunk->id);
         $this->assertSame('later', $bunk->fresh()->status);
         $page->assertSee('All caught up')->call('showTab', 'later')->assertSee('Solid oak Amish bunk bed')->assertSee('Not asked yet');
