@@ -467,6 +467,34 @@
      "shape": "circle"
     },
     {
+     "id": "sofa-console",
+     "name": "Console table behind the return (+ 2 lamps)",
+     "x": 146,
+     "y": 141,
+     "w": 44,
+     "d": 10,
+     "kind": "table",
+     "code": "GR.11",
+     "size": "44-54\" W x 10\" D, ~30\" tall",
+     "wishlist_id": "sofa-console",
+     "thrift_budget_usd": 70,
+     "look_for": "narrow steel + wood sofa table, as tall as the sectional's back; two small lamps on it",
+     "note": "Marks the Kitchen edge of the Great Room. Leaves about 21\" behind it; the main walk to the Kitchen is on the stairs side"
+    },
+    {
+     "id": "plant2",
+     "name": "Tall plant at the end of the return",
+     "x": 194,
+     "y": 136,
+     "w": 20,
+     "d": 20,
+     "kind": "decor",
+     "code": "GR.12",
+     "size": "20\" pot, 5-6 ft tall",
+     "note": "Marks the corner where the Great Room ends",
+     "shape": "circle"
+    },
+    {
      "id": "screen",
      "name": "Projection area on the wall, 100\" (16:9)",
      "x": 228,
@@ -485,19 +513,20 @@
     "Center the sectional's main run on the image, about 9-10 ft from the wall (seat front ~7 ft, eyes ~9 ft): right for a 100\" image.",
     "No divider (Rich, Nov 28). The sectional's main run backs onto the front-door side and the tall plant softens the door line; the return backs onto the Kitchen.",
     "Rental: a ceiling mount is 2-4 screw holes into a joist plus a cord cover to an outlet. Get the landlord's OK in writing and spackle at move-out. No-holes options: a floor-to-ceiling tension-pole mount behind the sofa, or an ultra-short-throw projector on the media stand.",
+    "Evening lighting: warm 2700K lamps only in the Great Room (floor lamp + console lamps), Kitchen ceiling lights off. The change in light makes the two areas feel separate.",
     "Daytime light from the front windows rakes across this wall; use blackout or light-filtering curtains on tension rods for movies."
    ],
    "extras": [
     {
      "id": "hdmi-run",
-     "code": "GR.11",
+     "code": "GR.13",
      "name": "25 ft fiber HDMI + paintable raceway",
      "wishlist_id": "hdmi-run",
      "note": "Projector on the ceiling to the media stand, along the ceiling and down the wall"
     },
     {
      "id": "hdmi-switch",
-     "code": "GR.12",
+     "code": "GR.14",
      "name": "HDMI switch",
      "wishlist_id": "hdmi-switch",
      "note": "On the media stand"
@@ -554,6 +583,21 @@
    ],
    "items": [
     {
+     "id": "rug",
+     "name": "Rug 8x10 under the table",
+     "x": 12,
+     "y": 17,
+     "w": 96,
+     "d": 120,
+     "kind": "rug",
+     "size": "8' x 10'",
+     "wishlist_id": "dining-rug",
+     "thrift_budget_usd": 60,
+     "look_for": "flat-weave or low pile, washable, rust/olive/charcoal; chairs stay on it when pulled out",
+     "note": "Gives Dining its own floor, separate from the Great Room",
+     "code": "DI.1"
+    },
+    {
      "id": "table",
      "name": "Farmhouse or trestle table",
      "x": 41,
@@ -565,7 +609,7 @@
      "wishlist_id": "dining",
      "thrift_budget_usd": 200,
      "look_for": "solid or reclaimed wood top, steel or trestle base",
-     "code": "DI.1"
+     "code": "DI.2"
     },
     {
      "id": "bench",
@@ -578,7 +622,7 @@
      "size": "54\" x 14\"",
      "wishlist_id": "dining",
      "note": "Tucks under; kids love it",
-     "code": "DI.2"
+     "code": "DI.3"
     },
     {
      "id": "ch1",
@@ -590,7 +634,7 @@
      "kind": "seat",
      "size": "18\" x 18\"",
      "look_for": "Tolix-style steel or bentwood",
-     "code": "DI.3"
+     "code": "DI.4"
     },
     {
      "id": "ch2",
@@ -601,7 +645,7 @@
      "d": 18,
      "kind": "seat",
      "size": "18\" x 18\"",
-     "code": "DI.4"
+     "code": "DI.5"
     },
     {
      "id": "ch3",
@@ -612,7 +656,7 @@
      "d": 18,
      "kind": "seat",
      "size": "18\" x 18\"",
-     "code": "DI.5"
+     "code": "DI.6"
     },
     {
      "id": "ch4",
@@ -623,7 +667,7 @@
      "d": 18,
      "kind": "seat",
      "size": "18\" x 18\"",
-     "code": "DI.6"
+     "code": "DI.7"
     }
    ],
    "notes": [

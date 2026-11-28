@@ -931,6 +931,83 @@
       "max_length_in": 36,
       "max_width_in": 36,
       "room_name": "Great Room"
+    },
+    {
+      "id": "sofa-console",
+      "name": "Console table behind the sectional's return",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 3,
+      "max_price": 70,
+      "queries": [
+        "sofa table",
+        "console table",
+        "narrow console table",
+        "entryway table"
+      ],
+      "must_any": [
+        "sofa table",
+        "console",
+        "entryway table",
+        "entry table",
+        "hall table"
+      ],
+      "exclude": [
+        "media console",
+        "tv stand",
+        "game console",
+        "xbox",
+        "playstation"
+      ],
+      "boost": [
+        "narrow",
+        "steel",
+        "metal",
+        "iron",
+        "wood",
+        "industrial"
+      ],
+      "notes": "Separates the Great Room from the Kitchen: 44-54 in wide, about 10 in deep, about 30 in tall. Narrow steel and wood.",
+      "max_length_in": 56,
+      "max_width_in": 14,
+      "room_name": "Great Room"
+    },
+    {
+      "id": "dining-rug",
+      "name": "8x10 rug under the dining table",
+      "room": "Dining",
+      "source": "rich",
+      "priority": 3,
+      "max_price": 60,
+      "queries": [
+        "8x10 rug",
+        "area rug 8x10",
+        "flat weave rug"
+      ],
+      "must_any": [
+        "rug"
+      ],
+      "exclude": [
+        "rug pad only",
+        "runner",
+        "bath rug",
+        "doormat"
+      ],
+      "boost": [
+        "8x10",
+        "8 x 10",
+        "flat weave",
+        "flatweave",
+        "low pile",
+        "washable",
+        "wool"
+      ],
+      "notes": "8x10, flat-weave or low pile and washable, so chairs slide and spills clean up.",
+      "room_name": "Dining",
+      "craigslist_categories": [
+        "fua",
+        "hsa"
+      ]
     }
   ]
 }

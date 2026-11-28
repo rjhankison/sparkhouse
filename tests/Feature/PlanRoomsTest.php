@@ -124,10 +124,19 @@ class PlanRoomsTest extends TestCase
         $this->assertSame('GR.1 L sectional', $sofa->label());
         $this->assertSame(['LA.1'], WishlistItem::where('slug', 'cubbies')->first()->codes());
         $this->assertSame('GR.3 Media stand', WishlistItem::where('slug', 'coffee-tv')->first()->label());
-        $this->assertSame(['GR.11'], WishlistItem::where('slug', 'hdmi-run')->first()->codes());
+        $this->assertSame(['GR.13'], WishlistItem::where('slug', 'hdmi-run')->first()->codes());
         $this->assertSame(['GR.6'], WishlistItem::where('slug', 'projector')->first()->codes());
         $this->actingAs(User::factory()->create());
         $this->get(House::getUrl())->assertSee('GR.1 L sectional');
         Livewire::test(ListWishlistItems::class)->assertSee('B2.1');
+    }
+
+    public function test_sync_adds_only_new_wishlist_items(): void
+    {
+        WishlistItem::where('slug', 'dining-rug')->delete();
+        WishlistItem::where('slug', 'sofa')->update(['max_price' => 999]);
+        $this->artisan('sparkhouse:sync-wishlist')->expectsOutputToContain('dining-rug')->assertSuccessful();
+        $this->assertSame('Dining', WishlistItem::where('slug', 'dining-rug')->first()->room->name);
+        $this->assertSame(999, WishlistItem::where('slug', 'sofa')->first()->max_price);
     }
 }
