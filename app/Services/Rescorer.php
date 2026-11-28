@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Models\Listing;
 
-/** Re-scores saved listings that are still undecided (new or filtered out). Sends no alerts. */
+/** Re-scores undecided listings, and refreshes notes on kept or parked ones without changing their status. Sends no alerts. */
 class Rescorer
 {
     public function __construct(private ListingScorer $scorer, private RoomSuggester $suggester) {}
@@ -13,7 +13,10 @@ class Rescorer
     public function run(): array
     {
         $changed = 0;
-        Listing::with('wishlistItem')->whereIn('status', ['new', 'rejected'])->whereNull('decided_at')->orderBy('id')
+        Listing::with('wishlistItem')
+            ->where(fn ($q) => $q->whereIn('status', ['new', 'rejected'])->whereNull('decided_at')
+                ->orWhereIn('status', ['interested', 'later']))
+            ->orderBy('id')
             ->chunkById(200, function ($chunk) use (&$changed) {
                 foreach ($chunk as $l) {
                     if (! $l->wishlistItem) {
@@ -21,10 +24,15 @@ class Rescorer
                     }
                     $L = ['title' => $l->title, 'body' => $l->body ?? '', 'price' => $l->price, 'location' => $l->location];
                     $r = $this->scorer->score($L, $l->wishlistItem);
-                    $status = $r['score'] === null ? 'rejected' : 'new';
+                    // Kept or parked matches get fresh notes and scores but keep their status.
+                    $decided = in_array($l->status, ['interested', 'later'], true);
+                    $status = $decided ? $l->status : ($r['score'] === null ? 'rejected' : 'new');
                     $score = $r['score'] ?? -1;
                     if ($score !== $l->score || $status !== $l->status) {
                         $changed++;
+                    }
+                    if ($decided && $r['score'] === null) {
+                        continue;
                     }
                     $sg = $r['score'] !== null ? $this->suggester->suggest($L, $l->wishlistItem) : ['room' => null, 'text' => null];
                     $l->update(['suggested_room' => $sg['room'], 'suggestion' => $sg['text'], 'score' => $score, 'reasons' => $r['reasons'],
