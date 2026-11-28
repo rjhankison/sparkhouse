@@ -67,7 +67,14 @@ class ImportInspiration extends Command
             );
             $keep[] = $row->id;
         }
-        Inspiration::whereNotIn('id', $keep)->delete();
+        $gone = Inspiration::whereNotIn('id', $keep)->get();
+        foreach ($gone as $old) {
+            if ($old->path && ! Inspiration::where('path', $old->path)->whereKeyNot($old->id)->exists()) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($old->path);
+            }
+            $old->delete();
+        }
+        $this->line("Removed {$gone->count()} no longer in the manifest.");
         $this->info("Inspiration: {$saved} images saved, {$failed} failed, ".count($keep).' in the gallery.');
 
         return self::SUCCESS;
