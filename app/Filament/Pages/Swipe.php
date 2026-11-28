@@ -193,7 +193,7 @@ class Swipe extends Page
             'left' => $q->count(),
             'items' => WishlistItem::whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
                 // Ones Rich added by link always show, first.
-                ->where(fn (Builder $q) => $q->where('score', '>=', config('sparkhouse.alert_score') - 2)->orWhere('source', '!=', 'craigslist')))->orderBy('priority')->pluck('name', 'id'),
+                ->where(fn (Builder $q) => $q->where('score', '>=', config('sparkhouse.alert_score') - 2)->orWhere('source', '!=', 'craigslist')))->orderBy('priority')->get()->mapWithKeys(fn (WishlistItem $w) => [$w->id => $w->label()]),
             'reasonOptions' => ListingFeedback::REASONS,
             'chatReady' => ClaudeChat::configured(),
             'rooms' => Room::all()->mapWithKeys(fn ($r) => [$r->name => [

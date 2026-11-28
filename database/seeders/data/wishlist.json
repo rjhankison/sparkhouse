@@ -420,21 +420,24 @@
     },
     {
       "id": "coffee-tv",
-      "name": "Coffee table and TV stand",
+      "name": "Soundbar table",
       "room": "Great Room",
-      "source": "guess",
+      "source": "rich",
       "priority": 3,
-      "max_price": 100,
+      "max_price": 80,
       "queries": [
-        "coffee table",
-        "tv stand",
-        "media console"
+        "console table",
+        "sofa table",
+        "media console",
+        "entryway table"
       ],
       "must_any": [
-        "coffee table",
-        "tv stand",
+        "console",
+        "sofa table",
         "media",
-        "console"
+        "entryway table",
+        "entry table",
+        "hall table"
       ],
       "exclude": [
         "deck ",
@@ -447,12 +450,18 @@
         "xbox"
       ],
       "boost": [
-        "storage",
+        "steel",
+        "metal",
+        "iron",
+        "wood",
+        "industrial",
+        "open shelf",
+        "shelf",
         "solid wood"
       ],
-      "notes": "Guess.",
-      "max_length_in": 72,
-      "max_width_in": null,
+      "notes": "Holds the soundbar under the projection wall: 48-60 in wide, 12-16 in deep, 20-24 in tall (top under 30 in). Slim steel and wood with an open shelf.",
+      "max_length_in": 60,
+      "max_width_in": 16,
       "room_name": "Great Room"
     },
     {
@@ -834,42 +843,6 @@
         "ceramic"
       ],
       "notes": "Thrift the lamps; buy smart bulbs and LED strips new.",
-      "room_name": "Great Room"
-    },
-    {
-      "id": "sofa-divider",
-      "name": "Open steel shelf to back the sofa",
-      "room": "Great Room",
-      "source": "rich",
-      "priority": 2,
-      "max_price": 120,
-      "queries": [
-        "industrial bookshelf",
-        "metal bookcase",
-        "etagere",
-        "open shelving unit",
-        "pipe shelf"
-      ],
-      "must_any": [
-        "shelf",
-        "bookcase",
-        "etagere",
-        "shelving"
-      ],
-      "exclude": [
-        "wall shelf",
-        "floating",
-        "corner shelf"
-      ],
-      "boost": [
-        "steel",
-        "metal",
-        "iron",
-        "wood",
-        "industrial",
-        "open back"
-      ],
-      "notes": "48-54 in tall, 55-60 in wide, 14 in+ deep, bottom-heavy; it stands behind the sofa, not against a wall.",
       "room_name": "Great Room"
     },
     {

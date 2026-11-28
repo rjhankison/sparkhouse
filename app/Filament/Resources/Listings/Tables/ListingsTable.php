@@ -45,7 +45,7 @@ class ListingsTable
                     ->grow()
                     ->weight('medium')
                     ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true)
-                    ->description(fn (Listing $r) => $r->wishlistItem?->name),
+                    ->description(fn (Listing $r) => $r->wishlistItem?->label()),
                 TextColumn::make('suggested_room')
                     ->label('Room idea')
                     ->badge()

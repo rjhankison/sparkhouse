@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\Craigslist;
+use App\Services\DesignImporter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -34,6 +35,43 @@ class WishlistItem extends Model
     public function listings(): HasMany
     {
         return $this->hasMany(Listing::class);
+    }
+
+    /** Item codes from the design book (GR.1, B2.1, LA.1...), as Rich numbers things. */
+    public function codes(): array
+    {
+        return self::codeMap()[$this->slug] ?? [];
+    }
+
+    public function codeLabel(): ?string
+    {
+        return $this->codes() ? implode(', ', $this->codes()) : null;
+    }
+
+    /** "GR.1 L sectional" */
+    public function label(): string
+    {
+        return trim(($this->codeLabel() ?? '').' '.$this->name);
+    }
+
+    private static ?array $codes = null;
+
+    /** @return array<string, array<string>> slug => codes */
+    public static function codeMap(): array
+    {
+        if (self::$codes !== null && ! app()->runningUnitTests()) {
+            return self::$codes;
+        }
+        $d = DesignImporter::design() ?? [];
+        $map = [];
+        foreach (array_merge(collect($d['rooms'] ?? [])->flatMap(fn ($r) => $r['items'] ?? [])->all(), [$d['entry'] ?? []]) as $i) {
+            if (! empty($i['wishlist_id']) && ! empty($i['code'])) {
+                $map[$i['wishlist_id']][] = $i['code'];
+            }
+        }
+        $sort = fn ($c) => preg_replace_callback('/\d+/', fn ($m) => str_pad($m[0], 3, '0', STR_PAD_LEFT), $c);
+
+        return self::$codes = array_map(fn ($c) => collect($c)->unique()->sortBy($sort)->values()->all(), $map);
     }
 
     public function examples(): HasMany

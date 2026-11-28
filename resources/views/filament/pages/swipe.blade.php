@@ -110,7 +110,7 @@
                     @if ($card->suggested_room)
                         <a class="sw-room" href="{{ \App\Support\PlanRooms::url($card->suggested_room) }}" title="See it on the floor plan">For the {{ $card->suggested_room }} ›</a>
                     @else
-                        <span class="sw-room">{{ $card->wishlistItem?->name }}</span>
+                        <span class="sw-room">{{ $card->wishlistItem?->label() }}</span>
                     @endif
                     <div class="sw-headline">
                         @if ($card->style_score !== null)
@@ -120,7 +120,7 @@
                             <span class="sw-style {{ $card->upgrade_score >= 7 ? 'ok' : ($card->upgrade_score <= 3 ? 'bad' : '') }}" title="How much cheap fixes could improve it">Upgradable {{ $card->upgrade_score }}/10</span>
                         @endif
                     </div>
-                    <p class="sw-kicker">{{ $card->wishlistItem?->name }}</p>
+                    <p class="sw-kicker">{{ $card->wishlistItem?->label() }}</p>
                     <h2 class="sw-title"><a href="{{ $card->url }}" target="_blank" rel="noopener">{{ $card->title }}</a></h2>
                     <p class="sw-meta">{{ $card->location }} · found {{ $card->first_seen_at?->diffForHumans() }}</p>
                     <div class="sw-badges">

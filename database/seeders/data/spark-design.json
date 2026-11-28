@@ -322,64 +322,6 @@
    ],
    "items": [
     {
-     "id": "rug",
-     "name": "Wool or jute rug 8x10",
-     "x": 104,
-     "y": 26,
-     "w": 96,
-     "d": 120,
-     "kind": "rug",
-     "size": "8' x 10'",
-     "look_for": "vintage-wash or flat-weave, rust/olive/charcoal"
-    },
-    {
-     "id": "screen",
-     "name": "Projection area on the wall, 100\" (16:9)",
-     "x": 228,
-     "y": 43,
-     "w": 5,
-     "d": 87,
-     "kind": "av",
-     "size": "87\" W x 49\" H image",
-     "wishlist_id": "projector",
-     "note": "Projected straight onto the wall between the side windows; top edge about 84\" up, bottom about 35\". Optional: a slim fixed-frame screen"
-    },
-    {
-     "id": "console",
-     "name": "Low media console",
-     "x": 212,
-     "y": 52,
-     "w": 16,
-     "d": 66,
-     "kind": "storage",
-     "size": "66\" W x 16\" D, under 24\" tall",
-     "wishlist_id": "coffee-tv",
-     "thrift_budget_usd": 100,
-     "look_for": "steel frame + wood shelves, open; stays below the image"
-    },
-    {
-     "id": "spk-l",
-     "name": "Speaker",
-     "x": 218,
-     "y": 40,
-     "w": 10,
-     "d": 8,
-     "kind": "av",
-     "size": "8\" x 10\"",
-     "wishlist_id": "speakers"
-    },
-    {
-     "id": "spk-r",
-     "name": "Speaker",
-     "x": 218,
-     "y": 124,
-     "w": 10,
-     "d": 8,
-     "kind": "av",
-     "size": "8\" x 10\"",
-     "wishlist_id": "speakers"
-    },
-    {
      "id": "sofa",
      "name": "L sectional: main run (back to front door)",
      "x": 110,
@@ -387,6 +329,7 @@
      "w": 38,
      "d": 104,
      "kind": "seat",
+     "code": "GR.1",
      "size": "main ~104\" L x 38\" D",
      "wishlist_id": "sofa",
      "thrift_budget_usd": 400,
@@ -400,48 +343,37 @@
      "w": 40,
      "d": 38,
      "kind": "seat",
+     "code": "GR.1",
      "size": "return 78\" overall",
      "wishlist_id": "sofa",
-     "note": "Return's back faces the Kitchen and Dining. Keep it 78\" or shorter overall so 24\" stays open to the console"
+     "note": "Return's back faces the Kitchen and Dining. Keep it 78\" or shorter overall so 24\" stays open to the soundbar table"
     },
     {
-     "id": "coffee",
-     "name": "Round or square coffee table / ottoman",
-     "x": 158,
-     "y": 52,
-     "w": 36,
-     "d": 36,
-     "kind": "table",
-     "size": "36\" round or square",
-     "wishlist_id": "coffee-tv",
-     "look_for": "wood + steel or a leather ottoman; fits inside the L"
-    },
-    {
-     "id": "divider",
-     "name": "Open steel shelf divider (backs the sofa)",
-     "x": 92,
-     "y": 58,
+     "id": "soundbar-table",
+     "name": "Soundbar table (under the image)",
+     "x": 214,
+     "y": 60,
      "w": 14,
-     "d": 60,
+     "d": 54,
      "kind": "storage",
-     "size": "~60\" W x 14\" D x 48-54\" H",
-     "wishlist_id": "sofa-divider",
-     "thrift_budget_usd": 120,
-     "look_for": "black steel + wood open bookcase, bottom-heavy, 14\"+ deep; books and baskets on the low shelves",
-     "note": "Front-door side. The sectional's return now buffers the Kitchen side"
+     "code": "GR.2",
+     "size": "48-60\" W x 12-16\" D, 20-24\" tall",
+     "wishlist_id": "coffee-tv",
+     "thrift_budget_usd": 80,
+     "look_for": "slim steel + wood console or sofa table, open shelf for the soundbar and a streaming box",
+     "note": "Centered under the image. Keep the top below 30\" so the soundbar doesn't block the picture (image bottom ~35\" up)"
     },
     {
-     "id": "proj-mount",
-     "name": "Ceiling projector (mount over the divider)",
-     "x": 94,
-     "y": 80,
-     "w": 12,
-     "d": 12,
-     "kind": "av",
-     "size": "lens ~90\" up, ~11'1\" to the wall",
-     "wishlist_id": "projector-mount",
-     "note": "Throw 133\" for an 87\" wide image = throw ratio ~1.5. Pick a projector with a zoom range covering 1.4-1.6. Lens sits ~13\" above Rich's standing head",
-     "dashed": true
+     "id": "rug",
+     "name": "Wool or jute rug 8x10",
+     "x": 104,
+     "y": 26,
+     "w": 96,
+     "d": 120,
+     "kind": "rug",
+     "code": "GR.3",
+     "size": "8' x 10'",
+     "look_for": "vintage-wash or flat-weave, rust/olive/charcoal"
     },
     {
      "id": "plant",
@@ -451,19 +383,48 @@
      "w": 20,
      "d": 20,
      "kind": "decor",
+     "code": "GR.4",
      "size": "20\" pot, 5-6 ft tall",
      "note": "Softens the line from the front door to the sofa",
      "shape": "circle"
     },
     {
-     "id": "chair",
-     "name": "Leather or canvas sling chair",
-     "x": 158,
-     "y": 4,
-     "w": 32,
-     "d": 32,
-     "kind": "seat",
-     "size": "32\" x 32\""
+     "id": "proj-mount",
+     "name": "Ceiling projector + mount (behind the sofa)",
+     "x": 94,
+     "y": 80,
+     "w": 12,
+     "d": 12,
+     "kind": "av",
+     "code": "GR.5",
+     "size": "lens ~90\" up, ~11'1\" to the wall",
+     "wishlist_id": "projector-mount",
+     "note": "Throw 133\" for an 87\" wide image = throw ratio ~1.5. Pick a projector with a zoom range covering 1.4-1.6. Lens sits ~13\" above Rich's standing head",
+     "dashed": true
+    },
+    {
+     "id": "spk-l",
+     "name": "Speaker",
+     "x": 218,
+     "y": 40,
+     "w": 10,
+     "d": 8,
+     "kind": "av",
+     "code": "GR.6",
+     "size": "8\" x 10\"",
+     "wishlist_id": "speakers"
+    },
+    {
+     "id": "spk-r",
+     "name": "Speaker",
+     "x": 218,
+     "y": 124,
+     "w": 10,
+     "d": 8,
+     "kind": "av",
+     "code": "GR.6",
+     "size": "8\" x 10\"",
+     "wishlist_id": "speakers"
     },
     {
      "id": "lamp1",
@@ -473,6 +434,7 @@
      "w": 16,
      "d": 16,
      "kind": "light",
+     "code": "GR.7",
      "size": "16\" base",
      "wishlist_id": "lamps",
      "shape": "circle"
@@ -485,8 +447,21 @@
      "w": 15,
      "d": 34,
      "kind": "storage",
+     "code": "GR.8",
      "size": "34\" W x 15\" D",
      "note": "One of Rich's bookshelves, or a steel-frame shelf"
+    },
+    {
+     "id": "curtains",
+     "name": "Blackout curtains on tension rods",
+     "x": 70,
+     "y": 0,
+     "w": 110,
+     "d": 3,
+     "kind": "decor",
+     "code": "GR.9",
+     "size": "front window ~110\" W + 2 side windows",
+     "note": "Front and both side windows, for daytime movies"
     },
     {
      "id": "basket",
@@ -496,15 +471,28 @@
      "w": 18,
      "d": 18,
      "kind": "decor",
+     "code": "GR.10",
      "size": "18\" dia",
      "shape": "circle"
+    },
+    {
+     "id": "screen",
+     "name": "Projection area on the wall, 100\" (16:9)",
+     "x": 228,
+     "y": 43,
+     "w": 5,
+     "d": 87,
+     "kind": "av",
+     "size": "87\" W x 49\" H image",
+     "wishlist_id": "projector",
+     "note": "Projected straight onto the wall between the side windows; top edge about 84\" up, bottom about 35\". Optional: a slim fixed-frame screen"
     }
    ],
    "notes": [
     "Project onto the side wall (the one the plan marks for an optional fireplace): it is the only large blank wall. The front wall is mostly window, the left has the front door, closet and stairs, and the back is open to Dining and Kitchen.",
-    "Center the sofa on the image, about 9-10 ft from the wall (seat front ~7 ft, eyes ~9 ft): right for a 100\" image.",
-    "The divider stays on the front-door side behind the sofa, not toward the Kitchen: that is where your back was exposed, and the Kitchen side stays open for watching the kids.",
-    "Rental: a ceiling mount is 2-4 screw holes into a joist plus a cord cover to an outlet. Get the landlord's OK in writing and spackle at move-out. No-holes options: a floor-to-ceiling tension-pole mount behind the sofa, or an ultra-short-throw projector on the media console.",
+    "Center the sectional's main run on the image, about 9-10 ft from the wall (seat front ~7 ft, eyes ~9 ft): right for a 100\" image.",
+    "No divider or coffee table (Rich, Nov 28). The sectional's main run backs onto the front-door side and the tall plant softens the door line; the return backs onto the Kitchen.",
+    "Rental: a ceiling mount is 2-4 screw holes into a joist plus a cord cover to an outlet. Get the landlord's OK in writing and spackle at move-out. No-holes options: a floor-to-ceiling tension-pole mount behind the sofa, or an ultra-short-throw projector on the soundbar table.",
     "Daytime light from the front windows rakes across this wall; use blackout or light-filtering curtains on tension rods for movies."
    ],
    "alternatives": [
@@ -568,7 +556,8 @@
      "size": "66-72\" x 36-40\" max",
      "wishlist_id": "dining",
      "thrift_budget_usd": 200,
-     "look_for": "solid or reclaimed wood top, steel or trestle base"
+     "look_for": "solid or reclaimed wood top, steel or trestle base",
+     "code": "DI.1"
     },
     {
      "id": "bench",
@@ -580,7 +569,8 @@
      "kind": "seat",
      "size": "54\" x 14\"",
      "wishlist_id": "dining",
-     "note": "Tucks under; kids love it"
+     "note": "Tucks under; kids love it",
+     "code": "DI.2"
     },
     {
      "id": "ch1",
@@ -591,7 +581,8 @@
      "d": 18,
      "kind": "seat",
      "size": "18\" x 18\"",
-     "look_for": "Tolix-style steel or bentwood"
+     "look_for": "Tolix-style steel or bentwood",
+     "code": "DI.3"
     },
     {
      "id": "ch2",
@@ -601,7 +592,8 @@
      "w": 18,
      "d": 18,
      "kind": "seat",
-     "size": "18\" x 18\""
+     "size": "18\" x 18\"",
+     "code": "DI.4"
     },
     {
      "id": "ch3",
@@ -611,7 +603,8 @@
      "w": 18,
      "d": 18,
      "kind": "seat",
-     "size": "18\" x 18\""
+     "size": "18\" x 18\"",
+     "code": "DI.5"
     },
     {
      "id": "ch4",
@@ -621,7 +614,8 @@
      "w": 18,
      "d": 18,
      "kind": "seat",
-     "size": "18\" x 18\""
+     "size": "18\" x 18\"",
+     "code": "DI.6"
     }
    ],
    "notes": [
@@ -708,7 +702,8 @@
      "wishlist_id": "stools",
      "thrift_budget_usd": 100,
      "look_for": "black steel base, wood or cognac seat, footrest (the swing-out pin)",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "KI.1"
     },
     {
      "id": "stool2",
@@ -720,7 +715,8 @@
      "kind": "seat",
      "size": "24-26\" seat",
      "wishlist_id": "stools",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "KI.2"
     },
     {
      "id": "stool3",
@@ -732,7 +728,8 @@
      "kind": "seat",
      "size": "24-26\" seat",
      "wishlist_id": "stools",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "KI.3"
     },
     {
      "id": "kids-drawer",
@@ -743,7 +740,8 @@
      "d": 30,
      "kind": "zone",
      "size": "low drawer",
-     "note": "Lowest drawer nearest the island"
+     "note": "Lowest drawer nearest the island",
+     "code": "KI.4"
     }
    ],
    "notes": [
@@ -806,7 +804,8 @@
      "w": 96,
      "d": 120,
      "kind": "rug",
-     "size": "8' x 10'"
+     "size": "8' x 10'",
+     "code": "PS.1"
     },
     {
      "id": "bed",
@@ -817,7 +816,8 @@
      "d": 64,
      "kind": "bed",
      "size": "~64\" x 84\" with frame",
-     "note": "Size guessed: Rich is bringing his own bed. Headboard on the side wall, as the plan shows"
+     "note": "Size guessed: Rich is bringing his own bed. Headboard on the side wall, as the plan shows",
+     "code": "PS.2"
     },
     {
      "id": "ns1",
@@ -829,7 +829,8 @@
      "kind": "storage",
      "size": "22\" W x 16\" D",
      "wishlist_id": "primary-dresser",
-     "look_for": "steel + wood, or a small metal locker"
+     "look_for": "steel + wood, or a small metal locker",
+     "code": "PS.3"
     },
     {
      "id": "ns2",
@@ -840,7 +841,8 @@
      "d": 22,
      "kind": "storage",
      "size": "22\" W x 16\" D",
-     "wishlist_id": "primary-dresser"
+     "wishlist_id": "primary-dresser",
+     "code": "PS.4"
     },
     {
      "id": "dresser",
@@ -853,7 +855,8 @@
      "size": "60\" W x 18\" D",
      "wishlist_id": "primary-dresser",
      "thrift_budget_usd": 200,
-     "look_for": "dark wood 6-drawer with black pulls, dovetailed"
+     "look_for": "dark wood 6-drawer with black pulls, dovetailed",
+     "code": "PS.5"
     },
     {
      "id": "chair",
@@ -863,7 +866,8 @@
      "w": 32,
      "d": 32,
      "kind": "seat",
-     "size": "32\" x 32\""
+     "size": "32\" x 32\"",
+     "code": "PS.6"
     }
    ],
    "notes": [
@@ -934,7 +938,8 @@
      "wishlist_id": "bunk-bed",
      "thrift_budget_usd": 300,
      "look_for": "steel or solid hardwood, 400+ lb top rating, low-profile (top deck under 60\")",
-     "note": "Ladder on the open end. With an 8 ft ceiling, a 60\" deck + 6\" mattress leaves 30\" headroom. Measure first."
+     "note": "Ladder on the open end. With an 8 ft ceiling, a 60\" deck + 6\" mattress leaves 30\" headroom. Measure first.",
+     "code": "B2.1"
     },
     {
      "id": "dresser",
@@ -947,7 +952,8 @@
      "size": "36\" W x 18\" D",
      "wishlist_id": "kids-dresser",
      "thrift_budget_usd": 120,
-     "look_for": "solid wood 6-drawer or metal locker, anti-tip strap"
+     "look_for": "solid wood 6-drawer or metal locker, anti-tip strap",
+     "code": "B2.2"
     },
     {
      "id": "toys",
@@ -959,7 +965,8 @@
      "kind": "storage",
      "size": "30\" x 15\"",
      "wishlist_id": "toy-storage",
-     "thrift_budget_usd": 50
+     "thrift_budget_usd": 50,
+     "code": "B2.3"
     },
     {
      "id": "rug",
@@ -970,7 +977,8 @@
      "d": 44,
      "kind": "rug",
      "size": "4' round",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "B2.4"
     }
    ],
    "notes": [
@@ -1027,7 +1035,8 @@
      "size": "41\" x 80\"",
      "wishlist_id": "guest-bed",
      "thrift_budget_usd": 150,
-     "look_for": "iron or steel daybed with trundle"
+     "look_for": "iron or steel daybed with trundle",
+     "code": "B3.1"
     },
     {
      "id": "trundle",
@@ -1037,7 +1046,8 @@
      "w": 38,
      "d": 76,
      "kind": "zone",
-     "dashed": true
+     "dashed": true,
+     "code": "B3.2"
     },
     {
      "id": "desk",
@@ -1050,7 +1060,8 @@
      "size": "40\" W x 20\" D",
      "wishlist_id": "kids-desk",
      "thrift_budget_usd": 60,
-     "look_for": "steel hairpin or pipe legs, wood top"
+     "look_for": "steel hairpin or pipe legs, wood top",
+     "code": "B3.3"
     },
     {
      "id": "deskchair",
@@ -1060,7 +1071,8 @@
      "w": 17,
      "d": 17,
      "kind": "seat",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "B3.4"
     },
     {
      "id": "shelf",
@@ -1071,7 +1083,8 @@
      "d": 12,
      "kind": "storage",
      "size": "32\" W x 12\" D",
-     "note": "Anchor to a stud"
+     "note": "Anchor to a stud",
+     "code": "B3.5"
     },
     {
      "id": "toys",
@@ -1082,7 +1095,8 @@
      "d": 15,
      "kind": "storage",
      "size": "30\" x 15\"",
-     "wishlist_id": "toy-storage"
+     "wishlist_id": "toy-storage",
+     "code": "B3.6"
     },
     {
      "id": "cushion",
@@ -1093,7 +1107,8 @@
      "d": 24,
      "kind": "seat",
      "size": "24\"",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "B3.7"
     }
    ],
    "notes": [
@@ -1156,7 +1171,8 @@
      "size": "12' x 12'",
      "wishlist_id": "basement-flooring",
      "thrift_budget_usd": 300,
-     "look_for": "3/4\" rubber stall mats, Tractor Supply new or Craigslist lot"
+     "look_for": "3/4\" rubber stall mats, Tractor Supply new or Craigslist lot",
+     "code": "BA.1"
     },
     {
      "id": "rack",
@@ -1169,7 +1185,8 @@
      "size": "~49\" x 48\", 72-90\" tall",
      "wishlist_id": "gym-rack",
      "thrift_budget_usd": 300,
-     "note": "The 86\" bar overhangs the rack sides. Check ceiling height and joists first"
+     "note": "The 86\" bar overhangs the rack sides. Check ceiling height and joists first",
+     "code": "BA.2"
     },
     {
      "id": "bench",
@@ -1179,7 +1196,8 @@
      "w": 24,
      "d": 50,
      "kind": "gear",
-     "size": "~24\" x 50\""
+     "size": "~24\" x 50\"",
+     "code": "BA.3"
     },
     {
      "id": "weights",
@@ -1188,7 +1206,8 @@
      "y": 10,
      "w": 36,
      "d": 20,
-     "kind": "gear"
+     "kind": "gear",
+     "code": "BA.4"
     },
     {
      "id": "mirror",
@@ -1200,7 +1219,8 @@
      "kind": "decor",
      "size": "~6' wide",
      "wishlist_id": "gym-mirror",
-     "thrift_budget_usd": 60
+     "thrift_budget_usd": 60,
+     "code": "BA.5"
     },
     {
      "id": "drum-mat",
@@ -1211,7 +1231,8 @@
      "d": 48,
      "kind": "floor",
      "size": "4' x 6'",
-     "wishlist_id": "basement-flooring"
+     "wishlist_id": "basement-flooring",
+     "code": "BA.6"
     },
     {
      "id": "drums",
@@ -1222,7 +1243,8 @@
      "d": 66,
      "kind": "gear",
      "size": "~5'6\" x 5'6\"",
-     "note": "Rug over a stall mat cuts the noise that travels up"
+     "note": "Rug over a stall mat cuts the noise that travels up",
+     "code": "BA.7"
     },
     {
      "id": "shelving",
@@ -1233,7 +1255,8 @@
      "d": 48,
      "kind": "storage",
      "size": "48\" W x 18\" D",
-     "note": "Storage, totes"
+     "note": "Storage, totes",
+     "code": "BA.8"
     },
     {
      "id": "office-tiles",
@@ -1244,7 +1267,8 @@
      "d": 144,
      "kind": "floor",
      "size": "10' x 12'",
-     "wishlist_id": "basement-flooring"
+     "wishlist_id": "basement-flooring",
+     "code": "BA.9"
     },
     {
      "id": "desk",
@@ -1257,7 +1281,8 @@
      "size": "60\" x 30\"",
      "wishlist_id": "office",
      "thrift_budget_usd": 250,
-     "look_for": "solid wood or steel-frame desk; Steelcase / Herman Miller chair"
+     "look_for": "solid wood or steel-frame desk; Steelcase / Herman Miller chair",
+     "code": "BA.10"
     },
     {
      "id": "ochair",
@@ -1268,7 +1293,8 @@
      "d": 24,
      "kind": "seat",
      "wishlist_id": "office",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "BA.11"
     },
     {
      "id": "obook1",
@@ -1278,7 +1304,8 @@
      "w": 16,
      "d": 32,
      "kind": "storage",
-     "size": "32\" W x 12\" D"
+     "size": "32\" W x 12\" D",
+     "code": "BA.12"
     },
     {
      "id": "obook2",
@@ -1288,7 +1315,8 @@
      "w": 16,
      "d": 32,
      "kind": "storage",
-     "size": "32\" W x 12\" D"
+     "size": "32\" W x 12\" D",
+     "code": "BA.13"
     },
     {
      "id": "med-tiles",
@@ -1299,7 +1327,8 @@
      "d": 72,
      "kind": "floor",
      "size": "6' x 6'",
-     "wishlist_id": "basement-flooring"
+     "wishlist_id": "basement-flooring",
+     "code": "BA.14"
     },
     {
      "id": "med-rug",
@@ -1311,7 +1340,8 @@
      "kind": "rug",
      "size": "5' round",
      "wishlist_id": "meditation",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "BA.15"
     },
     {
      "id": "zafu",
@@ -1323,7 +1353,8 @@
      "kind": "seat",
      "size": "28\" mat",
      "wishlist_id": "meditation",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "BA.16"
     },
     {
      "id": "divider",
@@ -1334,7 +1365,8 @@
      "d": 82,
      "kind": "decor",
      "size": "3 panels, ~5' total",
-     "wishlist_id": "meditation"
+     "wishlist_id": "meditation",
+     "code": "BA.17"
     },
     {
      "id": "med-lamp",
@@ -1345,7 +1377,8 @@
      "d": 14,
      "kind": "light",
      "wishlist_id": "lamps",
-     "shape": "circle"
+     "shape": "circle",
+     "code": "BA.18"
     },
     {
      "id": "dehum",
@@ -1354,7 +1387,8 @@
      "y": 286,
      "w": 16,
      "d": 14,
-     "kind": "gear"
+     "kind": "gear",
+     "code": "BA.19"
     }
    ],
    "notes": [
@@ -1403,7 +1437,8 @@
      "w": 96,
      "d": 18,
      "kind": "storage",
-     "size": "2 x 48\" units"
+     "size": "2 x 48\" units",
+     "code": "GA.1"
     },
     {
      "id": "hooks",
@@ -1412,7 +1447,8 @@
      "y": 30,
      "w": 18,
      "d": 110,
-     "kind": "storage"
+     "kind": "storage",
+     "code": "GA.2"
     },
     {
      "id": "staging",
@@ -1424,7 +1460,8 @@
      "kind": "zone",
      "size": "7' x 9'",
      "note": "Inspect and clean pieces here before they come inside",
-     "dashed": true
+     "dashed": true,
+     "code": "GA.3"
     }
    ],
    "notes": []
@@ -1484,6 +1521,7 @@
   "thrift_budget_usd": 120,
   "look_for": "steel-frame hall tree or locker bench 42-48\" wide, wood seat",
   "location_note": "Recommended: Laundry (9'0\" x 5'1\"), on the long outside wall past the stacked washer/dryer. 48\" W x 16\" D bench leaves a ~45\" aisle. Garage wall beside the house door gets boots, sleds and outdoor gear only (unheated in winter). Measure before buying: plan dimensions are approximate.",
-  "location": "laundry"
+  "location": "laundry",
+  "code": "LA.1"
  }
 }

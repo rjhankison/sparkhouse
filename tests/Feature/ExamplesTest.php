@@ -104,7 +104,7 @@ class ExamplesTest extends TestCase
             'www.wayfair.com/*' => Http::response('<meta property="og:title" content="Industrial Bookcase, black steel and oak, 60&quot; W x 14&quot; D x 54&quot; H"><meta property="og:image" content="https://img.test/shelf.jpg">'),
             'www.amazon.com/*' => Http::response('<title>Robot Check</title>'),
         ]);
-        $item = $this->item('sofa-divider');
+        $item = $this->item('coffee-tv');
         Livewire::test(ExamplesRelationManager::class, ['ownerRecord' => $item, 'pageClass' => EditWishlistItem::class])
             ->callTableAction('fromLink', data: ['url' => 'https://www.wayfair.com/p/123', 'notes' => 'open back'])
             ->callTableAction('fromLink', data: ['url' => 'https://www.amazon.com/dp/B0X']);

@@ -47,7 +47,7 @@ class House extends Page
         return collect(PlanRooms::ROOMS)->map(fn ($r, $name) => $r + [
             'name' => $name,
             'anchor' => PlanRooms::anchor($name),
-            'items' => $rooms->get($name)?->wishlistItems->pluck('name')->all() ?? [],
+            'items' => $rooms->get($name)?->wishlistItems->where('active', true)->map->label()->values()->all() ?? [],
         ])->values()->all();
     }
 

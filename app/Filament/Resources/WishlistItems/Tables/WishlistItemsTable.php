@@ -25,6 +25,7 @@ class WishlistItemsTable
                 'listings as good_matches_count' => fn (Builder $l) => $l->where('score', '>=', config('sparkhouse.alert_score'))->whereIn('status', ['new', 'interested']),
             ]))
             ->columns([
+                TextColumn::make('code')->label('Code')->state(fn (WishlistItem $r) => $r->codeLabel())->placeholder('—')->color('gray')->size('sm'),
                 TextColumn::make('name')->searchable()->weight('medium')->wrap()
                     ->description(fn (WishlistItem $r) => $r->is_guess ? "Claude's guess" : null),
                 TextColumn::make('room.name')->label('Room')->sortable(),

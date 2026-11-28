@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Filament\Pages\House;
+use App\Filament\Resources\WishlistItems\Pages\ListWishlistItems;
 use App\Models\Listing;
 use App\Models\Room;
 use App\Models\User;
@@ -14,6 +15,7 @@ use App\Services\RoomSuggester;
 use App\Support\PlanRooms;
 use Database\Seeders\HomePlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 /** Rich's rule: every room the app names is a room as the floor plan on the House page labels it. */
@@ -113,5 +115,17 @@ class PlanRoomsTest extends TestCase
         $this->assertSame('Bedroom #2', $l->suggested_room);
         $this->assertSame('Fits Bedroom #2', $l->fit['label']);
         $this->assertSame('Bedroom #2', $l->fit['room']);
+    }
+
+    public function test_items_show_their_design_codes(): void
+    {
+        $sofa = WishlistItem::where('slug', 'sofa')->first();
+        $this->assertSame(['GR.1'], $sofa->codes());
+        $this->assertSame('GR.1 L sectional', $sofa->label());
+        $this->assertSame(['LA.1'], WishlistItem::where('slug', 'cubbies')->first()->codes());
+        $this->assertSame('GR.2 Soundbar table', WishlistItem::where('slug', 'coffee-tv')->first()->label());
+        $this->actingAs(User::factory()->create());
+        $this->get(House::getUrl())->assertSee('GR.1 L sectional');
+        Livewire::test(ListWishlistItems::class)->assertSee('B2.1');
     }
 }

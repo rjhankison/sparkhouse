@@ -54,7 +54,7 @@ class RoomInfolist
                             TextEntry::make('shopping')
                                 ->label('Shopping for this room')
                                 ->getStateUsing(fn (Room $r) => new HtmlString($r->wishlistItems()->orderBy('priority')->get()
-                                    ->map(fn ($i) => '<a class="underline" href="'.e(WishlistItemResource::getUrl('edit', ['record' => $i])).'">'.e($i->name).'</a>'
+                                    ->map(fn ($i) => '<a class="underline" href="'.e(WishlistItemResource::getUrl('edit', ['record' => $i])).'">'.e($i->label()).'</a>'
                                         .($i->bought_at ? ' ✓' : ''))
                                     ->implode('<br>') ?: '—')),
                             TextEntry::make('ideas')->listWithLineBreaks()->bulleted(),
