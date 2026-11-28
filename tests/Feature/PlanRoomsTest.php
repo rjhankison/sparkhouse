@@ -123,9 +123,9 @@ class PlanRoomsTest extends TestCase
         $this->assertSame(['GR.1'], $sofa->codes());
         $this->assertSame('GR.1 L sectional', $sofa->label());
         $this->assertSame(['LA.1'], WishlistItem::where('slug', 'cubbies')->first()->codes());
-        $this->assertSame('GR.2 Soundbar table', WishlistItem::where('slug', 'coffee-tv')->first()->label());
+        $this->assertSame('GR.3 Media stand', WishlistItem::where('slug', 'coffee-tv')->first()->label());
         $this->assertSame(['GR.11'], WishlistItem::where('slug', 'hdmi-run')->first()->codes());
-        $this->assertSame(['GR.5'], WishlistItem::where('slug', 'projector')->first()->codes());
+        $this->assertSame(['GR.6'], WishlistItem::where('slug', 'projector')->first()->codes());
         $this->actingAs(User::factory()->create());
         $this->get(House::getUrl())->assertSee('GR.1 L sectional');
         Livewire::test(ListWishlistItems::class)->assertSee('B2.1');

@@ -420,24 +420,20 @@
     },
     {
       "id": "coffee-tv",
-      "name": "Soundbar table",
+      "name": "Media stand",
       "room": "Great Room",
       "source": "rich",
       "priority": 3,
-      "max_price": 80,
+      "max_price": 100,
       "queries": [
-        "console table",
-        "sofa table",
         "media console",
-        "entryway table"
+        "tv stand",
+        "console table"
       ],
       "must_any": [
-        "console",
-        "sofa table",
         "media",
-        "entryway table",
-        "entry table",
-        "hall table"
+        "tv stand",
+        "console"
       ],
       "exclude": [
         "deck ",
@@ -459,9 +455,9 @@
         "shelf",
         "solid wood"
       ],
-      "notes": "Holds the soundbar under the projection wall: 48-60 in wide, 12-16 in deep, 20-24 in tall (top under 30 in). Slim steel and wood with an open shelf.",
-      "max_length_in": 60,
-      "max_width_in": 16,
+      "notes": "Holds the soundbar and consoles under the projection wall: about 60 in wide, 16 in deep, 20-24 in tall. Slim steel and wood with an open shelf.",
+      "max_length_in": 64,
+      "max_width_in": 18,
       "room_name": "Great Room"
     },
     {
@@ -762,51 +758,6 @@
       "quality_matters": true
     },
     {
-      "id": "speakers",
-      "name": "Speakers or soundbar",
-      "room": "Great Room, Basement",
-      "source": "rich",
-      "priority": 2,
-      "max_price": 250,
-      "queries": [
-        "bookshelf speakers",
-        "soundbar",
-        "sonos",
-        "powered speakers",
-        "receiver speakers"
-      ],
-      "must_any": [
-        "speaker",
-        "soundbar",
-        "sonos",
-        "receiver"
-      ],
-      "exclude": [
-        "bluetooth only",
-        "car",
-        "computer speaker",
-        "phone"
-      ],
-      "boost": [
-        "sonos",
-        "klipsch",
-        "polk",
-        "bose",
-        "yamaha",
-        "edifier",
-        "powered",
-        "subwoofer",
-        "pair"
-      ],
-      "notes": "Powered bookshelf speakers or a soundbar avoid needing a receiver.",
-      "room_name": "Great Room",
-      "craigslist_categories": [
-        "ela",
-        "sss"
-      ],
-      "quality_matters": true
-    },
-    {
       "id": "lamps",
       "name": "Lamps for warm accent lighting",
       "room": "Great Room, Primary Suite, Bedroom #2, Bedroom #3, Basement",
@@ -939,6 +890,47 @@
       "craigslist_categories": [
         "ela"
       ]
+    },
+    {
+      "id": "coffee-table",
+      "name": "Coffee table",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 3,
+      "max_price": 80,
+      "queries": [
+        "coffee table",
+        "square coffee table",
+        "round coffee table",
+        "leather ottoman"
+      ],
+      "must_any": [
+        "coffee table",
+        "cocktail table",
+        "ottoman"
+      ],
+      "exclude": [
+        "end table",
+        "side table",
+        "outdoor",
+        "patio",
+        "glass top"
+      ],
+      "boost": [
+        "solid wood",
+        "wood",
+        "steel",
+        "metal",
+        "iron",
+        "industrial",
+        "leather",
+        "square",
+        "round"
+      ],
+      "notes": "30-34 in square or round, 16-18 in tall. Wood and black steel, or a leather ottoman.",
+      "max_length_in": 36,
+      "max_width_in": 36,
+      "room_name": "Great Room"
     }
   ]
 }
