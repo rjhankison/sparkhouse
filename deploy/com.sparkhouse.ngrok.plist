@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Keeps an ngrok tunnel from your static domain to Herd's sparkhouse.test, so the phone app has
-     one fixed address. Replace YOUR-DOMAIN (e.g. something.ngrok-free.app) before installing.
+     one fixed address. Domain: https://sparkhouse.ngrok.app (reserved in the ngrok dashboard). Herd serves on 80 and routes by Host, so this tunnels to port 80 with Host sparkhouse.test (the 8080 in ngrok's sample command has nothing behind it).
      The authtoken stays in ~/.ngrok2/ngrok.yml; nothing secret lives in this file.
      Install:  cp deploy/com.sparkhouse.ngrok.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sparkhouse.ngrok.plist
      Check:    launchctl print gui/$(id -u)/com.sparkhouse.ngrok | grep -E 'state|pid'; tail storage/logs/ngrok.log
@@ -15,7 +15,7 @@
         <string>http</string>
         <!-- Herd's nginx on this Mac; the Host header picks the sparkhouse site. -->
         <string>127.0.0.1:80</string>
-        <string>--domain=YOUR-DOMAIN</string>
+        <string>--domain=sparkhouse.ngrok.app</string>
         <string>--host-header=sparkhouse.test</string>
         <string>--config=/Users/rich/.ngrok2/ngrok.yml</string>
         <string>--log=stdout</string>
