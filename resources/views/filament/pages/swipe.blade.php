@@ -107,10 +107,13 @@
                     <span class="sw-score" title="Overall match score">Match {{ $card->score }}</span>
                 </div>
                 <div class="sw-body" x-on:pointerdown="down($event)" x-on:pointermove="move($event)" x-on:pointerup="up()" x-on:pointercancel="up()">
+                    <span class="sw-room">{{ $card->suggested_room ? 'For the '.$card->suggested_room : $card->wishlistItem?->name }}</span>
                     <div class="sw-headline">
-                        <span class="sw-room">{{ $card->suggested_room ? 'For the '.$card->suggested_room : $card->wishlistItem?->name }}</span>
                         @if ($card->style_score !== null)
                             <span class="sw-style {{ $card->style_score >= 7 ? 'ok' : ($card->style_score <= 3 ? 'bad' : '') }}" title="How well it matches the Warm Industrial style">Style {{ $card->style_score }}/10</span>
+                        @endif
+                        @if ($card->upgrade_score !== null)
+                            <span class="sw-style {{ $card->upgrade_score >= 7 ? 'ok' : ($card->upgrade_score <= 3 ? 'bad' : '') }}" title="How much cheap fixes could improve it">Upgradable {{ $card->upgrade_score }}/10</span>
                         @endif
                     </div>
                     <p class="sw-kicker">{{ $card->wishlistItem?->name }}</p>
@@ -119,21 +122,34 @@
                     <div class="sw-badges">
                         @if ($fit)<span class="sw-badge {{ $fitClass }}">{{ $fit['label'] }}</span>@endif
                         @if ($card->weight_limit_lbs)<span class="sw-badge">Holds {{ $card->weight_limit_lbs }} lb</span>@endif
+                        @php($tall = $fit['tall'] ?? null)
+                        @if ($tall && $tall['status'] === 'good')<span class="sw-badge ok">Tall-friendly</span>
+                        @elseif ($tall && $tall['status'] === 'warn')<span class="sw-badge bad">Small for 6'5"</span>
+                        @elseif ($tall && $tall['status'] === 'unknown')<span class="sw-badge">Tall fit: ask</span>@endif
                     </div>
                     @if (! empty($fit['notes']))
                         <p class="sw-fit">{{ implode(' ', $fit['notes']) }}</p>
                     @endif
+                    @if (! empty($tall['note']))
+                        <p class="sw-fit">{{ $tall['note'] }}</p>
+                    @endif
                     @php($room = $rooms[$card->suggested_room] ?? null)
                     @if ($card->suggestion || $room)
                         <div class="sw-roomidea">
+                            <p class="sw-kicker">Room idea{{ $card->suggested_room ? ': '.$card->suggested_room : '' }}</p>
                             @if ($room)
-                                <a href="{{ $room['url'] }}" class="sw-roomimg"><img src="{{ $room['img'] }}" alt="{{ $card->suggested_room }} design" loading="lazy"></a>
+                                <a href="{{ $room['img'] }}" target="_blank" rel="noopener" title="Open full size"><img src="{{ $room['img'] }}" alt="{{ $card->suggested_room }} design" loading="lazy"></a>
                             @endif
-                            <div>
-                                <p class="sw-kicker">Room idea{{ $card->suggested_room ? ': '.$card->suggested_room : '' }}</p>
-                                <p class="sw-idea">{{ $card->suggestion ?? 'See the room plan for where it would go.' }}</p>
-                            </div>
+                            <p class="sw-idea">{{ $card->suggestion ?? 'See the room plan for where it would go.' }}</p>
                         </div>
+                    @endif
+                    @if ($card->upgrades)
+                        <details class="sw-ask" open>
+                            <summary>Upgrade ideas</summary>
+                            <ul class="sw-upgrades">
+                                @foreach ($card->upgrades as $u)<li><span>{{ $u['idea'] }}</span><span class="sw-cost">{{ $u['cost'] }}</span></li>@endforeach
+                            </ul>
+                        </details>
                     @endif
                     @if ($card->reasons)
                         <ul class="sw-why">@foreach (array_slice($card->reasons, 0, 6) as $r)<li>{{ $r }}</li>@endforeach</ul>
@@ -181,8 +197,12 @@
         .sw-dots button { width: .45rem; height: .45rem; border-radius: 999px; background: rgb(255 255 255 / .55); box-shadow: 0 0 2px rgb(0 0 0 / .4); }
         .sw-dots button.on { background: #fff; width: 1.1rem; }
         .sw-body { cursor: grab; touch-action: pan-y; }
-        .sw-roomidea { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; padding: .6rem; border-radius: .75rem; background: rgb(16 185 129 / .08); }
-        .sw-roomimg img { width: 5.5rem; height: 4.1rem; object-fit: cover; border-radius: .5rem; }
+        .sw-roomidea { display: grid; gap: .5rem; padding: .7rem; border-radius: .75rem; background: rgb(16 185 129 / .08); }
+        .sw-roomidea img { width: 100%; height: auto; border-radius: .6rem; background: #fff; }
+        .sw-headline { justify-content: flex-start; flex-wrap: wrap; }
+        .sw-upgrades { display: grid; gap: .4rem; margin-top: .5rem; font-size: .875rem; }
+        .sw-upgrades li { display: flex; justify-content: space-between; gap: .75rem; }
+        .sw-cost { white-space: nowrap; font-weight: 600; color: rgb(120 113 108); }
         .sw-nophoto { display: grid; place-items: center; height: 100%; color: rgb(120 113 108); }
         .sw-stamp { position: absolute; top: 1rem; padding: .2rem .6rem; border: 3px solid; border-radius: .4rem; font-weight: 800; font-size: 1.5rem; letter-spacing: .05em; opacity: 0; }
         .sw-stamp.keep { left: 1rem; color: #16a34a; transform: rotate(-12deg); }

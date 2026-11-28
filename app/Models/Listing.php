@@ -25,6 +25,7 @@ class Listing extends Model
             'reasons' => 'array',
             'fit' => 'array',
             'images' => 'array',
+            'upgrades' => 'array',
             'decided_at' => 'datetime',
             'contacted_at' => 'datetime',
             'notified_at' => 'datetime',

@@ -76,6 +76,15 @@ class ListingsTable
                     ->color(fn (?int $state) => match (true) { $state === null => 'gray', $state >= 7 => 'success', $state <= 3 => 'danger', default => 'gray' })
                     ->sortable()
                     ->placeholder('—'),
+                TextColumn::make('upgrade_score')
+                    ->label('Upgradable')
+                    ->suffix('/10')
+                    ->badge()
+                    ->color(fn (?int $state) => match (true) { $state === null => 'gray', $state >= 7 => 'success', $state <= 3 => 'danger', default => 'gray' })
+                    ->tooltip(fn (Listing $r) => collect($r->upgrades ?? [])->map(fn ($u) => "{$u['idea']} ({$u['cost']})")->implode("\n") ?: null)
+                    ->sortable()
+                    ->toggleable()
+                    ->placeholder('—'),
                 TextColumn::make('fit.label')
                     ->label('Size')
                     ->badge()

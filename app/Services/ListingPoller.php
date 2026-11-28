@@ -93,6 +93,8 @@ class ListingPoller
                             'dimensions' => $r['dimensions'] ?? null,
                             'fit' => $r['fit'] ?? null,
                             'style_score' => $r['style'] ?? null,
+                            'upgrade_score' => $r['upgrade']['score'] ?? null,
+                            'upgrades' => $r['upgrade']['ideas'] ?? null,
                             'suggested_room' => $suggestion['room'],
                             'suggestion' => $suggestion['text'],
                             'status' => $r['score'] === null ? 'rejected' : 'new',

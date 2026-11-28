@@ -44,6 +44,17 @@ class SellerMessage
             $asks[] = $slug === 'bunk-bed' ? 'the weight limit for the top bunk (I want to be able to climb up too)' : 'the weight limit';
         }
 
+        if (($l->fit['tall']['status'] ?? null) === 'unknown') {
+            $asks[] = match ($slug) {
+                'sofa' => "the seat depth and back height (I'm 6'5\")",
+                'stools' => 'the seat height',
+                'office' => "whether the seat and back adjust (I'm 6'5\")",
+                'bunk-bed' => 'the overall height',
+                default => null,
+            };
+            $asks = array_values(array_filter($asks));
+        }
+
         $lines = ["Hi! Is your {$name} still available?"];
         if ($asks) {
             $lines[] = 'If so, could you send me '.self::join($asks).'?';

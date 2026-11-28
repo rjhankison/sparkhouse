@@ -191,4 +191,44 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
             ->assertSee('Room idea: Bedroom 2 (kids)')->assertSee('Use it as the full-over-full bunk.')
             ->assertSee('storage/style/kids.png', false);
     }
+
+    public function test_upgrade_score_and_ideas(): void
+    {
+        $up = new \App\Services\UpgradeAdvisor;
+        $oak = $up->advise('Solid oak dresser, dovetail drawers, some scratches, dated brass pulls', $this->item('kids-dresser'));
+        $junk = $up->advise('Particle board dresser, one drawer broken', $this->item('kids-dresser'));
+        $this->assertGreaterThanOrEqual(8, $oak['score']);
+        $this->assertLessThanOrEqual(2, $junk['score']);
+        $this->assertStringContainsString('Restor-A-Finish', $oak['ideas'][0]['idea']);
+        $sofa = $up->advise('Microfiber sofa, sturdy frame', $this->item('sofa'));
+        $this->assertStringContainsString('slipcover', $sofa['ideas'][0]['idea']);
+
+        $r = (new ListingScorer)->score(['title' => 'Oak dresser', 'body' => 'Solid oak, scratches', 'price' => 80, 'location' => 'Madison'], $this->item('kids-dresser'));
+        $this->assertGreaterThanOrEqual(7, $r['upgrade']['score']);
+    }
+
+    public function test_tall_fit(): void
+    {
+        $tall = new \App\Services\TallFit;
+        $this->assertSame('warn', $tall->check('Cute loveseat', $this->item('sofa'))['status']);
+        $this->assertSame('good', $tall->check('Deep seat sofa 90" x 40" x 34"', $this->item('sofa'))['status']);
+        $this->assertSame('warn', $tall->check('Sofa 72" x 32"', $this->item('sofa'))['status']);
+        $this->assertSame('warn', $tall->check('Set of 4 bar height stools', $this->item('stools'))['status']);
+        $this->assertSame('good', $tall->check('Counter height stools 26" with footrest', $this->item('stools'))['status']);
+        $this->assertSame('good', $tall->check('Herman Miller Aeron chair', $this->item('office'))['status']);
+        $this->assertSame('warn', $tall->check('Mid back task chair', $this->item('office'))['status']);
+        $this->assertSame('good', $tall->check('Bunk bed 80" x 57" x 65"', $this->item('bunk-bed'))['status']);
+        $this->assertSame('warn', $tall->check('Bunk bed 80" x 57" x 78"', $this->item('bunk-bed'))['status']);
+
+        $base = ['title' => 'Sofa', 'price' => 150, 'location' => 'Madison'];
+        $love = (new ListingScorer)->score($base + ['body' => 'Loveseat, leather'], $this->item('sofa'));
+        $deep = (new ListingScorer)->score($base + ['body' => 'Deep seat sofa, leather'], $this->item('sofa'));
+        $this->assertGreaterThan($love['score'] + 3, $deep['score']);
+        $this->assertContains("may be small for 6'5\"", $love['reasons']);
+    }
+
+    public function test_installed_app_nav(): void
+    {
+        $this->get(Swipe::getUrl())->assertOk()->assertSee('sh-appnav', false)->assertSee('history.back()', false);
+    }
 }

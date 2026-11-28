@@ -212,6 +212,15 @@ class ListingScorer
             default => $fit['label'] === 'No size listed' ? [$why[] = 'no size listed, ask for measurements'] : null,
         };
 
+        $fit['tall'] = app(TallFit::class)->check($text, $item);
+        if ($fit['tall']['status'] === 'good') {
+            $s += 2;
+            $why[] = 'tall-friendly';
+        } elseif ($fit['tall']['status'] === 'warn') {
+            $s -= 3;
+            $why[] = "may be small for 6'5\"";
+        }
+
         $loc = mb_strtolower($listing['location'] ?? '');
         if ($loc !== '' && collect(array_slice(config('sparkhouse.nearby_towns'), 0, 6))->contains(fn ($t) => str_contains($loc, $t))) {
             $s += 1;
@@ -242,6 +251,7 @@ class ListingScorer
         // Lower-priority guesses need a better listing to alert.
         $s -= max(0, $item->priority - 2);
 
-        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null, 'fit' => $fit, 'style' => self::styleScore($text)];
+        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null, 'fit' => $fit, 'style' => self::styleScore($text),
+            'upgrade' => app(UpgradeAdvisor::class)->advise($text, $item)];
     }
 }
