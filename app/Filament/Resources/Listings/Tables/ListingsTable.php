@@ -4,17 +4,18 @@ namespace App\Filament\Resources\Listings\Tables;
 
 use App\Models\Listing;
 use App\Models\ListingFeedback;
-use App\Services\PreferenceLearner;
-use Filament\Forms\Components\CheckboxList;
-use Filament\Forms\Components\Textarea;
 use App\Models\WishlistItem;
+use App\Services\PreferenceLearner;
+use App\Support\PlanRooms;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
+use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\ImageColumn;
-use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -46,6 +47,7 @@ class ListingsTable
                 TextColumn::make('suggested_room')
                     ->label('Room idea')
                     ->badge()
+                    ->url(fn (Listing $r) => $r->suggested_room ? PlanRooms::url($r->suggested_room) : null)
                     ->color('primary')
                     ->description(fn (Listing $r) => $r->suggestion, position: 'below')
                     ->wrap()
@@ -73,14 +75,18 @@ class ListingsTable
                     ->label('Style')
                     ->suffix('/10')
                     ->badge()
-                    ->color(fn (?int $state) => match (true) { $state === null => 'gray', $state >= 7 => 'success', $state <= 3 => 'danger', default => 'gray' })
+                    ->color(fn (?int $state) => match (true) {
+                        $state === null => 'gray', $state >= 7 => 'success', $state <= 3 => 'danger', default => 'gray'
+                    })
                     ->sortable()
                     ->placeholder('—'),
                 TextColumn::make('upgrade_score')
                     ->label('Upgradable')
                     ->suffix('/10')
                     ->badge()
-                    ->color(fn (?int $state) => match (true) { $state === null => 'gray', $state >= 7 => 'success', $state <= 3 => 'danger', default => 'gray' })
+                    ->color(fn (?int $state) => match (true) {
+                        $state === null => 'gray', $state >= 7 => 'success', $state <= 3 => 'danger', default => 'gray'
+                    })
                     ->tooltip(fn (Listing $r) => collect($r->upgrades ?? [])->map(fn ($u) => "{$u['idea']} ({$u['cost']})")->implode("\n") ?: null)
                     ->sortable()
                     ->toggleable()

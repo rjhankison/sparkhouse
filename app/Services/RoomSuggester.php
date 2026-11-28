@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\WishlistItem;
+use App\Support\PlanRooms;
 use Illuminate\Support\Str;
 
 /**
@@ -16,16 +17,19 @@ class RoomSuggester
     {
         $slots = $this->slotsFor($item->slug);
         if (! $slots) {
+            // Only rooms on the floor plan; never a made-up area.
+            $room = PlanRooms::canonical($item->room?->name);
+
             return [
-                'room' => $item->room?->name,
-                'text' => $item->room ? trim("For the {$item->room->name}".($item->area ? " ({$item->area})" : '').'. '.Str::of($item->notes ?? '')->before('. ')->finish('.')) : null,
+                'room' => $room,
+                'text' => $room ? trim("For the {$room}. ".Str::of($item->notes ?? '')->before('. ')->finish('.')) : null,
             ];
         }
 
         $text = mb_strtolower($listing['title'].' '.($listing['body'] ?? ''));
         $slot = collect($slots)->sortByDesc(fn ($s) => $this->overlap($text, $s['slot']))->first();
         $s = $slot['slot'];
-        $roomName = DesignImporter::ROOM_MAP[$slot['room']['id']] ?? $item->room?->name;
+        $roomName = DesignImporter::ROOM_MAP[$slot['room']['id']] ?? PlanRooms::canonical($item->room?->name);
 
         $parts = [];
         $sentence = 'Use it as the '.self::label($s['name']);

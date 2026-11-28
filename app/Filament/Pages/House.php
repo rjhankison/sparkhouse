@@ -2,8 +2,11 @@
 
 namespace App\Filament\Pages;
 
+use App\Models\Room;
 use App\Services\HousePhotos;
+use App\Support\PlanRooms;
 use BackedEnum;
+use Carbon\Carbon;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Storage;
@@ -29,9 +32,23 @@ class House extends Page
             'cover' => $photos->firstWhere('cover', true) ?? $photos->first(),
             'photos' => $photos,
             'planUrl' => $plan ? Storage::disk('public')->url($plan) : null,
-            'moveIn' => \Carbon\Carbon::parse(config('sparkhouse.move_in'))->format('D M j'),
-            'early' => \Carbon\Carbon::parse(config('sparkhouse.early_access'))->format('D M j'),
+            'planImage' => Storage::disk('public')->exists('house/plan-page2.png') ? Storage::disk('public')->url('house/plan-page2.png') : null,
+            'planRooms' => $this->planRooms(),
+            'moveIn' => Carbon::parse(config('sparkhouse.move_in'))->format('D M j'),
+            'early' => Carbon::parse(config('sparkhouse.early_access'))->format('D M j'),
         ];
+    }
+
+    /** The rooms as the floor plan labels them, with what's planned for each. */
+    private function planRooms(): array
+    {
+        $rooms = Room::with('wishlistItems')->get()->keyBy('name');
+
+        return collect(PlanRooms::ROOMS)->map(fn ($r, $name) => $r + [
+            'name' => $name,
+            'anchor' => PlanRooms::anchor($name),
+            'items' => $rooms->get($name)?->wishlistItems->pluck('name')->all() ?? [],
+        ])->values()->all();
     }
 
     public function getSubheading(): ?string

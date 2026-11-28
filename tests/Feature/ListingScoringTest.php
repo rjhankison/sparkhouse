@@ -49,7 +49,7 @@ class ListingScoringTest extends TestCase
 
         $this->assertGreaterThanOrEqual(config('sparkhouse.alert_score'), $good['score']);
         $this->assertSame(800, $good['weight']);
-        $this->assertContains('fits bedroom 2 (kids)', $good['reasons']);
+        $this->assertContains('fits bedroom #2', $good['reasons']);
         $this->assertSame('fits', $good['fit']['status']);
         $this->assertLessThan($good['score'], $weak['score']);
     }

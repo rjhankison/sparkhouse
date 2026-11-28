@@ -51,7 +51,7 @@
                     </a>
                     <div class="sw-row-body">
                         <p class="sw-sheet-title">{{ $l->title }}</p>
-                        <p class="sw-meta">{{ $l->priceLabel() }} · {{ $l->suggested_room ?? $l->wishlistItem?->name }}@if ($l->style_score !== null) · style {{ $l->style_score }}/10 @endif</p>
+                        <p class="sw-meta">{{ $l->priceLabel() }} · @if ($l->suggested_room)<a class="underline" href="{{ \App\Support\PlanRooms::url($l->suggested_room) }}">{{ $l->suggested_room }}</a>@else{{ $l->wishlistItem?->name }}@endif@if ($l->style_score !== null) · style {{ $l->style_score }}/10 @endif</p>
                         <p class="sw-meta">{{ $l->contacted_at ? 'Asked '.$l->contacted_at->diffForHumans() : 'Not asked yet' }}</p>
                         @include('filament.pages.partials.ask-seller', ['l' => $l, 'open' => ! $l->contacted_at])
                         <div class="sw-row-actions">
@@ -107,7 +107,11 @@
                     <span class="sw-score" title="Overall match score">Match {{ $card->score }}</span>
                 </div>
                 <div class="sw-body" x-on:pointerdown="down($event)" x-on:pointermove="move($event)" x-on:pointerup="up()" x-on:pointercancel="up()">
-                    <span class="sw-room">{{ $card->suggested_room ? 'For the '.$card->suggested_room : $card->wishlistItem?->name }}</span>
+                    @if ($card->suggested_room)
+                        <a class="sw-room" href="{{ \App\Support\PlanRooms::url($card->suggested_room) }}" title="See it on the floor plan">For the {{ $card->suggested_room }} ›</a>
+                    @else
+                        <span class="sw-room">{{ $card->wishlistItem?->name }}</span>
+                    @endif
                     <div class="sw-headline">
                         @if ($card->style_score !== null)
                             <span class="sw-style {{ $card->style_score >= 7 ? 'ok' : ($card->style_score <= 3 ? 'bad' : '') }}" title="How well it matches the Warm Industrial style">Style {{ $card->style_score }}/10</span>
@@ -136,7 +140,7 @@
                     @php($room = $rooms[$card->suggested_room] ?? null)
                     @if ($card->suggestion || $room)
                         <div class="sw-roomidea">
-                            <p class="sw-kicker">Room idea{{ $card->suggested_room ? ': '.$card->suggested_room : '' }}</p>
+                            <p class="sw-kicker">Room idea @if ($card->suggested_room)· <a class="underline" href="{{ \App\Support\PlanRooms::url($card->suggested_room) }}">{{ $card->suggested_room }}</a>@endif</p>
                             @if ($room)
                                 <a href="{{ $room['img'] }}" target="_blank" rel="noopener" title="Open full size"><img src="{{ $room['img'] }}" alt="{{ $card->suggested_room }} design" loading="lazy"></a>
                             @endif

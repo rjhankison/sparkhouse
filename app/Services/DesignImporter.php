@@ -15,15 +15,16 @@ class DesignImporter
 {
     public const MARKER = '<!-- imported from spark-design.json; edits here are replaced on the next import -->';
 
-    /** Design-book room ids => app room names. */
+    /** Design-book room ids => rooms as the floor plan labels them (App\Support\PlanRooms). */
     public const ROOM_MAP = [
-        'great-room' => 'Great room',
-        'kitchen' => 'Kitchen and dining',
-        'dining' => 'Kitchen and dining',
-        'entry' => 'Entry drop zone',
-        'kids' => 'Bedroom 2 (kids)',
-        'br3' => 'Bedroom 3 (flex)',
-        'primary' => 'Primary suite',
+        'great-room' => 'Great Room',
+        'kitchen' => 'Kitchen',
+        'dining' => 'Dining',
+        // The drop zone goes in the back hall by the laundry, where the kids come in from the garage.
+        'entry' => 'Laundry',
+        'kids' => 'Bedroom #2',
+        'br3' => 'Bedroom #3',
+        'primary' => 'Primary Suite',
         'basement' => 'Basement',
         'garage' => 'Garage',
     ];

@@ -2,15 +2,21 @@
 
 namespace App\Filament\Pages;
 
+use App\Models\Inspiration;
+use App\Models\ListingFeedback;
 use App\Models\Setting;
+use App\Models\WishlistItem;
 use App\Services\DesignImporter;
 use App\Services\ListingScorer;
+use App\Services\PreferenceLearner;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /** The agreed look for the house, read from the design book, with a confirm step. */
 class Style extends Page
@@ -73,28 +79,29 @@ class Style extends Page
             'feedback' => array_reverse(Setting::get('style_feedback', [])),
             'gallery' => $this->gallery($d),
             'rentalScope' => (json_decode(@file_get_contents(database_path('seeders/data/style/manifest.json')) ?: '[]', true)['rental_scope'] ?? null),
-            'learned' => \App\Services\PreferenceLearner::current(),
-            'reasonLabels' => \App\Models\ListingFeedback::REASONS,
-            'itemNames' => \App\Models\WishlistItem::pluck('name', 'slug')->all(),
+            'learned' => PreferenceLearner::current(),
+            'reasonLabels' => ListingFeedback::REASONS,
+            'itemNames' => WishlistItem::pluck('name', 'slug')->all(),
         ];
     }
 
     /** Inspiration images grouped by room, in design-book room order, whole-house first. */
     private function gallery(array $design): array
     {
-        $names = collect($design['rooms'] ?? [])->pluck('name', 'id')->all();
+        // Headings use the floor plan's room names.
+        $names = collect($design['rooms'] ?? [])->mapWithKeys(fn ($r) => [$r['id'] => DesignImporter::ROOM_MAP[$r['id']] ?? $r['name']])->all();
         if (isset($design['entry']['id'])) {
-            $names[$design['entry']['id']] = $design['entry']['name'];
+            $names[$design['entry']['id']] = DesignImporter::ROOM_MAP[$design['entry']['id']] ?? $design['entry']['name'];
         }
         $order = array_merge(['house'], array_keys($names));
 
-        return \App\Models\Inspiration::whereNotNull('path')->orderBy('sort')->get()
+        return Inspiration::whereNotNull('path')->orderBy('sort')->get()
             ->groupBy('room_key')
             ->sortBy(fn ($g, $k) => ($i = array_search($k, $order, true)) === false ? 99 : $i)
             ->map(fn ($g, $k) => [
-                'name' => $k === 'house' ? 'Whole house' : ($names[$k] ?? \Illuminate\Support\Str::headline($k)),
+                'name' => $k === 'house' ? 'Whole house' : ($names[$k] ?? Str::headline($k)),
                 'images' => $g->map(fn ($i) => [
-                    'src' => \Illuminate\Support\Facades\Storage::disk('public')->url($i->path),
+                    'src' => Storage::disk('public')->url($i->path),
                     'title' => $i->title, 'why' => $i->why, 'pin' => $i->pin_url,
                 ])->all(),
             ])->values()->all();

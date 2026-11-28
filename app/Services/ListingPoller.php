@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Listing;
 use App\Models\PollRun;
 use App\Models\WishlistItem;
+use App\Support\PlanRooms;
 use Closure;
 use Throwable;
 
@@ -159,6 +160,7 @@ class ListingPoller
                     ."\n".implode('; ', $h->reasons ?? []).($h->location ? " · {$h->location}" : ''),
                 click: $h->url,
                 attach: $h->image_url,
+                roomUrl: $h->suggested_room ? rtrim(config('sparkhouse.public_url'), '/').PlanRooms::url($h->suggested_room) : null,
                 priority: $item->priority === 1 ? 'high' : 'default',
             );
             $h->update(['notified_at' => now()]);

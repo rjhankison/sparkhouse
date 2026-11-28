@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Listing;
 use App\Models\PollRun;
+use App\Models\WishlistItem;
 use Database\Seeders\HomePlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
@@ -72,14 +73,14 @@ class PollListingsTest extends TestCase
         $this->artisan('sparkhouse:poll')->assertSuccessful();
 
         $bunk = Listing::where('external_id', 'cl-7801234567')->first();
-        $this->assertSame('Bedroom 2 (kids)', $bunk->suggested_room);
+        $this->assertSame('Bedroom #2', $bunk->suggested_room);
         $this->assertSame('https://images.craigslist.org/00a0a_bunk_600x450.jpg', $bunk->image_url);
         $this->assertStringContainsString('Use it as the full-over-full', $bunk->suggestion);
 
         $this->fakeCraigslist(str_replace(['7801234569', 'Kids cubby bench w/ hooks'], ['7801234570', 'Solid oak kids cubby bench w/ hooks'], file_get_contents(base_path('tests/fixtures/craigslist-search.html'))));
         $this->artisan('sparkhouse:poll')->assertSuccessful();
         $push = Http::recorded(fn (Request $r) => str_contains($r->url(), 'ntfy.sh'))->last()[0];
-        $this->assertStringContainsString('For the Entry drop zone: Use it as the cubby bench', $push->body());
+        $this->assertStringContainsString('For the Laundry: Use it as the cubby bench', $push->body());
     }
 
     public function test_reposts_do_not_alert_twice(): void
@@ -95,7 +96,7 @@ class PollListingsTest extends TestCase
     public function test_bought_items_are_not_searched(): void
     {
         $this->fakeCraigslist();
-        \App\Models\WishlistItem::query()->update(['active' => false]);
+        WishlistItem::query()->update(['active' => false]);
         $this->artisan('sparkhouse:poll')->assertSuccessful();
         Http::assertNotSent(fn (Request $r) => str_contains($r->url(), 'craigslist'));
     }

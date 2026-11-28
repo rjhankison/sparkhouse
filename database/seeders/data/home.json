@@ -172,7 +172,7 @@
   ],
   "rooms": [
     {
-      "name": "Great room",
+      "name": "Great Room",
       "size": "19'5\" x 14'4\"",
       "feel": "Comfortable, warm, kid-proof",
       "ideas": [
@@ -196,25 +196,37 @@
       "length_in": 172
     },
     {
-      "name": "Kitchen and dining",
-      "size": "Kitchen 15'2\" x 10'0\", dining 12'10\" x 10'0\" (dining size shown)",
+      "name": "Kitchen",
+      "size": "15' 2\" x 10' 0\"",
       "feel": "Easy mornings",
       "ideas": [
         "Counter stools at the island for breakfast and homework",
-        "A low drawer or shelf for kids' cups and snacks so they can help themselves",
+        "A low drawer or shelf for kids' cups and snacks so they can help themselves"
+      ],
+      "wishlist": [
+        "stools"
+      ],
+      "guess": false,
+      "width_in": 182,
+      "length_in": 120
+    },
+    {
+      "name": "Dining",
+      "size": "12' 10\" x 10' 0\"",
+      "feel": "Family dinners",
+      "ideas": [
         "Weekly calendar on the fridge showing which days are at your place"
       ],
       "wishlist": [
-        "dining",
-        "stools"
+        "dining"
       ],
-      "guess": true,
+      "guess": false,
       "width_in": 154,
       "length_in": 120
     },
     {
-      "name": "Entry drop zone",
-      "size": "Laundry is 9'0\" x 5'1\"; cubbies go here or by the front door",
+      "name": "Laundry",
+      "size": "9' 0\" x 5' 1\"; the drop zone goes in the back hall by the laundry, or by the front door",
       "feel": "One place for everything",
       "ideas": [
         "Cubbies with one bin and two hooks per kid, labeled with their names",
@@ -230,7 +242,7 @@
       "length_in": 61
     },
     {
-      "name": "Bedroom 2 (kids)",
+      "name": "Bedroom #2",
       "size": "BR2 is the slightly larger kids' room",
       "feel": "Exciting, theirs",
       "ideas": [
@@ -249,7 +261,7 @@
       "length_in": 138
     },
     {
-      "name": "Bedroom 3 (flex)",
+      "name": "Bedroom #3",
       "size": "flex room",
       "feel": "Play and reading room, guest room later",
       "ideas": [
@@ -266,7 +278,7 @@
       "length_in": 133
     },
     {
-      "name": "Primary suite",
+      "name": "Primary Suite",
       "size": "your room",
       "feel": "Calm, uncluttered",
       "ideas": [

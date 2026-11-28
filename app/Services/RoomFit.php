@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\WishlistItem;
+use App\Support\PlanRooms;
 
 /**
  * Checks a listing's size against the house: the planned spot in the design book's to-scale
@@ -133,7 +134,7 @@ class RoomFit
         $roomLong = max($room['width_in'] ?? 0, $room['depth_in'] ?? 0);
         $roomShort = min($room['width_in'] ?? 0, $room['depth_in'] ?? 0);
         $name = RoomSuggester::label($slot['name']);
-        $roomName = DesignImporter::ROOM_MAP[$room['id']] ?? ($room['name'] ?? 'the room');
+        $roomName = DesignImporter::ROOM_MAP[$room['id']] ?? PlanRooms::canonical($room['name'] ?? null) ?? 'the room';
         $spot = "the {$name} spot ({$sl}\" x {$ss}\")";
         $size = $long.'"'.($short ? " x {$short}\"" : '');
 

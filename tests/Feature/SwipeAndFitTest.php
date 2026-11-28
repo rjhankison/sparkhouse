@@ -127,8 +127,8 @@ class SwipeAndFitTest extends TestCase
 
     public function test_swipe_page_renders(): void
     {
-        $this->listing('bunk-bed', 'Oak bunk', ['fit' => ['status' => 'fits', 'label' => 'Fits Bedroom 2 (kids)', 'notes' => ['Fits the spot.'], 'slot' => null, 'room' => null]]);
-        $this->get(Swipe::getUrl())->assertOk()->assertSee('Oak bunk')->assertSee('Fits Bedroom 2 (kids)');
+        $this->listing('bunk-bed', 'Oak bunk', ['fit' => ['status' => 'fits', 'label' => 'Fits Bedroom #2', 'notes' => ['Fits the spot.'], 'slot' => null, 'room' => null]]);
+        $this->get(Swipe::getUrl())->assertOk()->assertSee('Oak bunk')->assertSee('Fits Bedroom #2');
         $this->assertStringContainsString('/swipe', file_get_contents(resource_path('pwa/manifest.webmanifest')));
     }
 
@@ -136,10 +136,10 @@ class SwipeAndFitTest extends TestCase
     {
         $bunk = $this->listing('bunk-bed', 'Solid oak Amish bunk bed', ['score' => 10, 'price' => 700,
             'body' => 'Solid oak, converts to twins. Call 608-555-0142.', 'style_score' => 7,
-            'suggested_room' => 'Bedroom 2 (kids)', 'fit' => ['status' => 'unknown', 'label' => 'No size listed', 'notes' => [], 'slot' => null, 'room' => null]]);
+            'suggested_room' => 'Bedroom #2', 'fit' => ['status' => 'unknown', 'label' => 'No size listed', 'notes' => [], 'slot' => null, 'room' => null]]);
 
         $page = Livewire::test(Swipe::class)
-            ->assertSee('For the Bedroom 2 (kids)')->assertSee('Style 7/10')->assertSee('Email in Gmail')
+            ->assertSee('For the Bedroom #2')->assertSee('Style 7/10')->assertSee('Email in Gmail')
             ->call('later', $bunk->id);
         $this->assertSame('later', $bunk->fresh()->status);
         $page->assertSee('All caught up')->call('showTab', 'later')->assertSee('Solid oak Amish bunk bed')->assertSee('Not asked yet');
@@ -194,10 +194,10 @@ class SwipeAndFitTest extends TestCase
         ], $pics);
 
         $this->listing('bunk-bed', 'Oak bunk', ['image_url' => $pics[0], 'images' => $pics,
-            'suggested_room' => 'Bedroom 2 (kids)', 'suggestion' => 'Use it as the full-over-full bunk.']);
+            'suggested_room' => 'Bedroom #2', 'suggestion' => 'Use it as the full-over-full bunk.']);
         Livewire::test(Swipe::class)
             ->assertSee('1 / 3')->assertSee('00c0c_ccc333_600x450.jpg', false)
-            ->assertSee('Room idea: Bedroom 2 (kids)')->assertSee('Use it as the full-over-full bunk.')
+            ->assertSee('Room idea')->assertSee('href="/house#room-bedroom-2"', false)->assertSee('Use it as the full-over-full bunk.')
             ->assertSee('storage/style/kids.png', false);
     }
 

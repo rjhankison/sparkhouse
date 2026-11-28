@@ -20,7 +20,7 @@
     {
       "id": "bunk-bed",
       "name": "Bunk bed that holds an adult on top",
-      "room": "Kids' bedroom (10' x 11')",
+      "room": "Bedroom #2",
       "source": "rich",
       "priority": 1,
       "max_price": 750,
@@ -61,7 +61,7 @@
       "notes": "Top bunk must be rated for an adult. Alerts show any weight limit found in the listing; if none is stated, look up the model and ask the seller. Full-over-full (about 57\" x 80\") fits the 10x11 room. Plan on new mattresses rather than used.",
       "max_length_in": 84,
       "max_width_in": null,
-      "room_name": "Bedroom 2 (kids)",
+      "room_name": "Bedroom #2",
       "craigslist_categories": [
         "fua",
         "bab"
@@ -70,7 +70,7 @@
     {
       "id": "cubbies",
       "name": "Cubbies / hall tree for backpacks and coats",
-      "room": "Entry or laundry area",
+      "room": "Laundry",
       "source": "rich",
       "priority": 1,
       "max_price": 120,
@@ -111,7 +111,7 @@
       "notes": "Two kids, so look for at least two cubbies plus 4 or more hooks.",
       "max_length_in": 72,
       "max_width_in": null,
-      "room_name": "Entry drop zone"
+      "room_name": "Laundry"
     },
     {
       "id": "basement-flooring",
@@ -166,7 +166,7 @@
     {
       "id": "gym-rack",
       "name": "Squat / power rack",
-      "room": "Basement gym",
+      "room": "Basement",
       "source": "guess",
       "priority": 2,
       "max_price": 300,
@@ -206,7 +206,7 @@
     {
       "id": "gym-mirror",
       "name": "Large wall mirror for the gym",
-      "room": "Basement gym",
+      "room": "Basement",
       "source": "guess",
       "priority": 3,
       "max_price": 60,
@@ -240,7 +240,7 @@
     {
       "id": "meditation",
       "name": "Meditation corner: cushion, rug, room divider",
-      "room": "Basement meditation area",
+      "room": "Basement",
       "source": "rich",
       "priority": 2,
       "max_price": 100,
@@ -285,7 +285,7 @@
     {
       "id": "sofa",
       "name": "Sofa or sectional",
-      "room": "Great room",
+      "room": "Great Room",
       "source": "guess",
       "priority": 2,
       "max_price": 300,
@@ -331,7 +331,7 @@
       "notes": "Guess. Smoke- and pet-free listings get a boost.",
       "max_length_in": 108,
       "max_width_in": 95,
-      "room_name": "Great room"
+      "room_name": "Great Room"
     },
     {
       "id": "dining",
@@ -378,7 +378,7 @@
       "notes": "Guess.",
       "max_length_in": 78,
       "max_width_in": 44,
-      "room_name": "Kitchen and dining"
+      "room_name": "Dining"
     },
     {
       "id": "stools",
@@ -417,12 +417,12 @@
         "backs"
       ],
       "notes": "Guess. Counter height is 24\" to 26\" seat; verify the island height.",
-      "room_name": "Kitchen and dining"
+      "room_name": "Kitchen"
     },
     {
       "id": "coffee-tv",
       "name": "Coffee table and TV stand",
-      "room": "Great room",
+      "room": "Great Room",
       "source": "guess",
       "priority": 3,
       "max_price": 100,
@@ -454,12 +454,12 @@
       "notes": "Guess.",
       "max_length_in": 72,
       "max_width_in": null,
-      "room_name": "Great room"
+      "room_name": "Great Room"
     },
     {
       "id": "kids-dresser",
       "name": "Kids' dresser",
-      "room": "Kids' bedroom",
+      "room": "Bedroom #2",
       "source": "guess",
       "priority": 2,
       "max_price": 120,
@@ -485,7 +485,7 @@
       "notes": "Guess. Anchor it to the wall (anti-tip kit).",
       "max_length_in": 60,
       "max_width_in": null,
-      "room_name": "Bedroom 2 (kids)",
+      "room_name": "Bedroom #2",
       "craigslist_categories": [
         "fua",
         "bab"
@@ -494,7 +494,7 @@
     {
       "id": "primary-dresser",
       "name": "Primary bedroom dresser and nightstands",
-      "room": "Primary bedroom",
+      "room": "Primary Suite",
       "source": "guess",
       "priority": 3,
       "max_price": 200,
@@ -524,12 +524,12 @@
       "notes": "Guess. You're bringing a bed, so this skips bed frames.",
       "max_length_in": 72,
       "max_width_in": null,
-      "room_name": "Primary suite"
+      "room_name": "Primary Suite"
     },
     {
       "id": "office",
       "name": "Desk and office chair",
-      "room": "Basement office",
+      "room": "Basement",
       "source": "guess",
       "priority": 2,
       "max_price": 250,
@@ -606,7 +606,7 @@
     {
       "id": "kids-desk",
       "name": "Small desk for homework",
-      "room": "Kids' bedroom or spare room",
+      "room": "Bedroom #3",
       "source": "guess",
       "priority": 3,
       "max_price": 60,
@@ -633,7 +633,7 @@
       "notes": "Guess, for the 8-year-old.",
       "max_length_in": 48,
       "max_width_in": null,
-      "room_name": "Bedroom 3 (flex)",
+      "room_name": "Bedroom #3",
       "craigslist_categories": [
         "fua",
         "bab"
@@ -642,7 +642,7 @@
     {
       "id": "toy-storage",
       "name": "Toy storage (bins or organizer)",
-      "room": "Kids' room or great room",
+      "room": "Bedroom #2",
       "source": "guess",
       "priority": 3,
       "max_price": 50,
@@ -663,7 +663,7 @@
         "trofast"
       ],
       "notes": "Guess. You're bringing toys and bookshelves, so this is just bins.",
-      "room_name": "Bedroom 2 (kids)",
+      "room_name": "Bedroom #2",
       "quality_matters": false,
       "craigslist_categories": [
         "fua",
@@ -673,7 +673,7 @@
     {
       "id": "guest-bed",
       "name": "Bed or daybed for the third bedroom",
-      "room": "Bedroom 3 (10' x 11'1\")",
+      "room": "Bedroom #3",
       "source": "guess",
       "priority": 4,
       "max_price": 150,
@@ -700,12 +700,12 @@
       "notes": "Guess and low priority. Useful if the kids later want separate rooms.",
       "max_length_in": 84,
       "max_width_in": null,
-      "room_name": "Bedroom 3 (flex)"
+      "room_name": "Bedroom #3"
     },
     {
       "id": "projector",
       "name": "Video projector and screen",
-      "room": "Great room",
+      "room": "Great Room",
       "source": "rich",
       "priority": 2,
       "max_price": 350,
@@ -742,7 +742,7 @@
         "screen"
       ],
       "notes": "Aim for native 1080p and 2,500+ lumens so it works with some room light. Ask the seller for lamp hours (bulb life).",
-      "room_name": "Great room",
+      "room_name": "Great Room",
       "craigslist_categories": [
         "ela",
         "sss"
@@ -752,7 +752,7 @@
     {
       "id": "speakers",
       "name": "Speakers or soundbar",
-      "room": "Great room (and basement gym)",
+      "room": "Great Room, Basement",
       "source": "rich",
       "priority": 2,
       "max_price": 250,
@@ -787,7 +787,7 @@
         "pair"
       ],
       "notes": "Powered bookshelf speakers or a soundbar avoid needing a receiver.",
-      "room_name": "Great room",
+      "room_name": "Great Room",
       "craigslist_categories": [
         "ela",
         "sss"
@@ -797,7 +797,7 @@
     {
       "id": "lamps",
       "name": "Lamps for warm accent lighting",
-      "room": "Great room, bedrooms, meditation corner",
+      "room": "Great Room, Primary Suite, Bedroom #2, Bedroom #3, Basement",
       "source": "rich",
       "priority": 3,
       "max_price": 60,
@@ -831,7 +831,7 @@
         "ceramic"
       ],
       "notes": "Thrift the lamps; buy smart bulbs and LED strips new.",
-      "room_name": "Great room"
+      "room_name": "Great Room"
     }
   ]
 }
