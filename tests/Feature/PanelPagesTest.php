@@ -109,6 +109,18 @@ class PanelPagesTest extends TestCase
         $this->assertSame('More black metal', \App\Models\Setting::get('style_feedback')[0]['note']);
     }
 
+    public function test_style_inspiration_gallery(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        \Illuminate\Support\Facades\Http::fake(['i.pinimg.com/*' => \Illuminate\Support\Facades\Http::response('IMG')]);
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $this->artisan('sparkhouse:import-inspiration', ['--dir' => base_path('tests/fixtures/style')])->assertSuccessful();
+        $this->assertSame(2, \App\Models\Inspiration::whereNotNull('path')->count());
+        $this->get(\App\Filament\Pages\Style::getUrl())->assertOk()
+            ->assertSeeInOrder(['Inspiration', 'Whole house', 'Moody greige', 'Great room', 'Black steel and cognac'])
+            ->assertSee('https://www.pinterest.com/pin/1/', false);
+    }
+
     public function test_one_click_decline(): void
     {
         $listing = Listing::first();

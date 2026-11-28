@@ -71,7 +71,29 @@ class Style extends Page
             'confirmation' => Setting::get('style_confirmation'),
             'confirmedCurrent' => self::confirmedCurrent(),
             'feedback' => array_reverse(Setting::get('style_feedback', [])),
+            'gallery' => $this->gallery($d),
         ];
+    }
+
+    /** Inspiration images grouped by room, in design-book room order, whole-house first. */
+    private function gallery(array $design): array
+    {
+        $names = collect($design['rooms'] ?? [])->pluck('name', 'id')->all();
+        if (isset($design['entry']['id'])) {
+            $names[$design['entry']['id']] = $design['entry']['name'];
+        }
+        $order = array_merge(['house'], array_keys($names));
+
+        return \App\Models\Inspiration::whereNotNull('path')->orderBy('sort')->get()
+            ->groupBy('room_key')
+            ->sortBy(fn ($g, $k) => ($i = array_search($k, $order, true)) === false ? 99 : $i)
+            ->map(fn ($g, $k) => [
+                'name' => $k === 'house' ? 'Whole house' : ($names[$k] ?? \Illuminate\Support\Str::headline($k)),
+                'images' => $g->map(fn ($i) => [
+                    'src' => \Illuminate\Support\Facades\Storage::disk('public')->url($i->path),
+                    'title' => $i->title, 'why' => $i->why, 'pin' => $i->pin_url,
+                ])->all(),
+            ])->values()->all();
     }
 
     protected function getHeaderActions(): array

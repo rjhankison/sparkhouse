@@ -22,6 +22,24 @@
                 @endif
             </x-filament::section>
 
+            @if ($gallery)
+                <x-filament::section heading="Inspiration" description="Pinterest finds that capture the look. Tap one to open the pin.">
+                    @foreach ($gallery as $group)
+                        <h3 class="sh-group">{{ $group['name'] }}</h3>
+                        <div class="sh-masonry">
+                            @foreach ($group['images'] as $img)
+                                <a class="sh-pin" href="{{ $img['pin'] ?: $img['src'] }}" target="_blank" rel="noopener">
+                                    <img src="{{ $img['src'] }}" alt="{{ $img['title'] }}" loading="lazy">
+                                    @if ($img['title'] || $img['why'])
+                                        <span class="sh-cap"><strong>{{ $img['title'] }}</strong>@if ($img['why'])<br>{{ $img['why'] }}@endif</span>
+                                    @endif
+                                </a>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </x-filament::section>
+            @endif
+
             <x-filament::section heading="Palette">
                 <div class="sh-palette">
                     @foreach ($palette as $c)
@@ -99,6 +117,12 @@
         .sh-list { display: grid; gap: .6rem; }
         .sh-label { font-weight: 600; font-size: .85rem; margin-top: .5rem; }
         .sh-muted { font-size: .85rem; opacity: .7; }
+        .sh-group { font-weight: 600; margin: 1.25rem 0 .6rem; }
+        .sh-group:first-child { margin-top: 0; }
+        .sh-masonry { columns: 4 220px; column-gap: .9rem; }
+        .sh-pin { display: block; break-inside: avoid; margin-bottom: .9rem; }
+        .sh-pin img { width: 100%; height: auto; border-radius: .75rem; display: block; }
+        .sh-cap { display: block; font-size: .8rem; opacity: .8; margin-top: .3rem; line-height: 1.35; }
         .sh-dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; }
         .sh-dl dt { font-weight: 600; font-size: .9rem; }
     </style>
