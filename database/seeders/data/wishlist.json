@@ -26,24 +26,25 @@
       "max_price": 300,
       "queries": [
         "bunk bed",
-        "full over full bunk",
-        "twin over full bunk",
-        "heavy duty bunk bed",
-        "metal bunk bed"
+        "bunk beds",
+        "full over full",
+        "twin over full",
+        "bunkbed",
+        "loft bunk"
       ],
       "must_any": [
         "bunk"
       ],
       "exclude": [
-        "doll",
-        "barbie",
-        "loft bed only",
-        "toddler",
-        "crib",
         "american girl",
-        "mattress only",
+        "barbie",
+        "cat",
+        "crib",
         "dog",
-        "cat"
+        "doll",
+        "loft bed only",
+        "mattress only",
+        "toddler"
       ],
       "boost": [
         "adult",
@@ -64,7 +65,11 @@
       "notes": "Top bunk must be rated for an adult. Alerts show any weight limit found in the listing; if none is stated, look up the model and ask the seller. Full-over-full (about 57\" x 80\") fits the 10x11 room. Plan on new mattresses rather than used.",
       "max_length_in": 84,
       "max_width_in": null,
-      "room_name": "Bedroom 2 (kids)"
+      "room_name": "Bedroom 2 (kids)",
+      "craigslist_categories": [
+        "fua",
+        "bab"
+      ]
     },
     {
       "id": "cubbies",
@@ -94,10 +99,10 @@
         "bench"
       ],
       "exclude": [
-        "weight bench",
+        "car",
         "piano bench",
-        "workbench",
-        "car"
+        "weight bench",
+        "workbench"
       ],
       "boost": [
         "hooks",
@@ -138,11 +143,11 @@
       ],
       "exclude": [
         "bath mat",
-        "mouse",
         "car mat",
         "floor mats for",
-        "yoga mat only",
-        "lamp"
+        "lamp",
+        "mouse",
+        "yoga mat only"
       ],
       "boost": [
         "rubber",
@@ -181,10 +186,10 @@
         "stand"
       ],
       "exclude": [
-        "dumbbell rack only",
-        "wine",
         "bike rack",
-        "spice"
+        "dumbbell rack only",
+        "spice",
+        "wine"
       ],
       "boost": [
         "rogue",
@@ -263,11 +268,11 @@
         "rug"
       ],
       "exclude": [
-        "tv screen",
-        "phone",
         "laptop",
-        "screen door",
         "monitor",
+        "phone",
+        "screen door",
+        "tv screen",
         "window screen"
       ],
       "boost": [
@@ -299,10 +304,23 @@
         "couch"
       ],
       "exclude": [
-        "sofa table",
-        "sofa cover",
+        "booster",
+        "crib",
+        "cushions only",
+        "deck ",
+        "doll",
+        "futon cover",
+        "glider",
+        "high chair",
+        "highchair",
+        "outdoor",
+        "patio",
+        "pillow",
+        "porch",
         "slipcover",
-        "doll"
+        "sofa cover",
+        "sofa table",
+        "toddler"
       ],
       "boost": [
         "smoke free",
@@ -334,13 +352,23 @@
         "dining"
       ],
       "exclude": [
-        "coffee table",
-        "end table",
-        "side table",
-        "night",
+        "booster",
         "changing table",
-        "toy",
-        "doll"
+        "coffee table",
+        "crib",
+        "deck ",
+        "doll",
+        "end table",
+        "glider",
+        "high chair",
+        "highchair",
+        "night",
+        "outdoor",
+        "patio",
+        "porch",
+        "side table",
+        "toddler",
+        "toy"
       ],
       "boost": [
         "chairs",
@@ -370,9 +398,19 @@
         "stool"
       ],
       "exclude": [
+        "booster",
+        "crib",
+        "deck ",
+        "glider",
+        "high chair",
+        "highchair",
+        "outdoor",
+        "patio",
+        "porch",
+        "potty",
         "step stool",
-        "toilet",
-        "potty"
+        "toddler",
+        "toilet"
       ],
       "boost": [
         "counter",
@@ -404,9 +442,14 @@
         "console"
       ],
       "exclude": [
+        "deck ",
         "game console",
-        "xbox",
-        "playstation"
+        "glider",
+        "outdoor",
+        "patio",
+        "playstation",
+        "porch",
+        "xbox"
       ],
       "boost": [
         "storage",
@@ -446,7 +489,11 @@
       "notes": "Guess. Anchor it to the wall (anti-tip kit).",
       "max_length_in": 60,
       "max_width_in": null,
-      "room_name": "Bedroom 2 (kids)"
+      "room_name": "Bedroom 2 (kids)",
+      "craigslist_categories": [
+        "fua",
+        "bab"
+      ]
     },
     {
       "id": "primary-dresser",
@@ -466,8 +513,12 @@
         "night stand"
       ],
       "exclude": [
+        "booster",
+        "crib",
         "doll",
-        "crib"
+        "high chair",
+        "highchair",
+        "toddler"
       ],
       "boost": [
         "pair",
@@ -494,17 +545,47 @@
         "steelcase"
       ],
       "must_any": [
-        "desk",
-        "chair",
+        "office chair",
+        "desk chair",
+        "task chair",
         "aeron",
         "steelcase",
-        "herman"
+        "herman miller",
+        "mirra",
+        "embody",
+        "leap",
+        "writing desk",
+        "computer desk",
+        "standing desk",
+        "office desk",
+        "sit stand desk",
+        "sit-stand desk"
       ],
       "exclude": [
-        "school desk",
+        "bar stool",
+        "bike",
+        "booster",
+        "car seat",
+        "child",
+        "crib",
+        "cushion",
         "doll",
+        "dresser",
+        "exercise",
+        "glass top",
         "high chair",
-        "car seat"
+        "highchair",
+        "kids",
+        "makeup",
+        "mat",
+        "patio",
+        "protector",
+        "school",
+        "school desk",
+        "seat only",
+        "stool",
+        "toddler",
+        "vanity"
       ],
       "boost": [
         "herman miller",
@@ -535,7 +616,12 @@
         "desk"
       ],
       "exclude": [
-        "doll"
+        "booster",
+        "crib",
+        "doll",
+        "high chair",
+        "highchair",
+        "toddler"
       ],
       "boost": [
         "kids",
@@ -545,7 +631,11 @@
       "notes": "Guess, for the 8-year-old.",
       "max_length_in": 48,
       "max_width_in": null,
-      "room_name": "Bedroom 3 (flex)"
+      "room_name": "Bedroom 3 (flex)",
+      "craigslist_categories": [
+        "fua",
+        "bab"
+      ]
     },
     {
       "id": "toy-storage",
@@ -572,7 +662,11 @@
       ],
       "notes": "Guess. You're bringing toys and bookshelves, so this is just bins.",
       "room_name": "Bedroom 2 (kids)",
-      "quality_matters": false
+      "quality_matters": false,
+      "craigslist_categories": [
+        "fua",
+        "bab"
+      ]
     },
     {
       "id": "guest-bed",
@@ -593,8 +687,8 @@
         "trundle"
       ],
       "exclude": [
-        "doll",
-        "dog"
+        "dog",
+        "doll"
       ],
       "boost": [
         "trundle",
@@ -624,14 +718,14 @@
         "screen"
       ],
       "exclude": [
-        "overhead projector",
-        "slide projector",
-        "star projector",
+        "bulb only",
         "galaxy",
         "kids projector",
-        "phone",
         "lamp only",
-        "bulb only"
+        "overhead projector",
+        "phone",
+        "slide projector",
+        "star projector"
       ],
       "boost": [
         "1080p",
@@ -674,10 +768,10 @@
         "receiver"
       ],
       "exclude": [
+        "bluetooth only",
         "car",
         "computer speaker",
-        "phone",
-        "bluetooth only"
+        "phone"
       ],
       "boost": [
         "sonos",
@@ -715,11 +809,16 @@
         "lamp"
       ],
       "exclude": [
+        "car",
+        "deck ",
+        "glider",
+        "grow light",
         "heat lamp",
         "lava",
-        "uv",
-        "grow light",
-        "car"
+        "outdoor",
+        "patio",
+        "porch",
+        "uv"
       ],
       "boost": [
         "arc",

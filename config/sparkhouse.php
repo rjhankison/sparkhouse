@@ -16,7 +16,8 @@ return [
     // Towns within an easy drive; the first six earn a "close by" bonus.
     'nearby_towns' => ['fitchburg', 'madison', 'verona', 'oregon', 'mcfarland', 'monona', 'middleton', 'stoughton', 'mount horeb', 'sun prairie', 'waunakee', 'cottage grove', 'dane'],
 
-    'alert_score' => 5,
+    // Push alerts only for strong matches; anything 2 below still shows in the app.
+    'alert_score' => 7,
     'max_alerts_per_run' => 12,
 
     'ntfy' => [

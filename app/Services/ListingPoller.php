@@ -66,12 +66,17 @@ class ListingPoller
                             }
                         }
                         $r = $this->scorer->score($L, $item);
+                        // Reposts: same title and price already seen for this item recently.
+                        if ($r['score'] !== null && $this->isRepost($item->id, $L)) {
+                            $r = ['score' => null, 'reasons' => ['repost of a listing already seen'], 'weight' => null];
+                        }
                         $listing = new Listing([
                             'wishlist_item_id' => $item->id,
                             'source' => 'craigslist',
                             'external_id' => $L['external_id'],
                             'url' => $L['url'],
                             'title' => mb_substr($L['title'], 0, 250),
+                            'body' => isset($L['body']) ? mb_substr($L['body'], 0, 5000) : null,
                             'price' => $L['price'],
                             'location' => $L['location'],
                             'score' => $r['score'] ?? -1,
@@ -145,6 +150,16 @@ class ListingPoller
         if ($hits->count() > $max) {
             $this->ntfy->send('+'.($hits->count() - $max).' more Sparkhouse matches', 'Open Sparkhouse to see them.');
         }
+    }
+
+    private function isRepost(int $itemId, array $L): bool
+    {
+        return Listing::where('wishlist_item_id', $itemId)
+            ->where('external_id', '!=', $L['external_id'])
+            ->whereRaw('lower(title) = ?', [mb_strtolower($L['title'])])
+            ->where('price', $L['price'])
+            ->where('first_seen_at', '>=', now()->subDays(21))
+            ->exists();
     }
 
     private function pause(float $seconds): void

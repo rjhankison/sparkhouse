@@ -53,13 +53,23 @@ class PollListingsTest extends TestCase
         $this->assertSame(800, Listing::where('external_id', 'cl-7801234567')->value('weight_limit_lbs'));
 
         // Second run: same listings plus one new cubby listing -> exactly one push, not one per matching item.
-        $html = str_replace('7801234569', '7801234570', file_get_contents(base_path('tests/fixtures/craigslist-search.html')));
+        $html = str_replace(['7801234569', 'Kids cubby bench w/ hooks'], ['7801234570', 'Solid oak kids cubby bench w/ hooks'], file_get_contents(base_path('tests/fixtures/craigslist-search.html')));
         $this->fakeCraigslist($html);
         $this->artisan('sparkhouse:poll')->assertSuccessful();
 
         $pushes = array_slice($this->pushes(), 1);
         $this->assertCount(1, $pushes);
-        $this->assertStringContainsString('Free Kids cubby bench', $pushes[0]);
+        $this->assertStringContainsString('Free Solid oak kids cubby bench', $pushes[0]);
+    }
+
+    public function test_reposts_do_not_alert_twice(): void
+    {
+        $this->fakeCraigslist();
+        $this->artisan('sparkhouse:poll')->assertSuccessful();
+        $this->fakeCraigslist(str_replace('7801234569', '7801234570', file_get_contents(base_path('tests/fixtures/craigslist-search.html'))));
+        $this->artisan('sparkhouse:poll')->assertSuccessful();
+        $this->assertCount(1, $this->pushes()); // just the first-run summary
+        $this->assertSame('rejected', Listing::where('external_id', 'cl-7801234570')->value('status'));
     }
 
     public function test_bought_items_are_not_searched(): void

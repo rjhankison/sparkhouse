@@ -38,6 +38,9 @@ NTFY_TOPIC=your-private-topic
 
 - `php artisan sparkhouse:poll` searches now (also the **Search now** button on Matches).
 - `php artisan sparkhouse:poll --dry` prints matches without saving or notifying.
+- `php artisan sparkhouse:poll --item=bunk-bed` searches one wishlist item.
+- `php artisan sparkhouse:rescore` re-scores saved listings after you change the wishlist (no alerts).
+- `php artisan sparkhouse:import-design` reloads the design book and room images.
 - `php artisan test` runs the tests (scoring, parsing, polling with faked Craigslist, every panel page).
 
 ## Notes

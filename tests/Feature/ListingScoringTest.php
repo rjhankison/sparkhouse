@@ -90,6 +90,17 @@ class ListingScoringTest extends TestCase
         $this->assertStringContainsString('8-way hand-tied springs', implode(' ', $r['reasons']));
     }
 
+    public function test_office_and_sofa_filter_out_live_noise(): void
+    {
+        $s = new ListingScorer;
+        $row = fn ($t) => ['title' => $t, 'price' => 100, 'location' => 'Middleton'];
+        $this->assertNull($s->score($row('FitDesk exercise bike desk'), $this->item('office'))['score']);
+        $this->assertNull($s->score($row('Antique dresser and makeup desk set'), $this->item('office'))['score']);
+        $this->assertNull($s->score($row('Glass desk protector'), $this->item('office'))['score']);
+        $this->assertNotNull($s->score($row('Herman Miller Mirra office chair'), $this->item('office'))['score']);
+        $this->assertNull($s->score($row('Glider patio sofa'), $this->item('sofa'))['score']);
+    }
+
     public function test_dimension_and_weight_parsing(): void
     {
         $this->assertSame([84, 36, 30], ListingScorer::dimensions('Measures 84"W x 36"D x 30"H'));
