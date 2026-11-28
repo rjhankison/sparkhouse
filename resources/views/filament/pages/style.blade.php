@@ -59,6 +59,14 @@
                     @endif
                 @endif
             </x-filament::section>
+            @if (! empty($rentalScope))
+                <x-filament::section heading="What the photos mean for a rental" description="Take the look, not the renovation.">
+                    <div class="sh-two">
+                        <div><h3 class="sh-group">Borrow these</h3><ul class="sh-list">@foreach ($rentalScope['in'] ?? [] as $x)<li>{{ \Illuminate\Support\Str::ucfirst($x) }}</li>@endforeach</ul></div>
+                        <div><h3 class="sh-group">Admire, skip</h3><ul class="sh-list">@foreach ($rentalScope['out'] ?? [] as $x)<li>{{ \Illuminate\Support\Str::ucfirst($x) }}</li>@endforeach</ul></div>
+                    </div>
+                </x-filament::section>
+            @endif
             @if ($gallery)
                 <x-filament::section heading="Inspiration" description="Pinterest finds that capture the look. Tap one to open the pin.">
                     @foreach ($gallery as $group)

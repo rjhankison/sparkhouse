@@ -1,33 +1,38 @@
 {
- "version": 1,
+ "version": 2,
  "updated": "2026-11-28",
- "_readme": "Pinterest inspiration for the Style page. room = room id from spark-design.json, or 'house' for whole-house ideas. Images with pin_url link to the exact pin. Others have source_url, the board or Pinterest ideas page they came from: Pinterest hides individual pin links from signed-out visitors, so credit and link to that page. image_url is Pinterest's 736px image; download locally on import.",
+ "_readme": "Pinterest inspiration for the Style page. room = room id from spark-design.json, or 'house' for whole-house ideas. Images with pin_url link to the exact pin. Others have source_url, the board or Pinterest ideas page they came from: Pinterest hides individual pin links from signed-out visitors, so credit and link to that page. image_url is Pinterest's 736px image; download locally on import. House images (v2) are filtered for rental scope: furniture, textiles, lighting and removable accents only; no exposed brick, ductwork or built-ins.",
  "sources": [
   "https://www.pinterest.com/drawceo/home-gym/",
-  "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/",
   "https://www.pinterest.com/ideas/black-industrial-bedroom/903805871097/",
   "https://www.pinterest.com/ideas/black-industrial-kitchen/933966364658/",
+  "https://www.pinterest.com/ideas/black-leather-sofa-living-room-ideas/902199261516/",
   "https://www.pinterest.com/ideas/dark-industrial-bedroom/960071732058/",
   "https://www.pinterest.com/ideas/dark-kitchen-cabinets-with-open-shelving/935699534411/",
   "https://www.pinterest.com/ideas/industrial-bunk-beds/920324660452/",
   "https://www.pinterest.com/ideas/industrial-chic-interior-living-rooms/931505731985/",
+  "https://www.pinterest.com/ideas/industrial-moodboard-interior-design/919903392772/",
+  "https://www.pinterest.com/ideas/modern-industrial-mood-board-interior-design/899413053047/",
   "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/",
   "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/",
+  "https://www.pinterest.com/ideas/sconces-behind-couch/919098950797/",
   "https://www.pinterest.com/ideas/unfinished-basement-gym/907712258054/",
   "https://www.pinterest.com/kathardial/warm-industrial-livingroom/",
   "https://www.pinterest.com/navigatemindfully/meditation-nook/",
   "https://www.pinterest.com/pin/1337074889479897/",
   "https://www.pinterest.com/pin/163396292722485521/",
   "https://www.pinterest.com/pin/183662491065278655/",
+  "https://www.pinterest.com/pin/188729040607378109/",
+  "https://www.pinterest.com/pin/190417890483604366/",
   "https://www.pinterest.com/pin/25473554134743880/",
   "https://www.pinterest.com/pin/280560251779959261/",
   "https://www.pinterest.com/pin/31595634870374928/",
   "https://www.pinterest.com/pin/327777679125321024/",
-  "https://www.pinterest.com/pin/356558495499402842/",
   "https://www.pinterest.com/pin/41376890328237422/",
+  "https://www.pinterest.com/pin/425027283600142318/",
   "https://www.pinterest.com/pin/436004807695235914/",
-  "https://www.pinterest.com/pin/492649953607053/",
   "https://www.pinterest.com/pin/497858933811848824/",
+  "https://www.pinterest.com/pin/554576141632596195/",
   "https://www.pinterest.com/pin/569986896586822613/",
   "https://www.pinterest.com/pin/636626097342967537/",
   "https://www.pinterest.com/pin/688276755542973507/",
@@ -35,6 +40,7 @@
   "https://www.pinterest.com/pin/755830749957730453/",
   "https://www.pinterest.com/pin/842454674037498894/",
   "https://www.pinterest.com/pin/930063760556887022/",
+  "https://www.pinterest.com/satelight/industrial-rustic-mood-board/",
   "https://www.pinterest.com/sightedamamenleupers/metal-bunk-beds/"
  ],
  "images": [
@@ -622,45 +628,141 @@
   },
   {
    "room": "house",
-   "title": "Renter-friendly ideas for every room",
-   "image_url": "https://i.pinimg.com/736x/76/0d/d6/760dd66aedf897ce383e788f59a6835d.jpg",
-   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
-   "pin_url": "https://www.pinterest.com/pin/356558495499402842/"
+   "title": "Warm industrial rental with a freestanding shelf wall",
+   "image_url": "https://i.pinimg.com/736x/69/e7/50/69e750c24cbf512a4006099d03b77183.jpg",
+   "why": "A rental apartment: freestanding black shelving does the industrial work, so nothing is built in",
+   "scope": "rental",
+   "pin_url": "https://www.pinterest.com/pin/190417890483604366/"
   },
   {
    "room": "house",
-   "title": "Removable board-and-batten accent wall",
-   "image_url": "https://i.pinimg.com/736x/73/88/af/7388afe370cd31270017bdace34d369f.jpg",
-   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
-   "pin_url": "https://www.pinterest.com/pin/492649953607053/"
+   "title": "Plug-in sconces over the couch",
+   "image_url": "https://i.pinimg.com/736x/65/d5/af/65d5af1fc2da0c5fb98aa2e419d34967.jpg",
+   "why": "Plug-in sconces add warm light with no electrician and only two small holes",
+   "scope": "rental",
+   "pin_url": "https://www.pinterest.com/pin/188729040607378109/"
   },
   {
    "room": "house",
-   "title": "Renter-friendly idea",
-   "image_url": "https://i.pinimg.com/736x/8b/4a/0e/8b4a0e6be56d577770bbd332f055735b.jpg",
-   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
-   "source_url": "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+   "title": "Black industrial wall sconces",
+   "image_url": "https://i.pinimg.com/736x/19/5a/99/195a99a15f14fab198c230660c7e0a08.jpg",
+   "why": "Black swing-arm sconces and a round mirror on a plain wall",
+   "scope": "rental",
+   "pin_url": "https://www.pinterest.com/pin/554576141632596195/"
   },
   {
    "room": "house",
-   "title": "Renter-friendly idea",
-   "image_url": "https://i.pinimg.com/736x/a7/5b/ea/a75bea813cbc1174cf5de58f9b1f9e8f.jpg",
-   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
-   "source_url": "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+   "title": "Industrial mod mood board",
+   "image_url": "https://i.pinimg.com/736x/a6/06/6b/a6066bfc9b01d8c53ca3fa4e4965f6ea.jpg",
+   "why": "Furniture-only mood board: the whole look comes from pieces you can buy used and take with you",
+   "scope": "rental",
+   "pin_url": "https://www.pinterest.com/pin/425027283600142318/"
   },
   {
    "room": "house",
-   "title": "Renter-friendly idea",
-   "image_url": "https://i.pinimg.com/736x/02/dc/a8/02dca8b177d5f1316499be652c6fb192.jpg",
-   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
-   "source_url": "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+   "title": "Modern industrial mood board",
+   "image_url": "https://i.pinimg.com/736x/84/3b/dc/843bdc74ac0fd7a96cb7447caf2a109a.jpg",
+   "why": "Furniture-only mood board: the whole look comes from pieces you can buy used and take with you",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/modern-industrial-mood-board-interior-design/899413053047/"
   },
   {
    "room": "house",
-   "title": "Renter-friendly idea",
-   "image_url": "https://i.pinimg.com/736x/e7/2a/13/e72a1325047b139e62c74c7cdcb57d5d.jpg",
-   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
-   "source_url": "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+   "title": "Industrial furniture and lighting board",
+   "image_url": "https://i.pinimg.com/736x/90/f4/6d/90f46d234fb6a28843e6a4d2d9686693.jpg",
+   "why": "Furniture-only mood board: the whole look comes from pieces you can buy used and take with you",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/modern-industrial-mood-board-interior-design/899413053047/"
+  },
+  {
+   "room": "house",
+   "title": "Industrial living room mood board",
+   "image_url": "https://i.pinimg.com/736x/3c/36/b8/3c36b8ec141e724898a68a4ed23bdc0d.jpg",
+   "why": "Furniture-only mood board: the whole look comes from pieces you can buy used and take with you",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/modern-industrial-mood-board-interior-design/899413053047/"
+  },
+  {
+   "room": "house",
+   "title": "Cognac sofa, black lamp, framed art",
+   "image_url": "https://i.pinimg.com/736x/80/2c/0c/802c0c59e6cd1dc61813051650bae3ed.jpg",
+   "why": "Furniture-only mood board: the whole look comes from pieces you can buy used and take with you",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/industrial-moodboard-interior-design/919903392772/"
+  },
+  {
+   "room": "house",
+   "title": "Wood, steel and plants mood board",
+   "image_url": "https://i.pinimg.com/736x/8f/5a/ca/8f5aca7d58be7a207d4e4175b6a37dbe.jpg",
+   "why": "Furniture-only mood board: the whole look comes from pieces you can buy used and take with you",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/industrial-moodboard-interior-design/919903392772/"
+  },
+  {
+   "room": "house",
+   "title": "Leather chair and arc lamp",
+   "image_url": "https://i.pinimg.com/736x/23/c4/18/23c418c5036e8dde2e1ad633888c59b8.jpg",
+   "why": "One leather chair and a black floor lamp: a corner made with two thrift finds",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/satelight/industrial-rustic-mood-board/"
+  },
+  {
+   "room": "house",
+   "title": "Sconces behind the sofa",
+   "image_url": "https://i.pinimg.com/736x/f9/a7/e9/f9a7e9728ae37d76df24c134a9428fd4.jpg",
+   "why": "Plain painted walls made warm industrial with leather, black frames and plug-in sconces, no construction",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/sconces-behind-couch/919098950797/"
+  },
+  {
+   "room": "house",
+   "title": "Sconce pair and art over the sofa",
+   "image_url": "https://i.pinimg.com/736x/72/f5/7a/72f57a9bda8f336c3842a3eb816b2c3c.jpg",
+   "why": "Plain painted walls made warm industrial with leather, black frames and plug-in sconces, no construction",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/sconces-behind-couch/919098950797/"
+  },
+  {
+   "room": "house",
+   "title": "Black leather sofa on a plain wall",
+   "image_url": "https://i.pinimg.com/736x/ef/15/17/ef1517f36cff7c4ea67dab6395aca92b.jpg",
+   "why": "Plain painted walls made warm industrial with leather, black frames and plug-in sconces, no construction",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/black-leather-sofa-living-room-ideas/902199261516/"
+  },
+  {
+   "room": "house",
+   "title": "Leather sofa, rug and black accents",
+   "image_url": "https://i.pinimg.com/736x/9b/80/1c/9b801c5916731e1bdd376cb9bb97399e.jpg",
+   "why": "Plain painted walls made warm industrial with leather, black frames and plug-in sconces, no construction",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/black-leather-sofa-living-room-ideas/902199261516/"
+  },
+  {
+   "room": "house",
+   "title": "Leather, wood and greenery",
+   "image_url": "https://i.pinimg.com/736x/59/fd/b7/59fdb754ca6d14cb416fccea01f31f14.jpg",
+   "why": "Plain painted walls made warm industrial with leather, black frames and plug-in sconces, no construction",
+   "scope": "rental",
+   "source_url": "https://www.pinterest.com/ideas/black-leather-sofa-living-room-ideas/902199261516/"
   }
- ]
+ ],
+ "rental_scope": {
+  "in": [
+   "freestanding furniture",
+   "rugs and textiles",
+   "plug-in sconces and lamps",
+   "framed art and mirrors",
+   "freestanding black metal shelving",
+   "peel-and-stick or removable panels",
+   "curtains on tension rods"
+  ],
+  "out": [
+   "exposed brick or ductwork",
+   "structural or ceiling work",
+   "built-ins",
+   "hardwired lighting",
+   "heavy permanent paint projects"
+  ]
+ }
 }

@@ -72,6 +72,7 @@ class Style extends Page
             'confirmedCurrent' => self::confirmedCurrent(),
             'feedback' => array_reverse(Setting::get('style_feedback', [])),
             'gallery' => $this->gallery($d),
+            'rentalScope' => (json_decode(@file_get_contents(database_path('seeders/data/style/manifest.json')) ?: '[]', true)['rental_scope'] ?? null),
             'learned' => \App\Services\PreferenceLearner::current(),
             'reasonLabels' => \App\Models\ListingFeedback::REASONS,
             'itemNames' => \App\Models\WishlistItem::pluck('name', 'slug')->all(),
