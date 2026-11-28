@@ -159,7 +159,7 @@ class ListingPoller
             $h->update(['notified_at' => now()]);
         }
         if ($hits->count() > $max) {
-            $this->ntfy->send('+'.($hits->count() - $max).' more Sparkhouse matches', 'Tap to swipe through them.', click: rtrim(config('app.url'), '/').'/swipe');
+            $this->ntfy->send('+'.($hits->count() - $max).' more Sparkhouse matches', 'Tap to swipe through them.', click: rtrim(config('sparkhouse.public_url'), '/').'/swipe');
         }
     }
 

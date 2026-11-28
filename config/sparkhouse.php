@@ -20,6 +20,9 @@ return [
     'alert_score' => 7,
     'max_alerts_per_run' => 5,
 
+    // The address your phone uses (your herd share URL), for links in alerts.
+    'public_url' => env('SPARKHOUSE_PUBLIC_URL', env('APP_URL')),
+
     'ntfy' => [
         'server' => env('NTFY_SERVER', 'https://ntfy.sh'),
         'topic' => env('NTFY_TOPIC'),
