@@ -69,6 +69,13 @@ class ListingsTable
                     ->limitList(4)
                     ->size('sm')
                     ->color('gray'),
+                TextColumn::make('style_score')
+                    ->label('Style')
+                    ->suffix('/10')
+                    ->badge()
+                    ->color(fn (?int $state) => match (true) { $state === null => 'gray', $state >= 7 => 'success', $state <= 3 => 'danger', default => 'gray' })
+                    ->sortable()
+                    ->placeholder('—'),
                 TextColumn::make('fit.label')
                     ->label('Size')
                     ->badge()
@@ -84,7 +91,7 @@ class ListingsTable
                     ->badge()
                     ->formatStateUsing(fn (string $state) => Listing::STATUSES[$state] ?? $state)
                     ->color(fn (string $state) => match ($state) {
-                        'interested' => 'warning', 'bought' => 'success', 'dismissed', 'rejected' => 'gray', default => 'primary',
+                        'interested' => 'warning', 'later' => 'info', 'bought' => 'success', 'dismissed', 'rejected' => 'gray', default => 'primary',
                     }),
                 TextColumn::make('first_seen_at')->label('Found')->since()->sortable(),
             ])
@@ -92,7 +99,7 @@ class ListingsTable
                 SelectFilter::make('status')
                     ->options(Listing::STATUSES)
                     ->multiple()
-                    ->default(['new', 'interested']),
+                    ->default(['new', 'interested', 'later']),
                 SelectFilter::make('wishlist_item_id')
                     ->label('Looking for')
                     ->options(fn () => WishlistItem::orderBy('priority')->pluck('name', 'id'))
@@ -112,7 +119,7 @@ class ListingsTable
                     ->icon('heroicon-m-x-mark')
                     ->iconButton()
                     ->color('danger')
-                    ->visible(fn (Listing $r) => in_array($r->status, ['new', 'interested'], true))
+                    ->visible(fn (Listing $r) => in_array($r->status, ['new', 'interested', 'later'], true))
                     ->modalHeading('Pass on this one?')
                     ->modalDescription('Saying why helps future matches. Both fields are optional.')
                     ->modalSubmitActionLabel('Pass')
@@ -127,6 +134,11 @@ class ListingsTable
                         Notification::make()->title('Declined')->body($r->title)->send();
                     }),
                 ActionGroup::make([
+                    Action::make('later')
+                        ->label('Later: need info')
+                        ->icon('heroicon-m-clock')
+                        ->visible(fn (Listing $r) => $r->status !== 'later')
+                        ->action(fn (Listing $r) => $r->update(['status' => 'later', 'decided_at' => now()])),
                     Action::make('interested')
                         ->icon('heroicon-m-star')
                         ->action(function (Listing $r) {

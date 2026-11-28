@@ -13,6 +13,7 @@ class Listing extends Model
     public const STATUSES = [
         'new' => 'New',
         'interested' => 'Interested',
+        'later' => 'Later (need info)',
         'dismissed' => 'Dismissed',
         'bought' => 'Bought',
         'rejected' => 'Filtered out',
@@ -24,6 +25,7 @@ class Listing extends Model
             'reasons' => 'array',
             'fit' => 'array',
             'decided_at' => 'datetime',
+            'contacted_at' => 'datetime',
             'notified_at' => 'datetime',
             'first_seen_at' => 'datetime',
             'last_seen_at' => 'datetime',

@@ -97,6 +97,26 @@ class ListingScorer
         return (bool) preg_match('/(?<![a-z0-9])'.preg_quote(mb_strtolower($stem), '/').'/u', $text);
     }
 
+    /**
+     * How well a listing matches the agreed style, 0 to 10. 5 means nothing either way.
+     * Style words from the design book count most; what swipes taught counts too.
+     */
+    public static function styleScore(string $text): int
+    {
+        $text = mb_strtolower($text);
+        $style = self::styleWords();
+        $fits = count(array_filter($style['positive'], fn ($w) => self::hasWord($text, $w)));
+        $clash = count(array_filter($style['negative'], fn ($w) => self::hasWord($text, $w)));
+        $p = PreferenceLearner::current();
+        $has = fn ($w) => (bool) preg_match('/(?<![a-z])'.preg_quote($w, '/').'(?![a-z])/', $text);
+        $likes = count(array_filter(array_keys($p['likes'] ?? []), $has));
+        $dislikes = count(array_filter(array_keys($p['dislikes'] ?? []), $has));
+
+        $score = 5 + 1.5 * min($fits, 4) - 2.5 * min($clash, 2) + min($likes, 2) - 1.5 * min($dislikes, 2);
+
+        return (int) max(0, min(10, round($score)));
+    }
+
     /** Weight limits stated in text, e.g. "rated 800 lbs" or "holds 250lb". */
     public static function weightLimits(string $text): array
     {
@@ -222,6 +242,6 @@ class ListingScorer
         // Lower-priority guesses need a better listing to alert.
         $s -= max(0, $item->priority - 2);
 
-        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null, 'fit' => $fit];
+        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null, 'fit' => $fit, 'style' => self::styleScore($text)];
     }
 }

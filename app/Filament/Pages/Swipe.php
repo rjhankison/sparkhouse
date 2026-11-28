@@ -6,6 +6,7 @@ use App\Models\Listing;
 use App\Models\ListingFeedback;
 use App\Models\WishlistItem;
 use App\Services\PreferenceLearner;
+use App\Services\SellerMessage;
 use BackedEnum;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -40,6 +41,11 @@ class Swipe extends Page
     /** Last decision, for undo. */
     public ?int $lastId = null;
 
+    public string $lastStatus = 'new';
+
+    /** swipe | later */
+    public string $tab = 'swipe';
+
     public static function getNavigationBadge(): ?string
     {
         $n = self::queue()->count();
@@ -60,14 +66,37 @@ class Swipe extends Page
     public function keep(int $id): void
     {
         $l = Listing::findOrFail($id);
+        $this->lastStatus = $l->status;
         $l->update(['status' => 'interested', 'decided_at' => now()]);
         app(PreferenceLearner::class)->record($l, 'keep');
         $this->lastId = $id;
     }
 
+    /** Maybe: park it until the seller answers (photos, size, weight limit). */
+    public function later(int $id): void
+    {
+        $l = Listing::findOrFail($id);
+        $this->lastStatus = $l->status;
+        $l->update(['status' => 'later', 'decided_at' => now()]);
+        $l->feedback()->create(['verdict' => 'later']);
+        $this->lastId = $id;
+    }
+
+    public function markAsked(int $id): void
+    {
+        Listing::whereKey($id)->update(['contacted_at' => now()]);
+        Notification::make()->title('Marked as asked')->success()->send();
+    }
+
+    public function showTab(string $tab): void
+    {
+        $this->tab = in_array($tab, ['swipe', 'later'], true) ? $tab : 'swipe';
+    }
+
     public function decline(int $id): void
     {
         $l = Listing::findOrFail($id);
+        $this->lastStatus = $l->status;
         $l->update(['status' => 'dismissed', 'decided_at' => now()]);
         $this->lastId = $id;
         $this->askFor = $id;
@@ -105,7 +134,7 @@ class Swipe extends Page
             return;
         }
         $l->feedback()->latest('id')->first()?->delete();
-        $l->update(['status' => 'new', 'decided_at' => null]);
+        $l->update(['status' => $this->lastStatus, 'decided_at' => $this->lastStatus === 'new' ? null : now()]);
         app(PreferenceLearner::class)->rebuild();
         $this->lastId = null;
         $this->askFor = null;
@@ -116,8 +145,15 @@ class Swipe extends Page
         $q = self::queue($this->itemId);
         $current = $this->askFor ? Listing::with('wishlistItem')->find($this->askFor) : $q->first();
 
+        $messages = app(SellerMessage::class);
+        $later = Listing::with('wishlistItem')->where('status', 'later')
+            ->orderByRaw('contacted_at is not null')->orderByDesc('score')->get();
+
         return [
             'card' => $current,
+            'later' => $later,
+            'message' => fn (Listing $l) => $messages->for($l),
+            'sms' => fn (Listing $l) => $messages->smsUrl($l),
             'left' => $q->count(),
             'items' => WishlistItem::whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
                 ->where('score', '>=', config('sparkhouse.alert_score') - 2))->orderBy('priority')->pluck('name', 'id'),

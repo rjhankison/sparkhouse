@@ -90,6 +90,7 @@ class ListingPoller
                             'weight_limit_lbs' => $r['weight'],
                             'dimensions' => $r['dimensions'] ?? null,
                             'fit' => $r['fit'] ?? null,
+                            'style_score' => $r['style'] ?? null,
                             'suggested_room' => $suggestion['room'],
                             'suggestion' => $suggestion['text'],
                             'status' => $r['score'] === null ? 'rejected' : 'new',

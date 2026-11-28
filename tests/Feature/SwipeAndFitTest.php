@@ -122,4 +122,54 @@ class SwipeAndFitTest extends TestCase
         $this->get(Swipe::getUrl())->assertOk()->assertSee('Oak bunk')->assertSee('Fits Bedroom 2 (kids)');
         $this->assertStringContainsString('/swipe', file_get_contents(resource_path('pwa/manifest.webmanifest')));
     }
+
+    public function test_later_list_style_score_and_seller_message(): void
+    {
+        $bunk = $this->listing('bunk-bed', 'Solid oak Amish bunk bed', ['score' => 10, 'price' => 700,
+            'body' => 'Solid oak, converts to twins. Call 608-555-0142.', 'style_score' => 7,
+            'suggested_room' => 'Bedroom 2 (kids)', 'fit' => ['status' => 'unknown', 'label' => 'No size listed', 'notes' => [], 'slot' => null, 'room' => null]]);
+
+        $page = Livewire::test(Swipe::class)
+            ->assertSee('For the Bedroom 2 (kids)')->assertSee('Style 7/10')->assertSee('Email in Gmail')
+            ->call('later', $bunk->id);
+        $this->assertSame('later', $bunk->fresh()->status);
+        $page->assertSee('All caught up')->call('showTab', 'later')->assertSee('Solid oak Amish bunk bed')->assertSee('Not asked yet');
+
+        $msg = app(\App\Services\SellerMessage::class)->for($bunk->fresh());
+        $this->assertStringContainsString('Is your solid oak amish bunk bed still available?', $msg);
+        $this->assertStringContainsString('a few photos', $msg);
+        $this->assertStringContainsString('measurements', $msg);
+        $this->assertStringContainsString('weight limit for the top bunk', $msg);
+        $this->assertStringContainsString('ladder', $msg);
+        $this->assertSame('+16085550142', app(\App\Services\SellerMessage::class)->phone($bunk));
+        $page->assertSee('mail.google.com/mail/?view=cm', false)->assertSee('sms:+16085550142', false);
+
+        $page->call('markAsked', $bunk->id)->assertSee('Asked');
+        $this->assertNotNull($bunk->fresh()->contacted_at);
+        $page->call('keep', $bunk->id);
+        $this->assertSame('interested', $bunk->fresh()->status);
+        $page->call('undo');
+        $this->assertSame('later', $bunk->fresh()->status);
+    }
+
+    public function test_style_score(): void
+    {
+        $this->assertGreaterThanOrEqual(8, ListingScorer::styleScore('Black metal frame, reclaimed wood, cognac leather'));
+        $this->assertSame(5, ListingScorer::styleScore('A chair'));
+        $this->assertLessThanOrEqual(3, ListingScorer::styleScore('Glossy white french provincial'));
+    }
+
+    public function test_phones_land_on_swipe_after_login(): void
+    {
+        $iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1';
+        $this->assertTrue(\App\Http\Responses\LoginResponse::isPhone($iphone));
+        $this->assertFalse(\App\Http\Responses\LoginResponse::isPhone('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15'));
+
+$respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toResponse(\Illuminate\Http\Request::create('/login', 'POST', server: ['HTTP_USER_AGENT' => $ua]))->getTargetUrl();
+        $this->assertSame(Swipe::getUrl(), $respond($iphone));
+        $this->assertSame(rtrim(\Filament\Facades\Filament::getUrl(), '/'), rtrim($respond('Mozilla/5.0 (Macintosh)'), '/'));
+        // A deep link still wins on a phone.
+        session()->put('url.intended', url('/listings'));
+        $this->assertSame(url('/listings'), $respond($iphone));
+    }
 }

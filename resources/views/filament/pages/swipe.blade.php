@@ -1,8 +1,12 @@
 <x-filament-panels::page>
     <div class="sw-wrap">
+        <div class="sw-tabs" role="tablist">
+            <button type="button" role="tab" wire:click="showTab('swipe')" class="{{ $tab === 'swipe' ? 'on' : '' }}" aria-selected="{{ $tab === 'swipe' ? 'true' : 'false' }}">To swipe <span>{{ $left }}</span></button>
+            <button type="button" role="tab" wire:click="showTab('later')" class="{{ $tab === 'later' ? 'on' : '' }}" aria-selected="{{ $tab === 'later' ? 'true' : 'false' }}">Later <span>{{ $later->count() }}</span></button>
+        </div>
         <div class="sw-top">
-            <span class="sw-left">{{ $left }} {{ \Illuminate\Support\Str::plural('match', $left) }} to go</span>
-            @if (count($items) > 1)
+            <span class="sw-left">@if ($tab === 'later') Waiting on the seller @else {{ $left }} {{ \Illuminate\Support\Str::plural('match', $left) }} to go @endif</span>
+            @if ($tab === 'swipe' && count($items) > 1)
                 <select wire:model.live="itemId" class="sw-select" aria-label="Looking for">
                     <option value="">Everything</option>
                     @foreach ($items as $id => $name)
@@ -39,6 +43,26 @@
                     <button type="button" wire:click="saveFeedback" class="sw-btn primary">{{ $reasons || $note ? 'Save and next' : 'Skip' }}</button>
                 </div>
             </div>
+        @elseif ($tab === 'later')
+            @forelse ($later as $l)
+                <div class="sw-row" wire:key="later-{{ $l->id }}">
+                    <a href="{{ $l->url }}" target="_blank" rel="noopener" class="sw-row-photo">
+                        @if ($l->image_url)<img src="{{ $l->image_url }}" alt="" referrerpolicy="no-referrer" loading="lazy">@else<span>No photo</span>@endif
+                    </a>
+                    <div class="sw-row-body">
+                        <p class="sw-sheet-title">{{ $l->title }}</p>
+                        <p class="sw-meta">{{ $l->priceLabel() }} · {{ $l->suggested_room ?? $l->wishlistItem?->name }}@if ($l->style_score !== null) · style {{ $l->style_score }}/10 @endif</p>
+                        <p class="sw-meta">{{ $l->contacted_at ? 'Asked '.$l->contacted_at->diffForHumans() : 'Not asked yet' }}</p>
+                        @include('filament.pages.partials.ask-seller', ['l' => $l, 'open' => ! $l->contacted_at])
+                        <div class="sw-row-actions">
+                            <button type="button" class="sw-btn ghost danger" wire:click="decline({{ $l->id }})">Pass</button>
+                            <button type="button" class="sw-btn primary" wire:click="keep({{ $l->id }})">Keep</button>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <x-filament::section><p class="sw-done">Nothing parked. Tap the clock on a card when you need a photo, size or weight limit before deciding.</p></x-filament::section>
+            @endforelse
         @elseif ($card)
             @php
                 $fit = $card->fit ?? null;
@@ -46,12 +70,13 @@
             @endphp
             <div class="sw-card" wire:key="card-{{ $card->id }}"
                  x-data="{ dx: 0, x0: null, gone: 0,
+                    typing(e) { return ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) },
                     down(e) { this.x0 = e.clientX; e.target.setPointerCapture?.(e.pointerId) },
                     move(e) { if (this.x0 !== null) this.dx = e.clientX - this.x0 },
                     up() { if (this.x0 === null) return; this.x0 = null;
                         if (this.dx > 110) this.go(1); else if (this.dx < -110) this.go(-1); else this.dx = 0 },
                     go(d) { this.gone = d; this.dx = d * 600; setTimeout(() => d > 0 ? $wire.keep({{ $card->id }}) : $wire.decline({{ $card->id }}), 180) } }"
-                 x-on:keydown.window.arrow-right="go(1)" x-on:keydown.window.arrow-left="go(-1)"
+                 x-on:keydown.window.arrow-right="typing($event) || go(1)" x-on:keydown.window.arrow-left="typing($event) || go(-1)" x-on:keydown.window.arrow-down="typing($event) || $wire.later({{ $card->id }})"
                  :style="`transform: translateX(${dx}px) rotate(${dx / 25}deg); transition: ${x0 === null ? 'transform .2s ease-out' : 'none'}`">
                 <div class="sw-photo" x-on:pointerdown="down($event)" x-on:pointermove="move($event)" x-on:pointerup="up()" x-on:pointercancel="up()">
                     @if ($card->image_url)
@@ -62,14 +87,19 @@
                     <span class="sw-stamp keep" :style="`opacity: ${Math.max(0, dx) / 110}`">KEEP</span>
                     <span class="sw-stamp nope" :style="`opacity: ${Math.max(0, -dx) / 110}`">PASS</span>
                     <span class="sw-price">{{ $card->priceLabel() }}</span>
-                    <span class="sw-score" title="Match score">{{ $card->score }}</span>
+                    <span class="sw-score" title="Overall match score">Match {{ $card->score }}</span>
                 </div>
                 <div class="sw-body">
+                    <div class="sw-headline">
+                        <span class="sw-room">{{ $card->suggested_room ? 'For the '.$card->suggested_room : $card->wishlistItem?->name }}</span>
+                        @if ($card->style_score !== null)
+                            <span class="sw-style {{ $card->style_score >= 7 ? 'ok' : ($card->style_score <= 3 ? 'bad' : '') }}" title="How well it matches the Warm Industrial style">Style {{ $card->style_score }}/10</span>
+                        @endif
+                    </div>
                     <p class="sw-kicker">{{ $card->wishlistItem?->name }}</p>
                     <h2 class="sw-title"><a href="{{ $card->url }}" target="_blank" rel="noopener">{{ $card->title }}</a></h2>
                     <p class="sw-meta">{{ $card->location }} · found {{ $card->first_seen_at?->diffForHumans() }}</p>
                     <div class="sw-badges">
-                        @if ($card->suggested_room)<span class="sw-badge room">{{ $card->suggested_room }}</span>@endif
                         @if ($fit)<span class="sw-badge {{ $fitClass }}">{{ $fit['label'] }}</span>@endif
                         @if ($card->weight_limit_lbs)<span class="sw-badge">Holds {{ $card->weight_limit_lbs }} lb</span>@endif
                     </div>
@@ -80,20 +110,21 @@
                     @if ($card->reasons)
                         <ul class="sw-why">@foreach (array_slice($card->reasons, 0, 6) as $r)<li>{{ $r }}</li>@endforeach</ul>
                     @endif
+                    @include('filament.pages.partials.ask-seller', ['l' => $card, 'open' => false])
                 </div>
             </div>
             <div class="sw-actions">
                 <button type="button" class="sw-round nope" wire:click="decline({{ $card->id }})" aria-label="Pass">
                     <x-filament::icon icon="heroicon-m-x-mark" class="h-8 w-8" />
                 </button>
-                <a class="sw-round open" href="{{ $card->url }}" target="_blank" rel="noopener" aria-label="Open on Craigslist">
-                    <x-filament::icon icon="heroicon-m-arrow-top-right-on-square" class="h-6 w-6" />
-                </a>
+                <button type="button" class="sw-round later" wire:click="later({{ $card->id }})" aria-label="Later: need more info" title="Later: need more info">
+                    <x-filament::icon icon="heroicon-m-clock" class="h-6 w-6" />
+                </button>
                 <button type="button" class="sw-round keep" wire:click="keep({{ $card->id }})" aria-label="Keep">
                     <x-filament::icon icon="heroicon-m-heart" class="h-8 w-8" />
                 </button>
             </div>
-            <p class="sw-hint">Swipe the photo, tap the buttons, or use the arrow keys.</p>
+            <p class="sw-hint">Swipe right to keep, left to pass. The clock parks it in Later while you ask the seller.</p>
         @else
             <x-filament::section>
                 <p class="sw-done">All caught up. New matches show up here after each search.</p>
@@ -153,5 +184,30 @@
         .sw-btn.primary { background: rgb(29 107 82); color: #fff; }
         .sw-btn.ghost { text-decoration: underline; }
         .sw-done { font-weight: 600; margin-bottom: .25rem; }
+        .sw-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .25rem; border-radius: .75rem; background: rgb(120 113 108 / .12); }
+        .sw-tabs button { padding: .45rem; border-radius: .55rem; font-weight: 600; font-size: .9rem; }
+        .sw-tabs button.on { background: var(--color-white, #fff); box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
+        .dark .sw-tabs button.on { background: rgb(41 37 36); }
+        .sw-tabs span { font-weight: 500; color: rgb(120 113 108); margin-left: .25rem; }
+        .sw-headline { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+        .sw-room { font-weight: 700; color: rgb(4 120 87); }
+        .dark .sw-room { color: rgb(52 211 153); }
+        .sw-style { font-weight: 700; font-size: .85rem; padding: .15rem .6rem; border-radius: 999px; background: rgb(120 113 108 / .15); white-space: nowrap; }
+        .sw-style.ok { background: rgb(22 163 74 / .15); color: rgb(21 128 61); }
+        .sw-style.bad { background: rgb(220 38 38 / .15); color: rgb(185 28 28); }
+        .sw-round.later { width: 3.25rem; height: 3.25rem; color: rgb(180 83 9); }
+        .sw-ask { border-top: 1px solid rgb(120 113 108 / .2); padding-top: .6rem; }
+        .sw-ask summary { font-weight: 600; cursor: pointer; font-size: .9rem; }
+        .sw-ask-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+        .sw-ask-actions a, .sw-ask-actions button { font-size: .85rem; padding: .4rem .75rem; border-radius: .5rem; border: 1px solid rgb(120 113 108 / .35); font-weight: 600; }
+        .sw-row { display: grid; grid-template-columns: 6rem 1fr; gap: .85rem; padding: .85rem; border-radius: 1rem; background: var(--color-white, #fff); box-shadow: 0 4px 14px rgb(0 0 0 / .08); }
+        .dark .sw-row { background: rgb(41 37 36); }
+        .sw-row-photo img, .sw-row-photo span { width: 6rem; height: 4.5rem; object-fit: cover; border-radius: .6rem; display: grid; place-items: center; background: rgb(120 113 108 / .15); font-size: .75rem; }
+        .sw-row-body { display: grid; gap: .3rem; min-width: 0; }
+        .sw-row-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .25rem; }
+        .sw-btn.danger { color: #dc2626; }
+        .sw-steps { list-style: decimal; padding-left: 1.2rem; font-size: .85rem; display: grid; gap: .4rem; margin-top: .5rem; }
+        .sw-steps a { text-decoration: underline; }
+        @media (hover: hover) and (pointer: fine) { .sw-phone-only { display: none; } }
     </style>
 </x-filament-panels::page>

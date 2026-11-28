@@ -28,7 +28,7 @@ class Rescorer
                     }
                     $sg = $r['score'] !== null ? $this->suggester->suggest($L, $l->wishlistItem) : ['room' => null, 'text' => null];
                     $l->update(['suggested_room' => $sg['room'], 'suggestion' => $sg['text'], 'score' => $score, 'reasons' => $r['reasons'],
-                        'status' => $status, 'fit' => $r['fit'] ?? null,
+                        'status' => $status, 'fit' => $r['fit'] ?? null, 'style_score' => $r['style'] ?? null,
                         'weight_limit_lbs' => $r['weight'] ?? $l->weight_limit_lbs, 'dimensions' => $r['dimensions'] ?? $l->dimensions]);
                 }
             });
