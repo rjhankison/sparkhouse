@@ -71,16 +71,33 @@
             <div class="sw-card" wire:key="card-{{ $card->id }}"
                  x-data="{ dx: 0, x0: null, gone: 0,
                     typing(e) { return ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) },
-                    down(e) { this.x0 = e.clientX; e.target.setPointerCapture?.(e.pointerId) },
+                    down(e) { if (e.target.closest('a, button, details, textarea, input, select')) return; this.x0 = e.clientX; e.currentTarget.setPointerCapture?.(e.pointerId) },
                     move(e) { if (this.x0 !== null) this.dx = e.clientX - this.x0 },
                     up() { if (this.x0 === null) return; this.x0 = null;
                         if (this.dx > 110) this.go(1); else if (this.dx < -110) this.go(-1); else this.dx = 0 },
                     go(d) { this.gone = d; this.dx = d * 600; setTimeout(() => d > 0 ? $wire.keep({{ $card->id }}) : $wire.decline({{ $card->id }}), 180) } }"
                  x-on:keydown.window.arrow-right="typing($event) || go(1)" x-on:keydown.window.arrow-left="typing($event) || go(-1)" x-on:keydown.window.arrow-down="typing($event) || $wire.later({{ $card->id }})"
                  :style="`transform: translateX(${dx}px) rotate(${dx / 25}deg); transition: ${x0 === null ? 'transform .2s ease-out' : 'none'}`">
-                <div class="sw-photo" x-on:pointerdown="down($event)" x-on:pointermove="move($event)" x-on:pointerup="up()" x-on:pointercancel="up()">
-                    @if ($card->image_url)
-                        <img src="{{ $card->image_url }}" alt="{{ $card->title }}" referrerpolicy="no-referrer" draggable="false">
+                @php($pics = $card->gallery())
+                {{-- Photos scroll sideways on their own; swiping the card body keeps or passes. --}}
+                <div class="sw-photo" x-data="{ i: 0, n: {{ count($pics) }},
+                        go2(k) { const el = $refs.strip; el.scrollTo({ left: k * el.clientWidth, behavior: 'smooth' }) } }">
+                    @if ($pics)
+                        <div class="sw-strip" x-ref="strip" x-on:scroll.debounce.50ms="i = Math.round($el.scrollLeft / $el.clientWidth)">
+                            @foreach ($pics as $k => $src)
+                                <img src="{{ $src }}" alt="{{ $card->title }}, photo {{ $k + 1 }}" referrerpolicy="no-referrer" draggable="false" @if ($k > 0) loading="lazy" @endif>
+                            @endforeach
+                        </div>
+                        @if (count($pics) > 1)
+                            <span class="sw-count" x-text="`${i + 1} / ${n}`">1 / {{ count($pics) }}</span>
+                            <button type="button" class="sw-nav prev" x-show="i > 0" x-on:click="go2(i - 1)" aria-label="Previous photo">‹</button>
+                            <button type="button" class="sw-nav next" x-show="i < n - 1" x-on:click="go2(i + 1)" aria-label="Next photo">›</button>
+                            <div class="sw-dots">
+                                @foreach ($pics as $k => $src)
+                                    <button type="button" x-on:click="go2({{ $k }})" :class="i === {{ $k }} && 'on'" aria-label="Photo {{ $k + 1 }}"></button>
+                                @endforeach
+                            </div>
+                        @endif
                     @else
                         <div class="sw-nophoto">No photo yet</div>
                     @endif
@@ -89,7 +106,7 @@
                     <span class="sw-price">{{ $card->priceLabel() }}</span>
                     <span class="sw-score" title="Overall match score">Match {{ $card->score }}</span>
                 </div>
-                <div class="sw-body">
+                <div class="sw-body" x-on:pointerdown="down($event)" x-on:pointermove="move($event)" x-on:pointerup="up()" x-on:pointercancel="up()">
                     <div class="sw-headline">
                         <span class="sw-room">{{ $card->suggested_room ? 'For the '.$card->suggested_room : $card->wishlistItem?->name }}</span>
                         @if ($card->style_score !== null)
@@ -106,7 +123,18 @@
                     @if (! empty($fit['notes']))
                         <p class="sw-fit">{{ implode(' ', $fit['notes']) }}</p>
                     @endif
-                    @if ($card->suggestion)<p class="sw-idea">{{ $card->suggestion }}</p>@endif
+                    @php($room = $rooms[$card->suggested_room] ?? null)
+                    @if ($card->suggestion || $room)
+                        <div class="sw-roomidea">
+                            @if ($room)
+                                <a href="{{ $room['url'] }}" class="sw-roomimg"><img src="{{ $room['img'] }}" alt="{{ $card->suggested_room }} design" loading="lazy"></a>
+                            @endif
+                            <div>
+                                <p class="sw-kicker">Room idea{{ $card->suggested_room ? ': '.$card->suggested_room : '' }}</p>
+                                <p class="sw-idea">{{ $card->suggestion ?? 'See the room plan for where it would go.' }}</p>
+                            </div>
+                        </div>
+                    @endif
                     @if ($card->reasons)
                         <ul class="sw-why">@foreach (array_slice($card->reasons, 0, 6) as $r)<li>{{ $r }}</li>@endforeach</ul>
                     @endif
@@ -124,7 +152,7 @@
                     <x-filament::icon icon="heroicon-m-heart" class="h-8 w-8" />
                 </button>
             </div>
-            <p class="sw-hint">Swipe right to keep, left to pass. The clock parks it in Later while you ask the seller.</p>
+            <p class="sw-hint">Swipe the card's text right to keep, left to pass. Swipe the photos to see them all. The clock parks it in Later.</p>
         @else
             <x-filament::section>
                 <p class="sw-done">All caught up. New matches show up here after each search.</p>
@@ -142,7 +170,19 @@
         .sw-card { border-radius: 1.25rem; overflow: hidden; background: var(--color-white, #fff); box-shadow: 0 10px 30px rgb(0 0 0 / .12); touch-action: pan-y; user-select: none; }
         .dark .sw-card { background: rgb(41 37 36); }
         .sw-photo { position: relative; aspect-ratio: 4 / 3; background: rgb(120 113 108 / .15); cursor: grab; touch-action: pan-y; }
-        .sw-photo img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+        .sw-photo { cursor: default; touch-action: auto; }
+        .sw-strip { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+        .sw-strip::-webkit-scrollbar { display: none; }
+        .sw-strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; user-select: none; }
+        .sw-count { position: absolute; top: .75rem; right: .75rem; padding: .15rem .55rem; border-radius: 999px; background: rgb(0 0 0 / .6); color: #fff; font-size: .8rem; font-weight: 600; }
+        .sw-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 2.25rem; height: 2.25rem; border-radius: 999px; background: rgb(255 255 255 / .85); color: #111; font-size: 1.5rem; line-height: 1; display: grid; place-items: center; }
+        .sw-nav.prev { left: .5rem; } .sw-nav.next { right: .5rem; }
+        .sw-dots { position: absolute; bottom: 3rem; left: 0; right: 0; display: flex; justify-content: center; gap: .3rem; flex-wrap: wrap; padding: 0 3rem; }
+        .sw-dots button { width: .45rem; height: .45rem; border-radius: 999px; background: rgb(255 255 255 / .55); box-shadow: 0 0 2px rgb(0 0 0 / .4); }
+        .sw-dots button.on { background: #fff; width: 1.1rem; }
+        .sw-body { cursor: grab; touch-action: pan-y; }
+        .sw-roomidea { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; padding: .6rem; border-radius: .75rem; background: rgb(16 185 129 / .08); }
+        .sw-roomimg img { width: 5.5rem; height: 4.1rem; object-fit: cover; border-radius: .5rem; }
         .sw-nophoto { display: grid; place-items: center; height: 100%; color: rgb(120 113 108); }
         .sw-stamp { position: absolute; top: 1rem; padding: .2rem .6rem; border: 3px solid; border-radius: .4rem; font-weight: 800; font-size: 1.5rem; letter-spacing: .05em; opacity: 0; }
         .sw-stamp.keep { left: 1rem; color: #16a34a; transform: rotate(-12deg); }

@@ -66,6 +66,7 @@ class ListingPoller
                                 $posting = $this->craigslist->fetchPosting($L['url']);
                                 $L['body'] = $posting['body'];
                                 $L['image'] = $posting['image'];
+                                $L['images'] = $posting['images'] ?? [];
                             } catch (Throwable) {
                             }
                         }
@@ -81,6 +82,7 @@ class ListingPoller
                             'external_id' => $L['external_id'],
                             'url' => $L['url'],
                             'image_url' => $L['image'] ?? null,
+                            'images' => $L['images'] ?? null,
                             'title' => mb_substr($L['title'], 0, 250),
                             'body' => isset($L['body']) ? mb_substr($L['body'], 0, 5000) : null,
                             'price' => $L['price'],

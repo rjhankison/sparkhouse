@@ -11,20 +11,20 @@ class FetchListingImages extends Command
 {
     protected $signature = 'sparkhouse:fetch-images {--limit=150}';
 
-    protected $description = 'Fill in photos (and descriptions) for saved matches that were found before photos were collected';
+    protected $description = 'Fill in every photo (and the description) for open matches found before all photos were collected';
 
     public function handle(Craigslist $craigslist): int
     {
         $delay = (float) config('sparkhouse.craigslist.delay_seconds');
-        $todo = Listing::whereIn('status', ['new', 'interested'])->whereNull('image_url')
+        $todo = Listing::whereIn('status', ['new', 'interested', 'later'])->whereNull('images')
             ->where('score', '>=', config('sparkhouse.alert_score') - 2)
             ->orderByDesc('score')->limit((int) $this->option('limit'))->get();
         $found = 0;
         foreach ($todo as $l) {
             try {
                 $p = $craigslist->fetchPosting($l->url);
-                $l->update(['image_url' => $p['image'], 'body' => $l->body ?: $p['body']]);
-                $found += $p['image'] ? 1 : 0;
+                $l->update(['image_url' => $l->image_url ?: $p['image'], 'images' => $p['images'], 'body' => $l->body ?: $p['body']]);
+                $found += count($p['images']);
             } catch (Throwable $e) {
                 $this->warn("{$l->title}: {$e->getMessage()}");
             }

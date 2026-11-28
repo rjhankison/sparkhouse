@@ -43,7 +43,24 @@ class Craigslist
     {
         $page = $this->get($url);
 
-        return ['body' => $this->parseBody($page), 'image' => $this->parseImage($page)];
+        $images = $this->parseImages($page);
+
+        return ['body' => $this->parseBody($page), 'image' => $this->parseImage($page) ?? ($images[0] ?? null), 'images' => $images];
+    }
+
+    /**
+     * Every photo in a posting, in order, at the 600x450 size. Craigslist lists each picture
+     * several times (gallery, thumbnails, imgList JSON) at different sizes; the id dedupes them.
+     *
+     * @return array<string>
+     */
+    public function parseImages(string $page): array
+    {
+        $page = str_replace('\\/', '/', $page);
+        preg_match_all('~https://images\.craigslist\.org/([A-Za-z0-9]+_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)??)_(?:\d+x\d+c?)\.(?:jpe?g|png|webp)~i', $page, $m);
+        $ids = array_values(array_unique($m[1]));
+
+        return array_map(fn ($id) => "https://images.craigslist.org/{$id}_600x450.jpg", array_slice($ids, 0, 24));
     }
 
     public function parseBody(string $page): string

@@ -24,6 +24,7 @@ class Listing extends Model
         return [
             'reasons' => 'array',
             'fit' => 'array',
+            'images' => 'array',
             'decided_at' => 'datetime',
             'contacted_at' => 'datetime',
             'notified_at' => 'datetime',
@@ -40,6 +41,12 @@ class Listing extends Model
     public function feedback(): HasMany
     {
         return $this->hasMany(ListingFeedback::class);
+    }
+
+    /** @return array<string> every photo, main photo first */
+    public function gallery(): array
+    {
+        return array_values(array_unique(array_filter([$this->image_url, ...($this->images ?? [])])));
     }
 
     public function priceLabel(): string

@@ -172,4 +172,23 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
         session()->put('url.intended', url('/listings'));
         $this->assertSame(url('/listings'), $respond($iphone));
     }
+
+    public function test_photo_carousel_and_room_idea(): void
+    {
+        $page = '<img src="https://images.craigslist.org/00a0a_aaa111_600x450.jpg"><a href="https://images.craigslist.org/00a0a_aaa111_50x50c.jpg"></a>'
+            .'<script>var imgList = [{"url":"https:\\/\\/images.craigslist.org\\/00b0b_bbb222_1200x900.jpg"},{"url":"https:\\/\\/images.craigslist.org\\/00c0c_ccc333_600x450.jpg"}]</script>';
+        $pics = app(\App\Services\Craigslist::class)->parseImages($page);
+        $this->assertSame([
+            'https://images.craigslist.org/00a0a_aaa111_600x450.jpg',
+            'https://images.craigslist.org/00b0b_bbb222_600x450.jpg',
+            'https://images.craigslist.org/00c0c_ccc333_600x450.jpg',
+        ], $pics);
+
+        $this->listing('bunk-bed', 'Oak bunk', ['image_url' => $pics[0], 'images' => $pics,
+            'suggested_room' => 'Bedroom 2 (kids)', 'suggestion' => 'Use it as the full-over-full bunk.']);
+        Livewire::test(Swipe::class)
+            ->assertSee('1 / 3')->assertSee('00c0c_ccc333_600x450.jpg', false)
+            ->assertSee('Room idea: Bedroom 2 (kids)')->assertSee('Use it as the full-over-full bunk.')
+            ->assertSee('storage/style/kids.png', false);
+    }
 }

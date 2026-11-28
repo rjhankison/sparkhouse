@@ -158,6 +158,12 @@ class Swipe extends Page
             'items' => WishlistItem::whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
                 ->where('score', '>=', config('sparkhouse.alert_score') - 2))->orderBy('priority')->pluck('name', 'id'),
             'reasonOptions' => ListingFeedback::REASONS,
+            'rooms' => \App\Models\Room::all()->mapWithKeys(fn ($r) => [$r->name => [
+                'img' => ($img = collect($r->style_images ?? [])->first(fn ($p) => str_ends_with($p, '.png')))
+                    ? \Illuminate\Support\Facades\Storage::disk('public')->url($img)
+                    : (($p = collect($r->photos ?? [])->first()) ? \Illuminate\Support\Facades\Storage::disk('public')->url(is_array($p) ? ($p['path'] ?? '') : $p) : null),
+                'url' => \App\Filament\Resources\Rooms\RoomResource::getUrl('view', ['record' => $r]),
+            ]])->filter(fn ($r) => $r['img'])->all(),
         ];
     }
 }
