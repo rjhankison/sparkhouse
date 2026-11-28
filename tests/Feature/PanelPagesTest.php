@@ -77,6 +77,27 @@ class PanelPagesTest extends TestCase
         $this->assertTrue(Listing::where('wishlist_item_id', $cubbies->id)->exists());
     }
 
+    public function test_house_photos_are_saved_and_shown(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        \Illuminate\Support\Facades\Http::fake([
+            'ssl.cdn-redfin.com/*' => \Illuminate\Support\Facades\Http::response('JPEGDATA'),
+            'veridianhomes.com/*' => \Illuminate\Support\Facades\Http::response('%PDF-1.4'),
+        ]);
+        $this->artisan('sparkhouse:fetch-house-photos')->assertSuccessful();
+
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists(['house/0.jpg', 'house/11.jpg', 'house/floor-plan.pdf']);
+        $basement = Room::where('name', 'Basement')->first();
+        $this->assertSame('house/11.jpg', $basement->photos[0]['path']);
+        $this->assertTrue(Room::where('name', 'Bedroom 2 (kids)')->first()->photos[0]['unconfirmed']);
+
+        $this->get(\App\Filament\Pages\House::getUrl())->assertOk()->assertSee('house/0.jpg')->assertSee('floor-plan.pdf');
+        $this->get(RoomResource::getUrl('view', ['record' => $basement]))->assertOk()->assertSee('house/11.jpg')->assertSee('framed office section');
+
+        // Second run doesn't download again.
+        $this->artisan('sparkhouse:fetch-house-photos')->expectsOutputToContain('Downloaded 0')->assertSuccessful();
+    }
+
     public function test_marking_bought_stops_the_search(): void
     {
         $listing = Listing::first();

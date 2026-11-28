@@ -19,7 +19,15 @@ class RoomInfolist
         return $schema
             ->columns(1)
             ->components([
-                Section::make()
+                Section::make('Photos')
+                    ->description('From the rental listing.')
+                    ->collapsible()
+                    ->schema([
+                        ViewEntry::make('photos')->hiddenLabel()->view('filament.rooms.photos'),
+                    ])
+                    ->visible(fn (Room $record) => filled($record->photos)),
+                Section::make('Design')
+                    ->collapsible()
                     ->schema([
                         ViewEntry::make('style_images')
                             ->hiddenLabel()

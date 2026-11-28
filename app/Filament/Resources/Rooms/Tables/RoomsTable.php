@@ -25,8 +25,9 @@ class RoomsTable
                 ImageColumn::make('cover')
                     ->label('')
                     ->disk('public')
-                    ->getStateUsing(fn (Room $r) => collect($r->style_images ?? [])->first(fn ($p) => ! str_contains($p, '-plan.')))
+                    ->getStateUsing(fn (Room $r) => $r->photos[0]['path'] ?? collect($r->style_images ?? [])->first(fn ($p) => ! str_contains($p, '-plan.')))
                     ->imageHeight(64)
+                    ->imageWidth(96)
                     ->extraImgAttributes(['class' => 'rounded-lg object-cover']),
                 TextColumn::make('name')->weight('medium')->description(fn (Room $r) => $r->feel),
                 TextColumn::make('size_label')->label('Size')->getStateUsing(fn (Room $r) => $r->sizeLabel() ?? $r->size)->wrap(),

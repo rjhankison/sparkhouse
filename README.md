@@ -41,6 +41,7 @@ NTFY_TOPIC=your-private-topic
 - `php artisan sparkhouse:poll --item=bunk-bed` searches one wishlist item.
 - `php artisan sparkhouse:rescore` re-scores saved listings after you change the wishlist (no alerts).
 - `php artisan sparkhouse:fetch-images` fills in photos for matches found before photos were collected.
+- `php artisan sparkhouse:fetch-house-photos` saves the listing photos and floor plan locally (The house page, room photos).
 - `php artisan sparkhouse:import-design` reloads the design book and room images.
 - `php artisan test` runs the tests (scoring, parsing, polling with faked Craigslist, every panel page).
 
