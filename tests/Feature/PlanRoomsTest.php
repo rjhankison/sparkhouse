@@ -143,6 +143,7 @@ class PlanRoomsTest extends TestCase
     public function test_fit_notes_use_feet_and_inches(): void
     {
         $fit = app(RoomFit::class)->check('Bunk bed 80" x 57" x 65" tall', WishlistItem::where('slug', 'bunk-bed')->first());
-        $this->assertStringStartsWith("6'8\" x 4'9\" (80\" x 57\") fits", $fit['notes'][0]);
+        $this->assertStringStartsWith("6'8\" x 4'9\" (80\" x 57\") fits the full-over-full steel bunk spot (6'10\" x 5') in the Bedroom #2.", $fit['notes'][0]);
+        $this->assertStringNotContainsString('about under', \App\Services\RoomFit::share(10, 10, 336, 300));
     }
 }

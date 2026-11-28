@@ -74,6 +74,8 @@ class Swipe extends Page
     {
         return Listing::query()->with('wishlistItem')
             ->where('status', 'new')
+            // Items he stopped searching for drop out of the queue.
+            ->whereHas('wishlistItem', fn (Builder $w) => $w->where('active', true))
             ->whereNull('decided_at')
             // Ones Rich added by link always show, first.
             ->where(fn (Builder $q) => $q->where('score', '>=', config('sparkhouse.alert_score') - 2)->orWhere('source', '!=', 'craigslist'))
@@ -191,7 +193,7 @@ class Swipe extends Page
             'message' => fn (Listing $l) => $messages->for($l),
             'sms' => fn (Listing $l) => $messages->smsUrl($l),
             'left' => $q->count(),
-            'items' => WishlistItem::whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
+            'items' => WishlistItem::where('active', true)->whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
                 // Ones Rich added by link always show, first.
                 ->where(fn (Builder $q) => $q->where('score', '>=', config('sparkhouse.alert_score') - 2)->orWhere('source', '!=', 'craigslist')))->orderBy('priority')->get()->mapWithKeys(fn (WishlistItem $w) => [$w->id => $w->label()]),
             'reasonOptions' => ListingFeedback::REASONS,

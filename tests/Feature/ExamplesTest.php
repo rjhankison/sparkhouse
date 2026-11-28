@@ -114,4 +114,12 @@ class ExamplesTest extends TestCase
         $this->assertContains('steel', $ex[0]->words);
         $this->assertSame('Amazon product', $ex[1]->title);
     }
+
+    public function test_items_no_longer_searched_leave_the_swipe_queue(): void
+    {
+        $this->listing('office', 'Big and tall mesh office chair');
+        $this->assertSame(1, Swipe::queue()->count());
+        $this->item('office')->update(['active' => false]);
+        $this->assertSame(0, Swipe::queue()->count());
+    }
 }

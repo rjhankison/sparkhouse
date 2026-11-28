@@ -30,6 +30,12 @@ class Dim
         return $r ? "{$f}'{$r}\"" : "{$f}'";
     }
 
+    /** Plan sizes without the inches: 60, 30 => 5' x 2'6" */
+    public static function feet(?int ...$in): string
+    {
+        return implode(' x ', array_map(fn ($i) => self::feetOnly($i), array_values(array_filter($in, fn ($i) => $i !== null && $i > 0))));
+    }
+
     /** 104, 38 => 8'8" x 3'2" (104" x 38") */
     public static function size(?int ...$in): string
     {

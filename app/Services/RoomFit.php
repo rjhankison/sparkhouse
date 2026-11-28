@@ -136,7 +136,7 @@ class RoomFit
         $roomShort = min($room['width_in'] ?? 0, $room['depth_in'] ?? 0);
         $name = RoomSuggester::label($slot['name']);
         $roomName = DesignImporter::ROOM_MAP[$room['id']] ?? PlanRooms::canonical($room['name'] ?? null) ?? 'the room';
-        $spot = "the {$name} spot (".Dim::size($sl, $ss).')';
+        $spot = "the {$name} spot (".Dim::feet($sl, $ss).')';
         $size = Dim::size($long, $short);
 
         $within = fn (float $f, int $pad) => $long <= $sl * $f + $pad && (! $short || $short <= $ss * $f + $pad);
@@ -146,7 +146,7 @@ class RoomFit
             $within(1.15, 6) => ['tight', 1, "{$size} is a bit over {$spot}; still workable."],
             // Room minus a 36" walkway on one side.
             $roomLong && $long <= min($roomLong - 12, $sl * 1.5) && (! $short || $short <= min($roomShort - 36, $ss * 1.5 + 6)) => ['tight', 2, "{$size} is bigger than {$spot} but fits the {$roomName} if the layout shifts."],
-            default => ['too_big', 3, "{$size} won't fit {$spot}; the {$roomName} is ".Dim::size($roomLong, $roomShort).'.'],
+            default => ['too_big', 3, "{$size} won't fit {$spot}; the {$roomName} is ".Dim::feet($roomLong, $roomShort).'.'],
         };
 
         if ($status !== 'too_big' && $roomLong) {
@@ -162,7 +162,8 @@ class RoomFit
         // Big pieces go along the long wall, as in the design book's layouts.
         $wall = $roomLong;
         $parts = [];
-        $parts[0] = 'about '.self::fraction($long / $wall).' of the '.self::feet($wall).' wall';
+        $w = self::fraction($long / $wall);
+        $parts[0] = ($w === 'under 1/10' ? $w : "about {$w}").' of the '.self::feet($wall).' wall';
         if ($short) {
             $f = self::fraction(($long * $short) / ($roomLong * $roomShort));
             $parts[] = ($f === 'under 1/10' ? $f : "about {$f}").' of the floor';
