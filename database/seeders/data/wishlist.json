@@ -832,6 +832,66 @@
       ],
       "notes": "Thrift the lamps; buy smart bulbs and LED strips new.",
       "room_name": "Great Room"
+    },
+    {
+      "id": "sofa-divider",
+      "name": "Open steel shelf to back the sofa",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 2,
+      "max_price": 120,
+      "queries": [
+        "industrial bookshelf",
+        "metal bookcase",
+        "etagere",
+        "open shelving unit",
+        "pipe shelf"
+      ],
+      "must_any": [
+        "shelf",
+        "bookcase",
+        "etagere",
+        "shelving"
+      ],
+      "exclude": [
+        "wall shelf",
+        "floating",
+        "corner shelf"
+      ],
+      "boost": [
+        "steel",
+        "metal",
+        "iron",
+        "wood",
+        "industrial",
+        "open back"
+      ],
+      "notes": "48-54 in tall, 55-60 in wide, 14 in+ deep, bottom-heavy; it stands behind the sofa, not against a wall.",
+      "room_name": "Great Room"
+    },
+    {
+      "id": "projector-stand",
+      "name": "Projector floor stand",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 3,
+      "max_price": 50,
+      "queries": [
+        "projector stand",
+        "projector tripod",
+        "tripod stand"
+      ],
+      "must_any": [
+        "projector",
+        "tripod"
+      ],
+      "boost": [
+        "adjustable",
+        "70",
+        "floor"
+      ],
+      "notes": "Lens has to reach 66-72 in to clear Rich's seated head.",
+      "room_name": "Great Room"
     }
   ]
 }

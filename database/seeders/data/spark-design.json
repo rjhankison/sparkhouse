@@ -405,16 +405,44 @@
      "look_for": "reclaimed wood top, black steel base"
     },
     {
-     "id": "proj-shelf",
-     "name": "Console table + projector",
+     "id": "divider",
+     "name": "Open steel shelf divider (backs the sofa)",
      "x": 92,
      "y": 56,
      "w": 14,
      "d": 60,
-     "kind": "table",
-     "size": "60\" x 14\"",
-     "wishlist_id": "projector",
-     "note": "About 11 ft throw: a 1.3-1.6 throw-ratio projector fills a 87\"-100\" screen"
+     "kind": "storage",
+     "size": "~60\" W x 14\" D x 48-54\" H",
+     "wishlist_id": "sofa-divider",
+     "thrift_budget_usd": 120,
+     "look_for": "black steel + wood open bookcase, bottom-heavy, 14\"+ deep; books and baskets on the low shelves",
+     "note": "Gives the sofa a solid back toward the front door while light still passes. Keep heavy things low; kids don't climb it"
+    },
+    {
+     "id": "proj-stand",
+     "name": "Projector floor stand",
+     "x": 72,
+     "y": 77,
+     "w": 18,
+     "d": 18,
+     "kind": "av",
+     "size": "18\" base, lens at 66-72\"",
+     "wishlist_id": "projector-stand",
+     "thrift_budget_usd": 50,
+     "note": "Lens must sit above a seated 6'5\" head (about 56\" off the floor) or you'll cast a shadow. Throw is about 12 ft",
+     "shape": "circle"
+    },
+    {
+     "id": "plant",
+     "name": "Tall plant (door side)",
+     "x": 88,
+     "y": 26,
+     "w": 20,
+     "d": 20,
+     "kind": "decor",
+     "size": "20\" pot, 5-6 ft tall",
+     "note": "Softens the line from the front door to the sofa",
+     "shape": "circle"
     },
     {
      "id": "chair",
@@ -462,8 +490,21 @@
     }
    ],
    "notes": [
-    "Sofa faces the side wall, as the builder plan shows. Eye-to-screen is about 8 ft: right for an 87-100\" image.",
-    "Front door opens into this room; keep a clear 36\" path to the stairs and kitchen."
+    "Sofa faces the screen on the side wall. An open shelf divider behind it gives the sofa a solid back, so the front door is no longer directly behind your head.",
+    "Walking path from the front door to the stairs and kitchen stays about 6 ft wide, left of the divider.",
+    "Alternatives: flip the sofa to face a tripod screen at the front windows (command position, door in view) or use a 3-panel folding screen between the door and the sofa."
+   ],
+   "alternatives": [
+    {
+     "id": "face-front",
+     "name": "Face the front windows",
+     "summary": "Sofa backs onto the dining/kitchen side and faces a tripod screen in front of the front windows; you see the front door from your seat. Needs blackout curtains for movies."
+    },
+    {
+     "id": "folding-screen",
+     "name": "Folding screen",
+     "summary": "3-panel screen, about 54\" W x 70\" H, angled between the front door and the sofa end. Cheapest and fully movable."
+    }
    ]
   },
   {
