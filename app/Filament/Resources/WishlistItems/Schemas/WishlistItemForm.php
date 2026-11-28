@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Filament\Resources\WishlistItems\Schemas;
+
+use App\Models\WishlistItem;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Text;
+use Filament\Schemas\Schema;
+use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
+
+class WishlistItemForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->columns(2)
+            ->components([
+                Section::make('What and where')
+                    ->columns(2)
+                    ->schema([
+                        TextInput::make('name')->required()->live(onBlur: true)
+                            ->afterStateUpdated(fn ($state, $set, $get) => $get('slug') ? null : $set('slug', Str::slug($state))),
+                        TextInput::make('slug')->required()->unique(ignoreRecord: true),
+                        Select::make('room_id')->relationship('room', 'name')->preload(),
+                        TextInput::make('area')->label('Spot in the room'),
+                        Select::make('priority')->options([1 => '1 - must have', 2 => '2 - want', 3 => '3 - nice to have', 4 => '4 - someday'])->default(2)->required(),
+                        TextInput::make('max_price')->label('Budget')->prefix('$')->numeric(),
+                        Toggle::make('active')->label('Still searching')->default(true),
+                        Toggle::make('is_guess')->label("Claude's guess")->helperText('Not something you asked for directly.'),
+                        Textarea::make('notes')->rows(3)->columnSpanFull(),
+                    ]),
+                Section::make('How to search')
+                    ->columns(2)
+                    ->schema([
+                        TagsInput::make('queries')->label('Search terms')->required()->columnSpanFull(),
+                        TagsInput::make('must_any')->label('Must mention one of'),
+                        TagsInput::make('exclude')->label('Rule out if it mentions'),
+                        TagsInput::make('boost')->label('Better if it mentions'),
+                        TagsInput::make('craigslist_categories')->label('Craigslist sections')
+                            ->helperText('fua furniture, sga sporting goods, ela electronics, sss everything. Blank means furniture.'),
+                    ]),
+                Section::make('Fit and quality')
+                    ->columns(3)
+                    ->schema([
+                        TextInput::make('max_length_in')->label('Longest side that fits')->suffix('in')->numeric(),
+                        TextInput::make('max_width_in')->label('Second side that fits')->suffix('in')->numeric(),
+                        TextInput::make('min_weight_lbs')->label('Must hold at least')->suffix('lb')->numeric(),
+                        Toggle::make('quality_matters')->label('Prefer quality, long-lasting pieces')->default(true)->columnSpanFull()
+                            ->helperText('Boosts solid wood, good brands and materials; marks down particle board, stains and damage.'),
+                    ]),
+                Section::make('Search by hand')
+                    ->description('Facebook Marketplace and OfferUp block automated searches. Open these and save the search with notifications on.')
+                    ->visible(fn (?WishlistItem $record) => $record !== null)
+                    ->schema([
+                        Text::make(fn (?WishlistItem $record) => new HtmlString(collect($record?->handSearchLinks() ?? [])
+                            ->map(fn ($url, $label) => '<a class="text-primary-600 underline" target="_blank" rel="noopener" href="'.e($url).'">'.e($label).'</a>')
+                            ->implode(' · '))),
+                    ]),
+            ]);
+    }
+}

@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Filament\Resources\WishlistItems\Tables;
+
+use App\Models\WishlistItem;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\EditAction;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+
+class WishlistItemsTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->defaultSort('priority')
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('room')->withCount([
+                'listings as good_matches_count' => fn (Builder $l) => $l->where('score', '>=', config('sparkhouse.alert_score'))->whereIn('status', ['new', 'interested']),
+            ]))
+            ->columns([
+                TextColumn::make('name')->searchable()->weight('medium')->wrap()
+                    ->description(fn (WishlistItem $r) => $r->is_guess ? "Claude's guess" : null),
+                TextColumn::make('room.name')->label('Room')->sortable(),
+                TextColumn::make('priority')->badge()->sortable()
+                    ->color(fn (int $state) => [1 => 'danger', 2 => 'warning'][$state] ?? 'gray'),
+                TextColumn::make('max_price')->label('Budget')->prefix('$')->sortable(),
+                TextColumn::make('good_matches_count')->label('Matches')->badge()->color('success')->sortable(),
+                ToggleColumn::make('active')->label('Searching'),
+                IconColumn::make('bought_at')->label('Bought')->boolean()->getStateUsing(fn (WishlistItem $r) => $r->bought_at !== null),
+            ])
+            ->filters([
+                SelectFilter::make('room')->relationship('room', 'name'),
+                TernaryFilter::make('active')->label('Still searching'),
+                TernaryFilter::make('is_guess')->label("Claude's guesses"),
+            ])
+            ->recordActions([
+                ActionGroup::make(collect(['Facebook Marketplace', 'OfferUp', 'Craigslist free'])->map(
+                    fn (string $site) => Action::make('search-'.str($site)->slug())
+                        ->label($site)
+                        ->icon('heroicon-m-magnifying-glass')
+                        ->url(fn (WishlistItem $r) => $r->handSearchLinks()[$site], shouldOpenInNewTab: true)
+                )->all())->label('Search by hand')->icon('heroicon-m-magnifying-glass')->button()->outlined()->size('sm'),
+                EditAction::make(),
+            ]);
+    }
+}

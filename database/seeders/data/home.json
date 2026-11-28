@@ -1,0 +1,363 @@
+{
+  "_readme": "The home plan. Mark a task done by changing \"done\": false to true. Items tagged guess are Claude's suggestions; delete anything that doesn't fit.",
+  "key_dates": {
+    "early_access": "2026-12-02",
+    "move_in": "2026-12-17"
+  },
+  "timeline": [
+    {
+      "phase": "Before Dec 2: set up",
+      "tasks": [
+        {
+          "t": "Install the ntfy app and subscribe to your private topic so furniture alerts reach you",
+          "done": false
+        },
+        {
+          "t": "Book help or a truck for the heavy stuff (weights, bench, drums, bookshelves) on Dec 2 to 4",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Set up electric, gas and internet in your name from Dec 2",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Get renter's insurance (most leases require it) and file a USPS change of address",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Walk the house with a tape measure: basement ceiling height, island height, window widths, stair turns",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Let each kid pick one thing for their room (bedding, a lamp or a poster) so it's theirs before they arrive",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Ask the landlord in writing before installing a smart lock; most leases need permission. Keep the original lock and keys to put back at move-out",
+          "done": false
+        },
+        {
+          "t": "Buy the smart lock new (not used, for security). A retrofit model that fits over the existing deadbolt keeps the landlord's keys working",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Measure the great room wall the projector will shine on and the throw distance from the seating area",
+          "done": false,
+          "guess": true
+        }
+      ]
+    },
+    {
+      "phase": "Dec 2 to 6: basement first",
+      "tasks": [
+        {
+          "t": "Lay basement flooring BEFORE moving gym gear and drums down (stall mats under gym and drums, foam or carpet tiles for meditation and office)",
+          "done": false
+        },
+        {
+          "t": "Move weights, bench and drum set onto their mats",
+          "done": false
+        },
+        {
+          "t": "Move bookshelves and shelving; anchor every tall piece to a wall stud",
+          "done": false
+        },
+        {
+          "t": "Use the spare garage bay as a staging area for thrift pickups and boxes",
+          "done": false,
+          "guess": true
+        }
+      ]
+    },
+    {
+      "phase": "Dec 7 to 13: kids' spaces and pickups",
+      "tasks": [
+        {
+          "t": "Pick up and assemble the bunk bed; confirm its rated weight limit and tighten every bolt",
+          "done": false
+        },
+        {
+          "t": "Buy new mattresses for the bunks (used mattresses aren't worth the bedbug risk); use the mattress depth the bunk's guardrail is designed for",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Set up cubbies by the entry with a hook and a name label for each kid",
+          "done": false
+        },
+        {
+          "t": "Anchor kids' dressers and bookshelves (anti-tip straps)",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Kitchen basics: dishes, pans, a stocked snack shelf the kids can reach",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Install the smart lock and set a code for yourself plus a guest code for helpers",
+          "done": false
+        },
+        {
+          "t": "Mount the projector screen (or use a bare wall painted or hung with a screen), set up the projector and speakers, test a movie",
+          "done": false
+        }
+      ]
+    },
+    {
+      "phase": "Dec 14 to 16: make it feel like home",
+      "tasks": [
+        {
+          "t": "Warm 2700K bulbs in lamps, nightlights in the hall and kids' room",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Curtains on tension rods or command hooks (no holes in a rental); blackout panels in the kids' room",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Make every bed and put a welcome box on each bunk: flashlight, a new book, a note from you",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Test smoke and CO detectors; note the breaker panel and water shutoff",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Accent lighting: smart bulbs or plug-in LED strips behind the TV wall, under the island and in the meditation corner; dimmable warm white for evenings",
+          "done": false
+        },
+        {
+          "t": "Do the first big grocery run on Dec 16 (see the grocery list below) so the fridge is full on move-in day",
+          "done": false
+        }
+      ]
+    },
+    {
+      "phase": "Dec 17: move-in day",
+      "tasks": [
+        {
+          "t": "Give the kids a tour that ends at their room; let them choose top or bottom bunk (or take turns monthly)",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "First-night picnic dinner on the great room floor",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "First movie night on the projector with popcorn",
+          "done": false,
+          "guess": true
+        },
+        {
+          "t": "Put up a small tree or lights together, since it's a week before Christmas",
+          "done": false,
+          "guess": true
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "name": "Great room",
+      "size": "19'5\" x 14'4\"",
+      "feel": "Comfortable, warm, kid-proof",
+      "ideas": [
+        "Projector on a shelf or ceiling mount behind the sofa, pull-down or tripod screen on the TV wall (no TV needed)",
+        "Bookshelf speakers or a soundbar beside the screen; a sub tucked in a corner",
+        "Dimmable accent lighting so movie nights feel like a theater",
+        "Washable sofa or slipcover facing the TV wall",
+        "A big soft rug defines the space and quiets the room",
+        "Floor basket for blankets; a corner for a family board-game shelf",
+        "Plants or a few large framed prints instead of many small ones"
+      ],
+      "wishlist": [
+        "sofa",
+        "coffee-tv",
+        "projector",
+        "speakers",
+        "lamps"
+      ],
+      "guess": true,
+      "width_in": 233,
+      "length_in": 172
+    },
+    {
+      "name": "Kitchen and dining",
+      "size": "Kitchen 15'2\" x 10'0\", dining 12'10\" x 10'0\" (dining size shown)",
+      "feel": "Easy mornings",
+      "ideas": [
+        "Counter stools at the island for breakfast and homework",
+        "A low drawer or shelf for kids' cups and snacks so they can help themselves",
+        "Weekly calendar on the fridge showing which days are at your place"
+      ],
+      "wishlist": [
+        "dining",
+        "stools"
+      ],
+      "guess": true,
+      "width_in": 154,
+      "length_in": 120
+    },
+    {
+      "name": "Entry drop zone",
+      "size": "Laundry is 9'0\" x 5'1\"; cubbies go here or by the front door",
+      "feel": "One place for everything",
+      "ideas": [
+        "Cubbies with one bin and two hooks per kid, labeled with their names",
+        "Boot tray under the cubbies for Wisconsin winter slush",
+        "A hook up high for your keys",
+        "Smart lock on the front door so the kids never get locked out and you can let helpers in remotely"
+      ],
+      "wishlist": [
+        "cubbies"
+      ],
+      "guess": false,
+      "width_in": 108,
+      "length_in": 61
+    },
+    {
+      "name": "Bedroom 2 (kids)",
+      "size": "BR2 is the slightly larger kids' room",
+      "feel": "Exciting, theirs",
+      "ideas": [
+        "Bunk bed along the longest wall leaves floor space to play",
+        "Each kid gets their own shelf, reading light clipped to their bunk and a wall spot for their art",
+        "Glow stars or string lights on the top-bunk ceiling (removable)",
+        "Kids helped choose bedding, so it feels like theirs"
+      ],
+      "wishlist": [
+        "bunk-bed",
+        "kids-dresser",
+        "toy-storage"
+      ],
+      "guess": false,
+      "width_in": 120,
+      "length_in": 138
+    },
+    {
+      "name": "Bedroom 3 (flex)",
+      "size": "flex room",
+      "feel": "Play and reading room, guest room later",
+      "ideas": [
+        "Daybed with trundle for sleepovers or a guest",
+        "Your bookshelves and the kids' toys live here so the bedrooms stay calm",
+        "Homework desk for the 8-year-old"
+      ],
+      "wishlist": [
+        "guest-bed",
+        "kids-desk"
+      ],
+      "guess": true,
+      "width_in": 120,
+      "length_in": 133
+    },
+    {
+      "name": "Primary suite",
+      "size": "your room",
+      "feel": "Calm, uncluttered",
+      "ideas": [
+        "Bed on the wall opposite the door, a nightstand each side",
+        "Dresser instead of more shelving keeps it calm",
+        "Blackout curtain and a warm bedside lamp"
+      ],
+      "wishlist": [
+        "primary-dresser"
+      ],
+      "guess": true,
+      "width_in": 144,
+      "length_in": 166
+    },
+    {
+      "name": "Basement",
+      "size": "unfinished, with office section",
+      "feel": "Your space: strong, focused, quiet",
+      "ideas": [
+        "Zone it: gym on 3/4\" stall mats, drum corner on mats plus a rug to cut noise, meditation corner on soft tiles behind a folding screen, office in its section",
+        "Put the meditation corner farthest from the drums and gym",
+        "Mirror on the gym wall; a lamp and a plant in the meditation corner so it isn't lit by shop lights",
+        "A dehumidifier is common in Madison-area basements; check the space in the first week"
+      ],
+      "wishlist": [
+        "basement-flooring",
+        "gym-rack",
+        "gym-mirror",
+        "meditation",
+        "office",
+        "speakers"
+      ],
+      "guess": false
+    },
+    {
+      "name": "Garage",
+      "size": "one spare bay",
+      "feel": "Overflow and kid gear",
+      "ideas": [
+        "Spare bay: bikes, sleds, outdoor toys on wall hooks",
+        "Staging spot for thrift pickups before they come in",
+        "Overflow storage for boxes you haven't unpacked"
+      ],
+      "wishlist": [],
+      "guess": true,
+      "width_in": 240,
+      "length_in": 240
+    }
+  ],
+  "groceries": {
+    "note": "A first stock-up for move-in. Guesses; edit to fit what the kids actually eat.",
+    "lists": {
+      "Pantry": [
+        "Coffee or tea",
+        "Cereal and oatmeal",
+        "Pasta and sauce",
+        "Rice",
+        "Peanut butter and jelly",
+        "Bread",
+        "Crackers, granola bars, popcorn for movie night",
+        "Olive oil, salt, pepper, a few spices",
+        "Canned soup and beans"
+      ],
+      "Fridge": [
+        "Milk",
+        "Eggs",
+        "Butter",
+        "Yogurt",
+        "Cheese (it's Wisconsin)",
+        "Deli meat",
+        "Fruit the kids like",
+        "Baby carrots and cucumbers",
+        "Juice boxes"
+      ],
+      "Freezer": [
+        "Frozen pizza for the first-night picnic",
+        "Frozen veggies",
+        "Chicken",
+        "Waffles",
+        "Ice cream"
+      ],
+      "House": [
+        "Toilet paper and paper towels",
+        "Dish soap and dishwasher pods",
+        "Laundry detergent",
+        "Trash bags",
+        "Hand soap for each sink",
+        "Basic cleaning spray and sponges",
+        "Light bulbs (2700K)",
+        "First-aid kit and kids' fever reducer"
+      ]
+    }
+  }
+}

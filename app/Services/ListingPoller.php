@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Listing;
+use App\Models\PollRun;
+use App\Models\WishlistItem;
+use Closure;
+use Throwable;
+
+class ListingPoller
+{
+    public function __construct(
+        private Craigslist $craigslist,
+        private ListingScorer $scorer,
+        private Ntfy $ntfy,
+    ) {}
+
+    /** @param  Closure(string):void|null  $log */
+    public function run(bool $dry = false, ?Closure $log = null): PollRun
+    {
+        $log ??= fn () => null;
+        $delay = (float) config('sparkhouse.craigslist.delay_seconds');
+        $alertScore = (int) config('sparkhouse.alert_score');
+        $firstRun = Listing::count() === 0;
+        $run = new PollRun(['started_at' => now()]);
+        $hits = [];
+        $blocked = null;
+
+        foreach (WishlistItem::where('active', true)->orderBy('priority')->get() as $item) {
+            foreach ($item->categories() as $cat) {
+                foreach ($item->queries as $q) {
+                    try {
+                        $results = $this->craigslist->search($cat, $q, $item->max_price);
+                        $run->searches++;
+                        $run->parsed += count($results);
+                    } catch (CraigslistBlocked $e) {
+                        $blocked = $e->getMessage();
+                        break 3;
+                    } catch (Throwable $e) {
+                        $log("  ! {$q}: {$e->getMessage()}");
+
+                        continue;
+                    }
+
+                    foreach ($results as $L) {
+                        $existing = Listing::where('wishlist_item_id', $item->id)->where('external_id', $L['external_id'])->first();
+                        if ($existing) {
+                            $dry || $existing->update(['last_seen_at' => now()]);
+
+                            continue;
+                        }
+                        // Read the full listing for promising ones: weight limits, size and quality live in the description.
+                        $pre = $this->scorer->score($L, $item)['score'];
+                        if ($pre !== null && ($item->min_weight_lbs || $pre >= $alertScore - 2)) {
+                            try {
+                                $this->pause($delay);
+                                $L['body'] = $this->craigslist->fetchBody($L['url']);
+                            } catch (Throwable) {
+                            }
+                        }
+                        $r = $this->scorer->score($L, $item);
+                        $listing = new Listing([
+                            'wishlist_item_id' => $item->id,
+                            'source' => 'craigslist',
+                            'external_id' => $L['external_id'],
+                            'url' => $L['url'],
+                            'title' => mb_substr($L['title'], 0, 250),
+                            'price' => $L['price'],
+                            'location' => $L['location'],
+                            'score' => $r['score'] ?? -1,
+                            'reasons' => $r['reasons'],
+                            'weight_limit_lbs' => $r['weight'],
+                            'dimensions' => $r['dimensions'] ?? null,
+                            'status' => $r['score'] === null ? 'rejected' : 'new',
+                            'first_seen_at' => now(),
+                            'last_seen_at' => now(),
+                        ]);
+                        $dry || $listing->save();
+                        if ($r['score'] !== null && $r['score'] >= $alertScore) {
+                            $hits[] = $listing->setRelation('wishlistItem', $item);
+                        }
+                    }
+                    $this->pause($delay);
+                }
+            }
+        }
+
+        // One alert per listing, under its best-matching item.
+        $hits = collect($hits)->sortByDesc('score')->unique('external_id')->values();
+        $run->new_matches = $hits->count();
+        $run->blocked = $blocked;
+        $run->finished_at = now();
+
+        $log("{$run->searches} searches, {$run->parsed} listings read, {$hits->count()} new good matches".($blocked ? ", BLOCKED: {$blocked}" : ''));
+        foreach ($hits as $h) {
+            $log("  [{$h->score}] {$h->wishlistItem->slug}: {$h->title} {$h->priceLabel()} {$h->url}");
+        }
+        if ($dry) {
+            return $run;
+        }
+
+        $this->notify($hits, $firstRun, $blocked, $run);
+        $run->save();
+
+        return $run;
+    }
+
+    private function notify($hits, bool $firstRun, ?string $blocked, PollRun $run): void
+    {
+        if ($blocked && PollRun::latest('id')->take(2)->get()->filter(fn ($r) => $r->blocked)->count() === 2) {
+            $this->ntfy->send('Sparkhouse: Craigslist is refusing searches',
+                'Three runs in a row were refused. Results will be missing until this clears.', tags: 'warning', priority: 'high');
+        }
+        if ($run->searches >= 20 && $run->parsed === 0) {
+            $this->ntfy->send('Sparkhouse: Craigslist page format changed?',
+                'Searches worked but no listings could be read. The parser probably needs an update.', tags: 'warning');
+        }
+
+        if ($firstRun && $hits->isNotEmpty()) {
+            $top = $hits->take(5)->map(fn ($h) => "- {$h->title} ({$h->priceLabel()})")->implode("\n");
+            $this->ntfy->send("Sparkhouse alerts are live: {$hits->count()} matches to start", $top."\nOpen Sparkhouse for the full list.", tags: 'tada');
+            Listing::whereIn('id', $hits->pluck('id'))->update(['notified_at' => now()]);
+
+            return;
+        }
+
+        $max = (int) config('sparkhouse.max_alerts_per_run');
+        foreach ($hits->take($max) as $h) {
+            $item = $h->wishlistItem;
+            $this->ntfy->send(
+                trim($h->priceLabel().' '.$h->title),
+                "For: {$item->name}\n".($h->location ? "{$h->location}\n" : '').implode('; ', $h->reasons ?? []),
+                click: $h->url,
+                priority: $item->priority === 1 ? 'high' : 'default',
+            );
+            $h->update(['notified_at' => now()]);
+        }
+        if ($hits->count() > $max) {
+            $this->ntfy->send('+'.($hits->count() - $max).' more Sparkhouse matches', 'Open Sparkhouse to see them.');
+        }
+    }
+
+    private function pause(float $seconds): void
+    {
+        if ($seconds > 0) {
+            usleep((int) ($seconds * 1_000_000));
+        }
+    }
+}

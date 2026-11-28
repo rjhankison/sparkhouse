@@ -1,0 +1,736 @@
+{
+  "_readme": "Edit freely. source = 'rich' means Rich asked for it; 'guess' means Claude guessed to fill out the house. max_price is in dollars. Set active=false to stop searching for something you've found.",
+  "home": "2741 Spark St, Fitchburg WI (Gramercy plan, 3 bed / 2.5 bath)",
+  "nearby_towns": [
+    "fitchburg",
+    "madison",
+    "verona",
+    "oregon",
+    "mcfarland",
+    "monona",
+    "middleton",
+    "stoughton",
+    "mount horeb",
+    "sun prairie",
+    "waunakee",
+    "cottage grove",
+    "dane"
+  ],
+  "items": [
+    {
+      "id": "bunk-bed",
+      "name": "Bunk bed that holds an adult on top",
+      "room": "Kids' bedroom (10' x 11')",
+      "source": "rich",
+      "priority": 1,
+      "max_price": 300,
+      "queries": [
+        "bunk bed",
+        "full over full bunk",
+        "twin over full bunk",
+        "heavy duty bunk bed",
+        "metal bunk bed"
+      ],
+      "must_any": [
+        "bunk"
+      ],
+      "exclude": [
+        "doll",
+        "barbie",
+        "loft bed only",
+        "toddler",
+        "crib",
+        "american girl",
+        "mattress only",
+        "dog",
+        "cat"
+      ],
+      "boost": [
+        "adult",
+        "heavy duty",
+        "full over full",
+        "twin over full",
+        "solid wood",
+        "steel",
+        "metal",
+        "commercial",
+        "military",
+        "450",
+        "500",
+        "600",
+        "800"
+      ],
+      "min_weight_lbs": 250,
+      "notes": "Top bunk must be rated for an adult. Alerts show any weight limit found in the listing; if none is stated, look up the model and ask the seller. Full-over-full (about 57\" x 80\") fits the 10x11 room. Plan on new mattresses rather than used.",
+      "max_length_in": 84,
+      "max_width_in": null,
+      "room_name": "Bedroom 2 (kids)"
+    },
+    {
+      "id": "cubbies",
+      "name": "Cubbies / hall tree for backpacks and coats",
+      "room": "Entry or laundry area",
+      "source": "rich",
+      "priority": 1,
+      "max_price": 120,
+      "queries": [
+        "cubby",
+        "cubbies",
+        "hall tree",
+        "entryway bench",
+        "coat rack bench",
+        "locker storage",
+        "mudroom bench",
+        "cube storage"
+      ],
+      "must_any": [
+        "cubb",
+        "hall tree",
+        "entry",
+        "mudroom",
+        "coat",
+        "locker",
+        "cube",
+        "bench"
+      ],
+      "exclude": [
+        "weight bench",
+        "piano bench",
+        "workbench",
+        "car"
+      ],
+      "boost": [
+        "hooks",
+        "kids",
+        "backpack",
+        "shoe",
+        "storage bench",
+        "school"
+      ],
+      "notes": "Two kids, so look for at least two cubbies plus 4 or more hooks.",
+      "max_length_in": 72,
+      "max_width_in": null,
+      "room_name": "Entry drop zone"
+    },
+    {
+      "id": "basement-flooring",
+      "name": "Flooring for the unfinished basement",
+      "room": "Basement",
+      "source": "rich",
+      "priority": 1,
+      "max_price": 300,
+      "queries": [
+        "rubber flooring",
+        "horse stall mats",
+        "gym mats",
+        "interlocking floor tiles",
+        "foam floor tiles",
+        "carpet tiles",
+        "rubber tiles",
+        "area rug 8x10"
+      ],
+      "must_any": [
+        "mat",
+        "tile",
+        "floor",
+        "rug",
+        "rubber"
+      ],
+      "exclude": [
+        "bath mat",
+        "mouse",
+        "car mat",
+        "floor mats for",
+        "yoga mat only",
+        "lamp"
+      ],
+      "boost": [
+        "rubber",
+        "stall",
+        "3/4",
+        "interlocking",
+        "lot",
+        "sq ft",
+        "square feet",
+        "commercial"
+      ],
+      "notes": "Rubber stall mats (4' x 6', 3/4\") suit the gym and drum corner. Interlocking foam or carpet tiles suit the meditation spot and office. Lay them over concrete; no install needed, so they come with you.",
+      "room_name": "Basement",
+      "craigslist_categories": [
+        "fua",
+        "sga"
+      ],
+      "quality_matters": false
+    },
+    {
+      "id": "gym-rack",
+      "name": "Squat / power rack",
+      "room": "Basement gym",
+      "source": "guess",
+      "priority": 2,
+      "max_price": 300,
+      "queries": [
+        "squat rack",
+        "power rack",
+        "power cage",
+        "squat stand"
+      ],
+      "must_any": [
+        "rack",
+        "cage",
+        "stand"
+      ],
+      "exclude": [
+        "dumbbell rack only",
+        "wine",
+        "bike rack",
+        "spice"
+      ],
+      "boost": [
+        "rogue",
+        "rep fitness",
+        "titan",
+        "pull up",
+        "safety",
+        "j-hooks"
+      ],
+      "notes": "Guess: you already have weights and a bench, so a rack is the usual next piece. Check basement ceiling height (racks run 72\" to 90\").",
+      "room_name": "Basement",
+      "craigslist_categories": [
+        "fua",
+        "sga"
+      ],
+      "quality_matters": true
+    },
+    {
+      "id": "gym-mirror",
+      "name": "Large wall mirror for the gym",
+      "room": "Basement gym",
+      "source": "guess",
+      "priority": 3,
+      "max_price": 60,
+      "queries": [
+        "large mirror",
+        "gym mirror",
+        "full length mirror"
+      ],
+      "must_any": [
+        "mirror"
+      ],
+      "exclude": [
+        "car",
+        "compact",
+        "makeup"
+      ],
+      "boost": [
+        "large",
+        "gym",
+        "wall",
+        "frameless"
+      ],
+      "notes": "Guess.",
+      "room_name": "Basement",
+      "craigslist_categories": [
+        "fua",
+        "sga"
+      ],
+      "quality_matters": false
+    },
+    {
+      "id": "meditation",
+      "name": "Meditation corner: cushion, rug, room divider",
+      "room": "Basement meditation area",
+      "source": "rich",
+      "priority": 2,
+      "max_price": 100,
+      "queries": [
+        "meditation cushion",
+        "zafu",
+        "floor cushion",
+        "room divider",
+        "folding screen",
+        "shoji screen",
+        "round rug"
+      ],
+      "must_any": [
+        "meditation",
+        "zafu",
+        "zabuton",
+        "floor cushion",
+        "divider",
+        "screen",
+        "shoji",
+        "rug"
+      ],
+      "exclude": [
+        "tv screen",
+        "phone",
+        "laptop",
+        "screen door",
+        "monitor",
+        "window screen"
+      ],
+      "boost": [
+        "meditation",
+        "zafu",
+        "zabuton",
+        "shoji",
+        "wool",
+        "buckwheat"
+      ],
+      "notes": "The area is from Rich; the specific items are guesses. A folding screen marks it off from the gym and drums.",
+      "room_name": "Basement"
+    },
+    {
+      "id": "sofa",
+      "name": "Sofa or sectional",
+      "room": "Great room",
+      "source": "guess",
+      "priority": 2,
+      "max_price": 300,
+      "queries": [
+        "sofa",
+        "sectional",
+        "couch"
+      ],
+      "must_any": [
+        "sofa",
+        "sectional",
+        "couch"
+      ],
+      "exclude": [
+        "sofa table",
+        "sofa cover",
+        "slipcover",
+        "doll"
+      ],
+      "boost": [
+        "smoke free",
+        "pet free",
+        "smoke-free",
+        "pet-free",
+        "washable",
+        "like new"
+      ],
+      "notes": "Guess. Smoke- and pet-free listings get a boost.",
+      "max_length_in": 108,
+      "max_width_in": 95,
+      "room_name": "Great room"
+    },
+    {
+      "id": "dining",
+      "name": "Dining table with 4 to 6 chairs",
+      "room": "Dining",
+      "source": "guess",
+      "priority": 2,
+      "max_price": 200,
+      "queries": [
+        "dining table",
+        "kitchen table",
+        "dining set"
+      ],
+      "must_any": [
+        "table",
+        "dining"
+      ],
+      "exclude": [
+        "coffee table",
+        "end table",
+        "side table",
+        "night",
+        "changing table",
+        "toy",
+        "doll"
+      ],
+      "boost": [
+        "chairs",
+        "set",
+        "extendable",
+        "leaf",
+        "solid wood"
+      ],
+      "notes": "Guess.",
+      "max_length_in": 78,
+      "max_width_in": 44,
+      "room_name": "Kitchen and dining"
+    },
+    {
+      "id": "stools",
+      "name": "Counter-height stools for the island",
+      "room": "Kitchen",
+      "source": "guess",
+      "priority": 3,
+      "max_price": 100,
+      "queries": [
+        "counter stools",
+        "bar stools",
+        "counter height stools"
+      ],
+      "must_any": [
+        "stool"
+      ],
+      "exclude": [
+        "step stool",
+        "toilet",
+        "potty"
+      ],
+      "boost": [
+        "counter",
+        "24",
+        "26",
+        "set of 2",
+        "set of 3",
+        "backs"
+      ],
+      "notes": "Guess. Counter height is 24\" to 26\" seat; verify the island height.",
+      "room_name": "Kitchen and dining"
+    },
+    {
+      "id": "coffee-tv",
+      "name": "Coffee table and TV stand",
+      "room": "Great room",
+      "source": "guess",
+      "priority": 3,
+      "max_price": 100,
+      "queries": [
+        "coffee table",
+        "tv stand",
+        "media console"
+      ],
+      "must_any": [
+        "coffee table",
+        "tv stand",
+        "media",
+        "console"
+      ],
+      "exclude": [
+        "game console",
+        "xbox",
+        "playstation"
+      ],
+      "boost": [
+        "storage",
+        "solid wood"
+      ],
+      "notes": "Guess.",
+      "max_length_in": 72,
+      "max_width_in": null,
+      "room_name": "Great room"
+    },
+    {
+      "id": "kids-dresser",
+      "name": "Kids' dresser",
+      "room": "Kids' bedroom",
+      "source": "guess",
+      "priority": 2,
+      "max_price": 120,
+      "queries": [
+        "dresser",
+        "kids dresser",
+        "chest of drawers"
+      ],
+      "must_any": [
+        "dresser",
+        "drawer"
+      ],
+      "exclude": [
+        "doll",
+        "jewelry box"
+      ],
+      "boost": [
+        "kids",
+        "6 drawer",
+        "solid wood",
+        "anti-tip"
+      ],
+      "notes": "Guess. Anchor it to the wall (anti-tip kit).",
+      "max_length_in": 60,
+      "max_width_in": null,
+      "room_name": "Bedroom 2 (kids)"
+    },
+    {
+      "id": "primary-dresser",
+      "name": "Primary bedroom dresser and nightstands",
+      "room": "Primary bedroom",
+      "source": "guess",
+      "priority": 3,
+      "max_price": 200,
+      "queries": [
+        "dresser",
+        "nightstand",
+        "bedroom set"
+      ],
+      "must_any": [
+        "dresser",
+        "nightstand",
+        "night stand"
+      ],
+      "exclude": [
+        "doll",
+        "crib"
+      ],
+      "boost": [
+        "pair",
+        "set",
+        "solid wood"
+      ],
+      "notes": "Guess. You're bringing a bed, so this skips bed frames.",
+      "max_length_in": 72,
+      "max_width_in": null,
+      "room_name": "Primary suite"
+    },
+    {
+      "id": "office",
+      "name": "Desk and office chair",
+      "room": "Basement office",
+      "source": "guess",
+      "priority": 2,
+      "max_price": 250,
+      "queries": [
+        "office chair",
+        "desk",
+        "standing desk",
+        "herman miller",
+        "steelcase"
+      ],
+      "must_any": [
+        "desk",
+        "chair",
+        "aeron",
+        "steelcase",
+        "herman"
+      ],
+      "exclude": [
+        "school desk",
+        "doll",
+        "high chair",
+        "car seat"
+      ],
+      "boost": [
+        "herman miller",
+        "steelcase",
+        "aeron",
+        "leap",
+        "ergonomic",
+        "standing",
+        "adjustable"
+      ],
+      "notes": "Guess.",
+      "max_length_in": 72,
+      "max_width_in": null,
+      "room_name": "Basement"
+    },
+    {
+      "id": "kids-desk",
+      "name": "Small desk for homework",
+      "room": "Kids' bedroom or spare room",
+      "source": "guess",
+      "priority": 3,
+      "max_price": 60,
+      "queries": [
+        "kids desk",
+        "small desk"
+      ],
+      "must_any": [
+        "desk"
+      ],
+      "exclude": [
+        "doll"
+      ],
+      "boost": [
+        "kids",
+        "small",
+        "drawer"
+      ],
+      "notes": "Guess, for the 8-year-old.",
+      "max_length_in": 48,
+      "max_width_in": null,
+      "room_name": "Bedroom 3 (flex)"
+    },
+    {
+      "id": "toy-storage",
+      "name": "Toy storage (bins or organizer)",
+      "room": "Kids' room or great room",
+      "source": "guess",
+      "priority": 3,
+      "max_price": 50,
+      "queries": [
+        "toy storage",
+        "toy organizer",
+        "toy box"
+      ],
+      "must_any": [
+        "toy",
+        "bin",
+        "organizer"
+      ],
+      "exclude": [],
+      "boost": [
+        "bins",
+        "ikea trofast",
+        "trofast"
+      ],
+      "notes": "Guess. You're bringing toys and bookshelves, so this is just bins.",
+      "room_name": "Bedroom 2 (kids)",
+      "quality_matters": false
+    },
+    {
+      "id": "guest-bed",
+      "name": "Bed or daybed for the third bedroom",
+      "room": "Bedroom 3 (10' x 11'1\")",
+      "source": "guess",
+      "priority": 4,
+      "max_price": 150,
+      "queries": [
+        "daybed",
+        "futon",
+        "trundle bed"
+      ],
+      "must_any": [
+        "daybed",
+        "day bed",
+        "futon",
+        "trundle"
+      ],
+      "exclude": [
+        "doll",
+        "dog"
+      ],
+      "boost": [
+        "trundle",
+        "metal",
+        "solid wood"
+      ],
+      "notes": "Guess and low priority. Useful if the kids later want separate rooms.",
+      "max_length_in": 84,
+      "max_width_in": null,
+      "room_name": "Bedroom 3 (flex)"
+    },
+    {
+      "id": "projector",
+      "name": "Video projector and screen",
+      "room": "Great room",
+      "source": "rich",
+      "priority": 2,
+      "max_price": 350,
+      "queries": [
+        "projector",
+        "1080p projector",
+        "4k projector",
+        "projector screen"
+      ],
+      "must_any": [
+        "projector",
+        "screen"
+      ],
+      "exclude": [
+        "overhead projector",
+        "slide projector",
+        "star projector",
+        "galaxy",
+        "kids projector",
+        "phone",
+        "lamp only",
+        "bulb only"
+      ],
+      "boost": [
+        "1080p",
+        "4k",
+        "epson",
+        "benq",
+        "optoma",
+        "viewsonic",
+        "short throw",
+        "lumens",
+        "home theater",
+        "screen"
+      ],
+      "notes": "Aim for native 1080p and 2,500+ lumens so it works with some room light. Ask the seller for lamp hours (bulb life).",
+      "room_name": "Great room",
+      "craigslist_categories": [
+        "ela",
+        "sss"
+      ],
+      "quality_matters": true
+    },
+    {
+      "id": "speakers",
+      "name": "Speakers or soundbar",
+      "room": "Great room (and basement gym)",
+      "source": "rich",
+      "priority": 2,
+      "max_price": 250,
+      "queries": [
+        "bookshelf speakers",
+        "soundbar",
+        "sonos",
+        "powered speakers",
+        "receiver speakers"
+      ],
+      "must_any": [
+        "speaker",
+        "soundbar",
+        "sonos",
+        "receiver"
+      ],
+      "exclude": [
+        "car",
+        "computer speaker",
+        "phone",
+        "bluetooth only"
+      ],
+      "boost": [
+        "sonos",
+        "klipsch",
+        "polk",
+        "bose",
+        "yamaha",
+        "edifier",
+        "powered",
+        "subwoofer",
+        "pair"
+      ],
+      "notes": "Powered bookshelf speakers or a soundbar avoid needing a receiver.",
+      "room_name": "Great room",
+      "craigslist_categories": [
+        "ela",
+        "sss"
+      ],
+      "quality_matters": true
+    },
+    {
+      "id": "lamps",
+      "name": "Lamps for warm accent lighting",
+      "room": "Great room, bedrooms, meditation corner",
+      "source": "rich",
+      "priority": 3,
+      "max_price": 60,
+      "queries": [
+        "floor lamp",
+        "table lamp",
+        "arc lamp",
+        "lamp"
+      ],
+      "must_any": [
+        "lamp"
+      ],
+      "exclude": [
+        "heat lamp",
+        "lava",
+        "uv",
+        "grow light",
+        "car"
+      ],
+      "boost": [
+        "arc",
+        "mid century",
+        "brass",
+        "dimmable",
+        "pair",
+        "ceramic"
+      ],
+      "notes": "Thrift the lamps; buy smart bulbs and LED strips new.",
+      "room_name": "Great room"
+    }
+  ]
+}

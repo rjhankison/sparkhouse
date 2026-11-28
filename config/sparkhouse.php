@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'address' => '2741 Spark St, Fitchburg WI',
+    'early_access' => '2026-12-02',
+    'move_in' => '2026-12-17',
+    'timezone' => 'America/Chicago',
+
+    'craigslist' => [
+        'site' => env('CRAIGSLIST_SITE', 'https://madison.craigslist.org'),
+        'postal' => '53711',
+        'radius_miles' => 25,
+        'delay_seconds' => (float) env('CRAIGSLIST_DELAY', 2.5),
+    ],
+
+    // Towns within an easy drive; the first six earn a "close by" bonus.
+    'nearby_towns' => ['fitchburg', 'madison', 'verona', 'oregon', 'mcfarland', 'monona', 'middleton', 'stoughton', 'mount horeb', 'sun prairie', 'waunakee', 'cottage grove', 'dane'],
+
+    'alert_score' => 5,
+    'max_alerts_per_run' => 12,
+
+    'ntfy' => [
+        'server' => env('NTFY_SERVER', 'https://ntfy.sh'),
+        'topic' => env('NTFY_TOPIC'),
+    ],
+];

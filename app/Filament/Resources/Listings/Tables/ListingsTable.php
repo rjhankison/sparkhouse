@@ -1,0 +1,113 @@
+<?php
+
+namespace App\Filament\Resources\Listings\Tables;
+
+use App\Models\Listing;
+use App\Models\WishlistItem;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkAction;
+use Filament\Notifications\Notification;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+
+class ListingsTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->defaultSort('score', 'desc')
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('wishlistItem'))
+            ->columns([
+                TextColumn::make('title')
+                    ->searchable()
+                    ->wrap()
+                    ->grow()
+                    ->weight('medium')
+                    ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true)
+                    ->description(fn (Listing $r) => $r->wishlistItem?->name),
+                TextColumn::make('price')
+                    ->formatStateUsing(fn ($state, Listing $r) => $r->priceLabel())
+                    ->sortable(),
+                TextColumn::make('score')
+                    ->badge()
+                    ->color(fn (int $state) => match (true) {
+                        $state >= 9 => 'success',
+                        $state >= config('sparkhouse.alert_score') => 'primary',
+                        $state >= 0 => 'gray',
+                        default => 'danger',
+                    })
+                    ->sortable(),
+                TextColumn::make('reasons')
+                    ->label('Why')
+                    ->listWithLineBreaks()
+                    ->bulleted()
+                    ->limitList(4)
+                    ->size('sm')
+                    ->color('gray'),
+                TextColumn::make('weight_limit_lbs')->label('Holds')->suffix(' lb')->toggleable(),
+                TextColumn::make('dimensions')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('location')->toggleable(),
+                TextColumn::make('status')
+                    ->badge()
+                    ->formatStateUsing(fn (string $state) => Listing::STATUSES[$state] ?? $state)
+                    ->color(fn (string $state) => match ($state) {
+                        'interested' => 'warning', 'bought' => 'success', 'dismissed', 'rejected' => 'gray', default => 'primary',
+                    }),
+                TextColumn::make('first_seen_at')->label('Found')->since()->sortable(),
+            ])
+            ->filters([
+                SelectFilter::make('status')
+                    ->options(Listing::STATUSES)
+                    ->multiple()
+                    ->default(['new', 'interested']),
+                SelectFilter::make('wishlist_item_id')
+                    ->label('Looking for')
+                    ->options(fn () => WishlistItem::orderBy('priority')->pluck('name', 'id'))
+                    ->searchable(),
+                TernaryFilter::make('good')
+                    ->label('Good matches only')
+                    ->default(true)
+                    ->queries(
+                        true: fn (Builder $query) => $query->where('score', '>=', config('sparkhouse.alert_score') - 2),
+                        false: fn (Builder $query) => $query,
+                    ),
+            ])
+            ->recordActions([
+                Action::make('open')
+                    ->icon('heroicon-m-arrow-top-right-on-square')
+                    ->iconButton()
+                    ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true),
+                ActionGroup::make([
+                    Action::make('interested')
+                        ->icon('heroicon-m-star')
+                        ->action(fn (Listing $r) => $r->update(['status' => 'interested'])),
+                    Action::make('bought')
+                        ->label('Bought it')
+                        ->icon('heroicon-m-check-badge')
+                        ->color('success')
+                        ->requiresConfirmation()
+                        ->modalDescription('Marks this listing bought and stops searching for this item.')
+                        ->action(function (Listing $r) {
+                            $r->update(['status' => 'bought']);
+                            $r->wishlistItem->markBought();
+                            Notification::make()->title("Nice find. Stopped searching for {$r->wishlistItem->name}.")->success()->send();
+                        }),
+                    Action::make('dismiss')
+                        ->icon('heroicon-m-x-mark')
+                        ->color('gray')
+                        ->action(fn (Listing $r) => $r->update(['status' => 'dismissed'])),
+                ]),
+            ])
+            ->toolbarActions([
+                BulkAction::make('dismiss')
+                    ->label('Dismiss selected')
+                    ->icon('heroicon-m-x-mark')
+                    ->action(fn (Collection $records) => $records->each->update(['status' => 'dismissed'])),
+            ]);
+    }
+}

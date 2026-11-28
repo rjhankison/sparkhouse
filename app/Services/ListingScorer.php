@@ -1,0 +1,158 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\WishlistItem;
+
+class ListingScorer
+{
+    /** Signs of furniture that lasts and looks good. Matched as whole words. */
+    public const QUALITY_GOOD = [
+        'solid wood', 'hardwood', 'oak', 'walnut', 'maple', 'cherry', 'teak', 'mid century', 'mid-century', 'mcm',
+        'dovetail', 'amish', 'stickley', 'ethan allen', 'room & board', 'room and board', 'crate & barrel',
+        'crate and barrel', 'west elm', 'pottery barn', 'restoration hardware', 'arhaus', 'article', 'thomasville',
+        'drexel', 'broyhill', 'herman miller', 'steelcase', 'knoll', 'leather', 'kiln dried', 'made in usa',
+        'all wood', 'real wood', 'rogue', 'rep fitness', 'sonos', 'klipsch', 'epson', 'benq',
+    ];
+
+    /** Signs it won't last or won't look good. */
+    public const QUALITY_BAD = [
+        'particle board', 'particleboard', 'mdf', 'laminate', 'needs tlc', 'as is', 'as-is', 'broken', 'stains',
+        'stained cushion', 'wobbly', 'torn', 'rips', 'ripped', 'pet hair', 'smells', 'smoker', 'missing parts',
+        'needs repair', 'peeling', 'water damage', 'cracked',
+    ];
+
+    /** Dimensions in inches found in text, longest first, e.g. 84"x36"x30" or 7 ft. */
+    public static function dimensions(string $text): array
+    {
+        $t = str_replace(['×', '”', '″'], ['x', '"', '"'], mb_strtolower($text));
+        if (preg_match('/(\d{2,3}(?:\.\d+)?)\s*(?:"|in\b|inches|\'\')?\s*(?:[wldh]\s*)?x\s*(\d{2,3}(?:\.\d+)?)\s*(?:"|in\b|inches|\'\')?\s*(?:[wldh]\s*)?(?:x\s*(\d{2,3}(?:\.\d+)?))?/', $t, $m)) {
+            $d = array_map('floatval', array_filter(array_slice($m, 1), fn ($v) => $v !== ''));
+            rsort($d);
+
+            return array_map(fn ($v) => (int) round($v), $d);
+        }
+        if (preg_match('/\b(\d{1,2}(?:\.\d)?)\s*(?:ft|feet|foot)\b/', $t, $m) && $m[1] >= 3 && $m[1] <= 14) {
+            return [(int) round($m[1] * 12)];
+        }
+
+        return [];
+    }
+
+    private static function hasWord(string $text, string $word): bool
+    {
+        return (bool) preg_match('/(?<![a-z])'.preg_quote($word, '/').'(?![a-z])/', $text);
+    }
+
+    /** Weight limits stated in text, e.g. "rated 800 lbs" or "holds 250lb". */
+    public static function weightLimits(string $text): array
+    {
+        preg_match_all('/(\d{3,4})\s*(?:\+\s*)?(?:lb|lbs|pounds?|#)\b/i', $text, $m);
+        $w = array_values(array_unique(array_filter(array_map('intval', $m[1]), fn ($n) => $n >= 100 && $n <= 3000)));
+        sort($w);
+
+        return $w;
+    }
+
+    /**
+     * @param  array{title:string,price:?int,location:string,body?:string}  $listing
+     * @return array{score:?int, reasons:array<string>, weight:?int, dimensions?:?string}  score null means filtered out
+     */
+    public function score(array $listing, WishlistItem $item): array
+    {
+        $text = mb_strtolower($listing['title'].' '.($listing['body'] ?? ''));
+        $title = mb_strtolower($listing['title']);
+
+        $must = $item->must_any ?? [];
+        if ($must && ! collect($must)->contains(fn ($k) => str_contains($text, $k))) {
+            return ['score' => null, 'reasons' => ['no required keyword'], 'weight' => null];
+        }
+        foreach ($item->exclude ?? [] as $bad) {
+            if (str_contains($text, $bad)) {
+                return ['score' => null, 'reasons' => ["excluded: {$bad}"], 'weight' => null];
+            }
+        }
+
+        $s = 3;
+        $why = [];
+        $hits = array_values(array_filter($item->boost ?? [], fn ($b) => str_contains($text, $b)));
+        if ($hits) {
+            $s += min(count($hits), 3);
+            $why[] = 'has '.implode(', ', array_slice($hits, 0, 3));
+        }
+        if (collect($item->queries)->contains(fn ($q) => str_contains($title, mb_strtolower($q)))) {
+            $s += 1;
+        }
+
+        $price = $listing['price'];
+        $cap = $item->max_price;
+        if ($price !== null && $cap) {
+            if ($price === 0) {
+                $s += 3;
+                $why[] = 'free';
+            } elseif ($price <= $cap * 0.5) {
+                $s += 2;
+                $why[] = 'well under budget';
+            } elseif ($price <= $cap) {
+                $s += 1;
+            } else {
+                return ['score' => null, 'reasons' => ['over budget'], 'weight' => null];
+            }
+        }
+
+        if ($item->quality_matters ?? true) {
+            $good = array_values(array_filter(self::QUALITY_GOOD, fn ($w) => self::hasWord($text, $w)));
+            $bad = array_values(array_filter(self::QUALITY_BAD, fn ($w) => self::hasWord($text, $w)));
+            if ($good) {
+                $s += min(count($good), 3);
+                $why[] = 'quality: '.implode(', ', array_slice($good, 0, 3));
+            }
+            if ($bad) {
+                $s -= 2 * min(count($bad), 2);
+                $why[] = 'watch out: '.implode(', ', array_slice($bad, 0, 2));
+            }
+        }
+
+        $dims = self::dimensions($text);
+        if ($dims && $item->max_length_in) {
+            if ($dims[0] > $item->max_length_in) {
+                $s -= 4;
+                $why[] = "{$dims[0]}\" long, too big for its spot (max {$item->max_length_in}\")";
+            } elseif ($item->max_width_in && isset($dims[1]) && $dims[1] > $item->max_width_in) {
+                $s -= 3;
+                $why[] = "{$dims[1]}\" deep, too big for its spot (max {$item->max_width_in}\")";
+            } else {
+                $s += 1;
+                $why[] = 'fits the room';
+            }
+        }
+
+        $loc = mb_strtolower($listing['location'] ?? '');
+        if ($loc !== '' && collect(array_slice(config('sparkhouse.nearby_towns'), 0, 6))->contains(fn ($t) => str_contains($loc, $t))) {
+            $s += 1;
+            $why[] = 'close by';
+        }
+
+        $weight = null;
+        if ($need = $item->min_weight_lbs) {
+            $w = self::weightLimits($text);
+            if ($w) {
+                $weight = max($w);
+                if ($weight >= $need) {
+                    $s += 4;
+                    $why[] = "states {$weight} lb limit";
+                } else {
+                    $s -= 3;
+                    $why[] = "only {$weight} lb stated";
+                }
+            } else {
+                $why[] = 'weight limit not stated, ask seller';
+            }
+        }
+
+        // Lower-priority guesses need a better listing to alert.
+        $s -= max(0, $item->priority - 2);
+
+        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null];
+    }
+}
