@@ -255,7 +255,7 @@
  "rooms": [
   {
    "id": "great-room",
-   "name": "Great room",
+   "name": "Great Room",
    "floor": "main",
    "width_in": 233,
    "depth_in": 172,
@@ -740,7 +740,7 @@
   },
   {
    "id": "primary",
-   "name": "Primary bedroom",
+   "name": "Primary Suite",
    "floor": "upper",
    "width_in": 166,
    "depth_in": 144,
@@ -860,12 +860,12 @@
   },
   {
    "id": "kids",
-   "name": "Kids' room (BR2)",
+   "name": "Bedroom #2",
    "floor": "upper",
    "width_in": 138,
    "depth_in": 120,
    "dims": "11'6\" x 10'",
-   "intent": "Basecamp: exciting, theirs, sleeps both + you on top",
+   "intent": "Kids' room. Basecamp: exciting, theirs, sleeps both + you on top",
    "palette": [
     "iron",
     "ochre",
@@ -967,12 +967,12 @@
   },
   {
    "id": "br3",
-   "name": "Bedroom 3",
+   "name": "Bedroom #3",
    "floor": "upper",
    "width_in": 133,
    "depth_in": 120,
    "dims": "11'1\" x 10'",
-   "intent": "Reading, homework and sleepover room",
+   "intent": "Flex room: reading, homework and sleepovers",
    "palette": [
     "barnwood",
     "iron",
@@ -1085,7 +1085,7 @@
    ],
    "notes": [
     "Closet is on the left wall; keep 30\" in front of it.",
-    "Toys live here so the bunk room stays calm at bedtime."
+    "Toys live here so Bedroom #2 stays calm at bedtime."
    ]
   },
   {
@@ -1419,7 +1419,7 @@
  ],
  "entry": {
   "id": "entry",
-  "name": "Entry drop zone",
+  "name": "Laundry",
   "elevation": true,
   "width_in": 60,
   "height_in": 72,

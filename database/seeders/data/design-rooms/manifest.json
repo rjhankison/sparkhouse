@@ -3,7 +3,7 @@
  "moodboard": "moodboard.png",
  "rooms": {
   "great-room": {
-   "name": "Great room",
+   "name": "Great Room",
    "card": "great-room.png",
    "plan_png": "great-room-plan.png",
    "plan_svg": "great-room-plan.svg"
@@ -21,19 +21,19 @@
    "plan_svg": "dining-plan.svg"
   },
   "primary": {
-   "name": "Primary bedroom",
+   "name": "Primary Suite",
    "card": "primary.png",
    "plan_png": "primary-plan.png",
    "plan_svg": "primary-plan.svg"
   },
   "kids": {
-   "name": "Kids' room (BR2)",
+   "name": "Bedroom #2",
    "card": "kids.png",
    "plan_png": "kids-plan.png",
    "plan_svg": "kids-plan.svg"
   },
   "br3": {
-   "name": "Bedroom 3",
+   "name": "Bedroom #3",
    "card": "br3.png",
    "plan_png": "br3-plan.png",
    "plan_svg": "br3-plan.svg"
@@ -51,10 +51,11 @@
    "plan_svg": "garage-plan.svg"
   },
   "entry": {
-   "name": "Entry drop zone",
+   "name": "Laundry",
    "card": "entry.png",
    "plan_png": "entry-plan.png",
-   "plan_svg": "entry-plan.svg"
+   "plan_svg": "entry-plan.svg",
+   "note": "Cubby wall elevation for the Laundry"
   }
  }
 }
