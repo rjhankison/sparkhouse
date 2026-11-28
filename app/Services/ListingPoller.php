@@ -26,7 +26,8 @@ class ListingPoller
         $log ??= fn () => null;
         $delay = (float) config('sparkhouse.craigslist.delay_seconds');
         $alertScore = (int) config('sparkhouse.alert_score');
-        $firstRun = Listing::count() === 0;
+        // First real run: one summary push instead of a flood.
+        $firstRun = ! PollRun::query()->exists();
         $run = new PollRun(['started_at' => now()]);
         $hits = [];
         $blocked = null;

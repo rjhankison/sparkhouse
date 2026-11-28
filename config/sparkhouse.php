@@ -18,7 +18,7 @@ return [
 
     // Push alerts only for strong matches; anything 2 below still shows in the app.
     'alert_score' => 7,
-    'max_alerts_per_run' => 12,
+    'max_alerts_per_run' => 5,
 
     'ntfy' => [
         'server' => env('NTFY_SERVER', 'https://ntfy.sh'),
