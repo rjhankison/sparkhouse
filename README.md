@@ -39,7 +39,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sparkhouse.scheduler
 
 Remove it with `launchctl bootout gui/$(id -u)/com.sparkhouse.scheduler`. Alerts pause while the Mac sleeps.
 
-**Phone access:** `herd share` (Expose) gives a public HTTPS link. Open it on your phone and use Share → Add to Home Screen to install the app (a PWA needs HTTPS; `herd secure` covers the Mac itself). Long-press the icon for a **Swipe** shortcut. Everything sits behind your Filament login.
+**Phone access:** an ngrok static domain gives the app one fixed HTTPS address. `deploy/com.sparkhouse.ngrok.plist` runs `ngrok http 127.0.0.1:80 --domain=<your domain> --host-header=sparkhouse.test` as a LaunchAgent (install steps are in the file; your authtoken stays in ngrok's own config). Set `SPARKHOUSE_PUBLIC_URL=https://<your domain>` in `.env` so alert links open it. On your phone, open that address and use Share → Add to Home Screen (a PWA needs HTTPS). Long-press the icon for a **Swipe** shortcut. Everything sits behind your Filament login. `herd share` still works for a quick temporary link.
 
 **Swipe matches:** one match at a time. Right (or the heart) keeps it, left passes and asks why, with preset reasons and a note. Each swipe teaches the scorer: words you keep passing on for style or color lose points, price and size limits are learned per item, and towns you call too far drop. The Style page shows what it learned.
 

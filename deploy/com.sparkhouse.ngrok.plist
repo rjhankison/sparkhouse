@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Keeps an ngrok tunnel from your static domain to Herd's sparkhouse.test, so the phone app has
+     one fixed address. Replace YOUR-DOMAIN (e.g. something.ngrok-free.app) before installing.
+     The authtoken stays in ~/.ngrok2/ngrok.yml; nothing secret lives in this file.
+     Install:  cp deploy/com.sparkhouse.ngrok.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sparkhouse.ngrok.plist
+     Check:    launchctl print gui/$(id -u)/com.sparkhouse.ngrok | grep -E 'state|pid'; tail storage/logs/ngrok.log
+     Remove:   launchctl bootout gui/$(id -u)/com.sparkhouse.ngrok && rm ~/Library/LaunchAgents/com.sparkhouse.ngrok.plist -->
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.sparkhouse.ngrok</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/ngrok</string>
+        <string>http</string>
+        <!-- Herd's nginx on this Mac; the Host header picks the sparkhouse site. -->
+        <string>127.0.0.1:80</string>
+        <string>--domain=YOUR-DOMAIN</string>
+        <string>--host-header=sparkhouse.test</string>
+        <string>--config=/Users/rich/.ngrok2/ngrok.yml</string>
+        <string>--log=stdout</string>
+        <string>--log-format=logfmt</string>
+    </array>
+    <key>RunAtLoad</key><true/>
+    <key>KeepAlive</key><true/>
+    <!-- Wait a bit between restarts if the network is down. -->
+    <key>ThrottleInterval</key><integer>30</integer>
+    <key>StandardOutPath</key><string>/Users/rich/Herd/sparkhouse/storage/logs/ngrok.log</string>
+    <key>StandardErrorPath</key><string>/Users/rich/Herd/sparkhouse/storage/logs/ngrok.log</string>
+</dict>
+</plist>
