@@ -147,7 +147,49 @@ class RoomFit
             default => ['too_big', 3, "{$size} won't fit {$spot}; the {$roomName} is {$roomLong}\" x {$roomShort}\"."],
         };
 
+        if ($status !== 'too_big' && $roomLong) {
+            $note .= ' '.self::share($long, $short, $roomLong, $roomShort);
+        }
+
         return compact('status', 'rank', 'note', 'room', 'roomName') + ['slotName' => $name];
+    }
+
+    /** Fractions Rich can picture: "about 2/3 of the 11'6" wall, about 1/4 of the floor, 5' clear in front." */
+    public static function share(int $long, ?int $short, int $roomLong, int $roomShort): string
+    {
+        // Big pieces go along the long wall, as in the design book's layouts.
+        $wall = $roomLong;
+        $parts = [];
+        $parts[0] = 'about '.self::fraction($long / $wall).' of the '.self::feet($wall).' wall';
+        if ($short) {
+            $f = self::fraction(($long * $short) / ($roomLong * $roomShort));
+            $parts[] = ($f === 'under 1/10' ? $f : "about {$f}").' of the floor';
+            $clear = $roomShort - $short;
+            if ($clear >= 24) {
+                $parts[] = self::feet($clear).' clear in front of it'.($clear >= 36 ? ', plenty of room to walk up to it' : ', a snug walkway');
+            }
+        }
+
+        return 'It takes '.implode(', ', $parts).'.';
+    }
+
+    public static function fraction(float $x): string
+    {
+        $options = ['1/8' => .125, '1/6' => 1 / 6, '1/5' => .2, '1/4' => .25, '1/3' => 1 / 3, '2/5' => .4, '1/2' => .5,
+            '3/5' => .6, '2/3' => 2 / 3, '3/4' => .75, '4/5' => .8, 'nearly all' => .92, 'all' => 1.0];
+        if ($x < .1) {
+            return 'under 1/10';
+        }
+
+        return collect($options)->sortBy(fn ($v) => abs($v - $x))->keys()->first();
+    }
+
+    public static function feet(int $in): string
+    {
+        $f = intdiv($in, 12);
+        $r = $in % 12;
+
+        return $r ? "{$f}'{$r}\"" : "{$f}'";
     }
 
     /** Warnings about the doors and stairs between the front door and the room. */
