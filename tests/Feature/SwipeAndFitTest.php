@@ -229,6 +229,6 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
 
     public function test_installed_app_nav(): void
     {
-        $this->get(Swipe::getUrl())->assertOk()->assertSee('sh-appnav', false)->assertSee('history.back()', false);
+        $this->get(Swipe::getUrl())->assertOk()->assertSee('sh-appnav', false)->assertSee('history.back()', false)->assertSee('sh-viewer', false);
     }
 }

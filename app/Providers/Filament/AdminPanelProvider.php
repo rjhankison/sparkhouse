@@ -46,7 +46,7 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::BODY_END, fn () => new \Illuminate\Support\HtmlString(
                 "<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }</script>"
             ))
-            ->renderHook(PanelsRenderHook::BODY_END, fn () => auth()->check() ? view('pwa.app-nav') : '')
+            ->renderHook(PanelsRenderHook::BODY_END, fn () => view('pwa.app-nav'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
