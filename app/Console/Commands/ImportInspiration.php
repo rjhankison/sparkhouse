@@ -60,7 +60,7 @@ class ImportInspiration extends Command
                 [
                     'title' => $img['title'] ?? null,
                     'why' => $img['why'] ?? null,
-                    'pin_url' => $img['pin_url'] ?? null,
+                    'pin_url' => $img['pin_url'] ?? $img['source_url'] ?? null,
                     'path' => $disk->exists($path) ? $path : null,
                     'sort' => $i,
                 ],

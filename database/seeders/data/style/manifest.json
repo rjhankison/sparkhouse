@@ -1,0 +1,666 @@
+{
+ "version": 1,
+ "updated": "2026-11-28",
+ "_readme": "Pinterest inspiration for the Style page. room = room id from spark-design.json, or 'house' for whole-house ideas. Images with pin_url link to the exact pin. Others have source_url, the board or Pinterest ideas page they came from: Pinterest hides individual pin links from signed-out visitors, so credit and link to that page. image_url is Pinterest's 736px image; download locally on import.",
+ "sources": [
+  "https://www.pinterest.com/drawceo/home-gym/",
+  "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/",
+  "https://www.pinterest.com/ideas/black-industrial-bedroom/903805871097/",
+  "https://www.pinterest.com/ideas/black-industrial-kitchen/933966364658/",
+  "https://www.pinterest.com/ideas/dark-industrial-bedroom/960071732058/",
+  "https://www.pinterest.com/ideas/dark-kitchen-cabinets-with-open-shelving/935699534411/",
+  "https://www.pinterest.com/ideas/industrial-bunk-beds/920324660452/",
+  "https://www.pinterest.com/ideas/industrial-chic-interior-living-rooms/931505731985/",
+  "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/",
+  "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/",
+  "https://www.pinterest.com/ideas/unfinished-basement-gym/907712258054/",
+  "https://www.pinterest.com/kathardial/warm-industrial-livingroom/",
+  "https://www.pinterest.com/navigatemindfully/meditation-nook/",
+  "https://www.pinterest.com/pin/1337074889479897/",
+  "https://www.pinterest.com/pin/163396292722485521/",
+  "https://www.pinterest.com/pin/183662491065278655/",
+  "https://www.pinterest.com/pin/25473554134743880/",
+  "https://www.pinterest.com/pin/280560251779959261/",
+  "https://www.pinterest.com/pin/31595634870374928/",
+  "https://www.pinterest.com/pin/327777679125321024/",
+  "https://www.pinterest.com/pin/356558495499402842/",
+  "https://www.pinterest.com/pin/41376890328237422/",
+  "https://www.pinterest.com/pin/436004807695235914/",
+  "https://www.pinterest.com/pin/492649953607053/",
+  "https://www.pinterest.com/pin/497858933811848824/",
+  "https://www.pinterest.com/pin/569986896586822613/",
+  "https://www.pinterest.com/pin/636626097342967537/",
+  "https://www.pinterest.com/pin/688276755542973507/",
+  "https://www.pinterest.com/pin/689121180515860267/",
+  "https://www.pinterest.com/pin/755830749957730453/",
+  "https://www.pinterest.com/pin/842454674037498894/",
+  "https://www.pinterest.com/pin/930063760556887022/",
+  "https://www.pinterest.com/sightedamamenleupers/metal-bunk-beds/"
+ ],
+ "images": [
+  {
+   "room": "great-room",
+   "title": "Industrial style apartment living room",
+   "image_url": "https://i.pinimg.com/736x/0d/61/32/0d6132ab6381c8d77d0067632c9af442.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "pin_url": "https://www.pinterest.com/pin/636626097342967537/"
+  },
+  {
+   "room": "great-room",
+   "title": "Leather sofas and a mounted screen",
+   "image_url": "https://i.pinimg.com/736x/25/a9/42/25a942799a9ec39506b993f87e2c681d.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "pin_url": "https://www.pinterest.com/pin/31595634870374928/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/2f/e2/8d/2fe28d9fb2d1685ac6045b464b4ae2fb.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "pin_url": "https://www.pinterest.com/pin/41376890328237422/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room by Havenly",
+   "image_url": "https://i.pinimg.com/736x/0b/1b/93/0b1b93d439cb3e2a5852a32903c463cd.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "pin_url": "https://www.pinterest.com/pin/25473554134743880/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/65/aa/1e/65aa1ed0ad237d9ca86a7fa517a597ed.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "source_url": "https://www.pinterest.com/kathardial/warm-industrial-livingroom/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/bb/83/72/bb837272fbefeb005c8a5664cf5ee9a3.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "source_url": "https://www.pinterest.com/kathardial/warm-industrial-livingroom/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/b9/aa/0f/b9aa0f35f69693daf2d5ee8a727bb33f.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "source_url": "https://www.pinterest.com/kathardial/warm-industrial-livingroom/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/17/eb/b6/17ebb6bacfd30aa542926b5905f01ad9.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "source_url": "https://www.pinterest.com/kathardial/warm-industrial-livingroom/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/8c/71/c7/8c71c7cae597fe857a5db49270848143.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "source_url": "https://www.pinterest.com/kathardial/warm-industrial-livingroom/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/2a/8d/9a/2a8d9a3e5b8b880b11a89d6a53f2b84a.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "source_url": "https://www.pinterest.com/ideas/industrial-chic-interior-living-rooms/931505731985/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/34/9f/f7/349ff76f09c9ca2380dd20655dd6e1f2.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "source_url": "https://www.pinterest.com/ideas/industrial-chic-interior-living-rooms/931505731985/"
+  },
+  {
+   "room": "great-room",
+   "title": "Warm industrial living room",
+   "image_url": "https://i.pinimg.com/736x/67/3e/3b/673e3bc235993afc4bffc5c5e8aec869.jpg",
+   "why": "Leather, black metal and warm wood on a neutral base, like your gray floors and greige walls",
+   "source_url": "https://www.pinterest.com/ideas/industrial-chic-interior-living-rooms/931505731985/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Swing-out counter seats (your pin)",
+   "image_url": "https://i.pinimg.com/736x/3b/97/81/3b9781115637686625fa735bcc3545da.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "pin_url": "https://www.pinterest.com/pin/497858933811848824/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Black industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/58/f1/8b/58f18b75367b6e80f0b11e3292a8a5e5.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "pin_url": "https://www.pinterest.com/pin/436004807695235914/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen with tile to the ceiling",
+   "image_url": "https://i.pinimg.com/736x/0c/0f/2f/0c0f2fcf714490a47c6f9ff0b9c076e0.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "pin_url": "https://www.pinterest.com/pin/755830749957730453/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/07/64/03/076403a9a190fc52682d9d23a8014c26.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-kitchen/933966364658/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/46/9f/05/469f050fce459409dae1f715a79b230c.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-kitchen/933966364658/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/7e/4d/74/7e4d7475a462906c2e4601aef01f40ab.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-kitchen/933966364658/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/11/74/db/1174db6d66bf200c7417531b7b0e9f82.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-kitchen/933966364658/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/b0/27/59/b02759bfe2b2c6b8854278cdb87f5d6c.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-kitchen/933966364658/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/c3/da/2b/c3da2bf93518fa895708e8b4bcc987cc.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/dark-kitchen-cabinets-with-open-shelving/935699534411/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/12/9f/8a/129f8a60992f0a46dc7812f916c3f916.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/dark-kitchen-cabinets-with-open-shelving/935699534411/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/f6/8a/f8/f68af8e05bfae077b42ea43df9b03964.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/dark-kitchen-cabinets-with-open-shelving/935699534411/"
+  },
+  {
+   "room": "kitchen",
+   "title": "Dark industrial kitchen",
+   "image_url": "https://i.pinimg.com/736x/54/c0/1a/54c01a053d9e2ecd7e9586026354f1f5.jpg",
+   "why": "Dark cabinets warmed up with wood, black hardware and open shelving, like your espresso kitchen",
+   "source_url": "https://www.pinterest.com/ideas/dark-kitchen-cabinets-with-open-shelving/935699534411/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic table with metal chairs",
+   "image_url": "https://i.pinimg.com/736x/f5/6d/19/f56d19be709c4a85f16d6d2ca3492ac7.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "pin_url": "https://www.pinterest.com/pin/688276755542973507/"
+  },
+  {
+   "room": "dining",
+   "title": "Pipe-base farmhouse table with bench",
+   "image_url": "https://i.pinimg.com/736x/19/99/38/1999382e439fb9488dbb97bc02356dc4.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "pin_url": "https://www.pinterest.com/pin/569986896586822613/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic industrial dining",
+   "image_url": "https://i.pinimg.com/736x/74/4b/de/744bde2c3b36bf0e78afbef38d9a3d57.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "source_url": "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic industrial dining",
+   "image_url": "https://i.pinimg.com/736x/b1/2c/da/b12cdae0508ebdf432c16b36533ff905.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "source_url": "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic industrial dining",
+   "image_url": "https://i.pinimg.com/736x/34/e7/01/34e7011299576b7cb4e3ee9ce49171c8.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "source_url": "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic industrial dining",
+   "image_url": "https://i.pinimg.com/736x/3b/ee/df/3beedf120e27576aa8188ba4ff7bcea9.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "source_url": "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic industrial dining",
+   "image_url": "https://i.pinimg.com/736x/0d/5d/85/0d5d85a13f89c5aa10526b0f0d3104a4.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "source_url": "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic industrial dining",
+   "image_url": "https://i.pinimg.com/736x/24/2e/7e/242e7e1a60bedfdc009f8f65111b2379.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "source_url": "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic industrial dining",
+   "image_url": "https://i.pinimg.com/736x/51/bc/f2/51bcf254837f0f9ba77f8f05ebb87303.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "source_url": "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/"
+  },
+  {
+   "room": "dining",
+   "title": "Rustic industrial dining",
+   "image_url": "https://i.pinimg.com/736x/ba/23/fd/ba23fd339085c758c31a66606e596637.jpg",
+   "why": "Wood-top table on a steel or pipe base with metal chairs or a bench",
+   "source_url": "https://www.pinterest.com/ideas/rustic-industrial-dining-table/932869097555/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk with ladder",
+   "image_url": "https://i.pinimg.com/736x/80/d8/06/80d806d1dc68dd181ac8be76a6c0dc16.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "pin_url": "https://www.pinterest.com/pin/842454674037498894/"
+  },
+  {
+   "room": "kids",
+   "title": "Industrial loft twin-over-full bunk (RH)",
+   "image_url": "https://i.pinimg.com/736x/d2/5b/a4/d25ba47168f285492d6913f4509a1d7d.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "pin_url": "https://www.pinterest.com/pin/327777679125321024/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/5b/d1/0b/5bd10b02bff280578d16f1cc12113f29.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/sightedamamenleupers/metal-bunk-beds/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/8c/d5/7b/8cd57b7051975982dbb22b70dd797202.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/sightedamamenleupers/metal-bunk-beds/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/09/34/2c/09342c011d3b23b4c846a81bdf4d40a8.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/sightedamamenleupers/metal-bunk-beds/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/3d/c6/8b/3dc68b4702cd56856c316d5cd421f3b6.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/sightedamamenleupers/metal-bunk-beds/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/4a/02/07/4a020700be05f5909f6dcdf0d4c0ffd4.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/ideas/industrial-bunk-beds/920324660452/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/9e/44/87/9e4487ce8cad362d0c99e7df95557751.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/ideas/industrial-bunk-beds/920324660452/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/4e/95/6c/4e956cbb542bfea8592da9fc8c094ea0.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/ideas/industrial-bunk-beds/920324660452/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/7f/a9/12/7fa912e86966ecd84dcee239ec520a61.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/ideas/industrial-bunk-beds/920324660452/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/a4/44/85/a444855667d1fe4176cf965c529e3537.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/ideas/industrial-bunk-beds/920324660452/"
+  },
+  {
+   "room": "kids",
+   "title": "Metal bunk room",
+   "image_url": "https://i.pinimg.com/736x/91/58/68/915868df614e6c0bc4e415de9ce68a0b.jpg",
+   "why": "Metal bunk you can climb too, softened with kid bedding and color",
+   "source_url": "https://www.pinterest.com/ideas/industrial-bunk-beds/920324660452/"
+  },
+  {
+   "room": "primary",
+   "title": "Black metal bed with white linens",
+   "image_url": "https://i.pinimg.com/736x/01/04/4c/01044ce4bd8df3b4a3036eb2b747da37.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "pin_url": "https://www.pinterest.com/pin/689121180515860267/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom with distressed leather",
+   "image_url": "https://i.pinimg.com/736x/ea/11/aa/ea11aad36727f4e2d919a111014d15b3.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "pin_url": "https://www.pinterest.com/pin/930063760556887022/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/06/ea/01/06ea01dd6e7c53964970d084b09f72c3.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-bedroom/903805871097/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/a7/97/de/a797dea5a7961865c2bc86a16bf4b65f.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-bedroom/903805871097/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/32/6d/22/326d2225bbf4bcd1613839612e5564b5.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-bedroom/903805871097/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/4b/51/5f/4b515f53b50d5d1b753505a8fe0c24c5.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-bedroom/903805871097/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/5e/5d/db/5e5ddb07726b2d4d729b4fc3f03b5452.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/black-industrial-bedroom/903805871097/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/d3/0c/d8/d30cd843b71b19c30cb2ddb3abce9d8c.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/dark-industrial-bedroom/960071732058/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/39/b4/04/39b4048e844f13d11476dd3485ffea96.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/dark-industrial-bedroom/960071732058/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/29/3e/c5/293ec578c1f546970d2a41ff8ee3728c.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/dark-industrial-bedroom/960071732058/"
+  },
+  {
+   "room": "primary",
+   "title": "Industrial bedroom",
+   "image_url": "https://i.pinimg.com/736x/07/d0/86/07d08620104e3c9a72e87f79a3d5c625.jpg",
+   "why": "Black metal bed, dark textiles and warm lamplight for a calm, hotel-loft feel",
+   "source_url": "https://www.pinterest.com/ideas/dark-industrial-bedroom/960071732058/"
+  },
+  {
+   "room": "basement",
+   "title": "Home gym in an unfinished basement",
+   "image_url": "https://i.pinimg.com/736x/96/4b/f9/964bf93c195887ec7998ff6190b31983.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "pin_url": "https://www.pinterest.com/pin/183662491065278655/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Unfinished basement gym",
+   "image_url": "https://i.pinimg.com/736x/9d/2f/5f/9d2f5f05abba21c0804e698c802279f4.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "pin_url": "https://www.pinterest.com/pin/1337074889479897/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Basement gym",
+   "image_url": "https://i.pinimg.com/736x/fb/81/2f/fb812f99a1eb20cdb6929c10619a0469.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "source_url": "https://www.pinterest.com/drawceo/home-gym/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Basement gym",
+   "image_url": "https://i.pinimg.com/736x/8d/d8/95/8dd8950b644c194006a69bf5f70f385f.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "source_url": "https://www.pinterest.com/drawceo/home-gym/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Basement gym",
+   "image_url": "https://i.pinimg.com/736x/f4/f9/b1/f4f9b16b2bea24563156b1337f2357e1.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "source_url": "https://www.pinterest.com/drawceo/home-gym/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Basement gym",
+   "image_url": "https://i.pinimg.com/736x/cc/ee/64/ccee6499bb581dcbb4aa9e8dac7160a3.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "source_url": "https://www.pinterest.com/drawceo/home-gym/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Basement gym",
+   "image_url": "https://i.pinimg.com/736x/44/31/55/4431555fd862c3a5cdd85847cf73f4b5.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "source_url": "https://www.pinterest.com/ideas/unfinished-basement-gym/907712258054/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Basement gym",
+   "image_url": "https://i.pinimg.com/736x/16/be/ee/16beeee7cbedd8b55da167658b9736d5.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "source_url": "https://www.pinterest.com/ideas/unfinished-basement-gym/907712258054/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Basement gym",
+   "image_url": "https://i.pinimg.com/736x/fe/c1/42/fec142f4fb2dae68b0c4451731b6c828.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "source_url": "https://www.pinterest.com/ideas/unfinished-basement-gym/907712258054/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Basement gym",
+   "image_url": "https://i.pinimg.com/736x/3e/dc/dd/3edcdd34e553e19e02003843ffa5c927.jpg",
+   "why": "Rubber floor, black rack and wood accents in a bare basement",
+   "source_url": "https://www.pinterest.com/ideas/unfinished-basement-gym/907712258054/",
+   "zone": "gym"
+  },
+  {
+   "room": "basement",
+   "title": "Meditation nook",
+   "image_url": "https://i.pinimg.com/736x/05/e4/ba/05e4bab2f58b234efdc2a3e00bfc6543.jpg",
+   "why": "A small, soft corner with plants, a floor cushion and low warm light",
+   "source_url": "https://www.pinterest.com/navigatemindfully/meditation-nook/",
+   "zone": "meditation"
+  },
+  {
+   "room": "basement",
+   "title": "Meditation nook",
+   "image_url": "https://i.pinimg.com/736x/d2/1c/f7/d21cf72a277798d2998d85befadf0f72.jpg",
+   "why": "A small, soft corner with plants, a floor cushion and low warm light",
+   "source_url": "https://www.pinterest.com/navigatemindfully/meditation-nook/",
+   "zone": "meditation"
+  },
+  {
+   "room": "basement",
+   "title": "Meditation nook",
+   "image_url": "https://i.pinimg.com/736x/d1/6b/a6/d16ba6625a6530494a950012c676a3eb.jpg",
+   "why": "A small, soft corner with plants, a floor cushion and low warm light",
+   "source_url": "https://www.pinterest.com/navigatemindfully/meditation-nook/",
+   "zone": "meditation"
+  },
+  {
+   "room": "basement",
+   "title": "Meditation nook",
+   "image_url": "https://i.pinimg.com/736x/4e/13/6a/4e136a6e7427c2bba95d02287f7dfd37.jpg",
+   "why": "A small, soft corner with plants, a floor cushion and low warm light",
+   "source_url": "https://www.pinterest.com/navigatemindfully/meditation-nook/",
+   "zone": "meditation"
+  },
+  {
+   "room": "basement",
+   "title": "Meditation nook",
+   "image_url": "https://i.pinimg.com/736x/2b/7c/62/2b7c62898e26c9326d51646b2907adf3.jpg",
+   "why": "A small, soft corner with plants, a floor cushion and low warm light",
+   "source_url": "https://www.pinterest.com/navigatemindfully/meditation-nook/",
+   "zone": "meditation"
+  },
+  {
+   "room": "entry",
+   "title": "Mudroom lockers with boot bench",
+   "image_url": "https://i.pinimg.com/736x/11/d3/2e/11d32e049ae75cf7677f483d56726310.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "pin_url": "https://www.pinterest.com/pin/163396292722485521/"
+  },
+  {
+   "room": "entry",
+   "title": "Two-tone mudroom with black hooks",
+   "image_url": "https://i.pinimg.com/736x/b8/b9/f6/b8b9f65bf5a9a8e50f39508947992c88.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "pin_url": "https://www.pinterest.com/pin/280560251779959261/"
+  },
+  {
+   "room": "entry",
+   "title": "Mudroom lockers",
+   "image_url": "https://i.pinimg.com/736x/c3/83/a8/c383a866ab3b73d86a9e7cbbcdc0364d.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "source_url": "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/"
+  },
+  {
+   "room": "entry",
+   "title": "Mudroom lockers",
+   "image_url": "https://i.pinimg.com/736x/84/b2/bd/84b2bd81d3c338ce724e2b965e717e33.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "source_url": "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/"
+  },
+  {
+   "room": "entry",
+   "title": "Mudroom lockers",
+   "image_url": "https://i.pinimg.com/736x/dc/1b/96/dc1b968e3ba8a8e3b269a1c431722950.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "source_url": "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/"
+  },
+  {
+   "room": "entry",
+   "title": "Mudroom lockers",
+   "image_url": "https://i.pinimg.com/736x/36/b0/ee/36b0eea6bac1fd020d9ebfd2faf52e6c.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "source_url": "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/"
+  },
+  {
+   "room": "entry",
+   "title": "Mudroom lockers",
+   "image_url": "https://i.pinimg.com/736x/12/ac/ac/12acac6c648252c6a1f03c547dae227b.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "source_url": "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/"
+  },
+  {
+   "room": "entry",
+   "title": "Mudroom lockers",
+   "image_url": "https://i.pinimg.com/736x/6a/5d/12/6a5d128b4d0bfdd25e835c5a0042cc48.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "source_url": "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/"
+  },
+  {
+   "room": "entry",
+   "title": "Mudroom lockers",
+   "image_url": "https://i.pinimg.com/736x/75/30/3d/75303d39a247f5f000964b43fda70979.jpg",
+   "why": "Lockers with a bench, hooks at kid height and a bin per kid",
+   "source_url": "https://www.pinterest.com/ideas/mudroom-lockers/916684292063/"
+  },
+  {
+   "room": "house",
+   "title": "Renter-friendly ideas for every room",
+   "image_url": "https://i.pinimg.com/736x/76/0d/d6/760dd66aedf897ce383e788f59a6835d.jpg",
+   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
+   "pin_url": "https://www.pinterest.com/pin/356558495499402842/"
+  },
+  {
+   "room": "house",
+   "title": "Removable board-and-batten accent wall",
+   "image_url": "https://i.pinimg.com/736x/73/88/af/7388afe370cd31270017bdace34d369f.jpg",
+   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
+   "pin_url": "https://www.pinterest.com/pin/492649953607053/"
+  },
+  {
+   "room": "house",
+   "title": "Renter-friendly idea",
+   "image_url": "https://i.pinimg.com/736x/8b/4a/0e/8b4a0e6be56d577770bbd332f055735b.jpg",
+   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
+   "source_url": "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+  },
+  {
+   "room": "house",
+   "title": "Renter-friendly idea",
+   "image_url": "https://i.pinimg.com/736x/a7/5b/ea/a75bea813cbc1174cf5de58f9b1f9e8f.jpg",
+   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
+   "source_url": "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+  },
+  {
+   "room": "house",
+   "title": "Renter-friendly idea",
+   "image_url": "https://i.pinimg.com/736x/02/dc/a8/02dca8b177d5f1316499be652c6fb192.jpg",
+   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
+   "source_url": "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+  },
+  {
+   "room": "house",
+   "title": "Renter-friendly idea",
+   "image_url": "https://i.pinimg.com/736x/e7/2a/13/e72a1325047b139e62c74c7cdcb57d5d.jpg",
+   "why": "No-damage rental upgrades: removable walls, lighting and curtains",
+   "source_url": "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+  }
+ ]
+}

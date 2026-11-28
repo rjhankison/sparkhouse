@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Runs the Laravel scheduler (php artisan schedule:work) on login and keeps it running.
+     Install:  cp deploy/com.sparkhouse.scheduler.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sparkhouse.scheduler.plist
+     Check:    launchctl print gui/$(id -u)/com.sparkhouse.scheduler | grep -E 'state|pid'
+     Remove:   launchctl bootout gui/$(id -u)/com.sparkhouse.scheduler && rm ~/Library/LaunchAgents/com.sparkhouse.scheduler.plist -->
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.sparkhouse.scheduler</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/rich/Library/Application Support/Herd/bin/php84</string>
+        <string>artisan</string>
+        <string>schedule:work</string>
+    </array>
+    <key>WorkingDirectory</key><string>/Users/rich/Herd/sparkhouse</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key><string>/Users/rich/Library/Application Support/Herd/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+    <key>RunAtLoad</key><true/>
+    <key>KeepAlive</key><true/>
+    <key>StandardOutPath</key><string>/Users/rich/Herd/sparkhouse/storage/logs/scheduler.log</string>
+    <key>StandardErrorPath</key><string>/Users/rich/Herd/sparkhouse/storage/logs/scheduler.log</string>
+</dict>
+</plist>
