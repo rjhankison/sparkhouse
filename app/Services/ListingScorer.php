@@ -129,7 +129,7 @@ class ListingScorer
 
     /**
      * @param  array{title:string,price:?int,location:string,body?:string}  $listing
-     * @return array{score:?int, reasons:array<string>, weight:?int, dimensions?:?string}  score null means filtered out
+     * @return array{score:?int, reasons:array<string>, weight:?int, dimensions?:?string} score null means filtered out
      */
     public function score(array $listing, WishlistItem $item): array
     {
@@ -247,6 +247,10 @@ class ListingScorer
         [$learned, $learnedWhy] = PreferenceLearner::apply($text, $item->slug, $price, $listing['location'] ?? null, RoomFit::measure($text)['w']);
         $s += $learned;
         array_push($why, ...$learnedWhy);
+
+        [$like, $likeWhy] = Examples::apply($text, $item, RoomFit::measure($text)['w']);
+        $s += $like;
+        array_push($why, ...$likeWhy);
 
         // Lower-priority guesses need a better listing to alert.
         $s -= max(0, $item->priority - 2);

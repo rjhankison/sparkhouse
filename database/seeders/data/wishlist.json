@@ -739,9 +739,13 @@
         "short throw",
         "lumens",
         "home theater",
-        "screen"
+        "screen",
+        "game mode",
+        "low input lag",
+        "input lag",
+        "hdmi 2.0"
       ],
-      "notes": "Aim for native 1080p and 2,500+ lumens so it works with some room light. Ask the seller for lamp hours (bulb life). Throw ratio range must cover about 1.5 (about 11 ft to an 87 in wide image). Zoom from 1.4 to 1.6 is ideal. Ceiling mode / image flip is required.",
+      "notes": "Aim for native 1080p and 2,500+ lumens so it works with some room light. Ask the seller for lamp hours (bulb life). Throw ratio range must cover about 1.5 (about 11 ft to an 87 in wide image). Zoom from 1.4 to 1.6 is ideal. Ceiling mode / image flip is required. For the Switch and consoles: a game mode with input lag under 20 ms and HDMI 2.0 or newer.",
       "room_name": "Great Room",
       "craigslist_categories": [
         "ela",
@@ -893,6 +897,76 @@
       ],
       "notes": "Ceiling mount needs landlord OK (2-4 screw holes into a joist). A floor-to-ceiling tension pole needs no holes.",
       "room_name": "Great Room"
+    },
+    {
+      "id": "hdmi-run",
+      "name": "25 ft fiber HDMI cable and paintable cord raceway",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 3,
+      "max_price": 60,
+      "queries": [
+        "fiber hdmi cable",
+        "25 ft hdmi",
+        "hdmi cable",
+        "cord cover raceway"
+      ],
+      "must_any": [
+        "hdmi",
+        "raceway",
+        "cord cover"
+      ],
+      "exclude": [
+        "mini hdmi",
+        "micro hdmi"
+      ],
+      "boost": [
+        "fiber",
+        "25 ft",
+        "25ft",
+        "4k",
+        "hdmi 2.0",
+        "hdmi 2.1",
+        "paintable",
+        "peel and stick"
+      ],
+      "notes": "Runs from the console shelf up the wall to the ceiling projector. Fiber HDMI stays reliable at 25 ft; the raceway is peel-and-stick, so no holes.",
+      "room_name": "Great Room",
+      "craigslist_categories": [
+        "ela",
+        "sss"
+      ]
+    },
+    {
+      "id": "hdmi-switch",
+      "name": "3-in-1 HDMI switch for the Switch and other consoles",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 3,
+      "max_price": 30,
+      "queries": [
+        "hdmi switch",
+        "hdmi switcher"
+      ],
+      "must_any": [
+        "hdmi"
+      ],
+      "exclude": [
+        "splitter only",
+        "kvm"
+      ],
+      "boost": [
+        "4k",
+        "3 port",
+        "3-port",
+        "auto switch",
+        "remote"
+      ],
+      "notes": "Sits by the consoles so only one cable runs to the projector.",
+      "room_name": "Great Room",
+      "craigslist_categories": [
+        "ela"
+      ]
     }
   ]
 }

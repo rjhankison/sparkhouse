@@ -31,6 +31,7 @@ class WishlistItemsTable
                 TextColumn::make('priority')->badge()->sortable()
                     ->color(fn (int $state) => [1 => 'danger', 2 => 'warning'][$state] ?? 'gray'),
                 TextColumn::make('max_price')->label('Budget')->prefix('$')->sortable(),
+                TextColumn::make('examples_count')->label('Examples')->counts('examples')->badge()->color('gray'),
                 TextColumn::make('good_matches_count')->label('Matches')->badge()->color('success')->sortable(),
                 ToggleColumn::make('active')->label('Searching'),
                 IconColumn::make('bought_at')->label('Bought')->boolean()->getStateUsing(fn (WishlistItem $r) => $r->bought_at !== null),
@@ -47,6 +48,13 @@ class WishlistItemsTable
                         ->icon('heroicon-m-magnifying-glass')
                         ->url(fn (WishlistItem $r) => $r->handSearchLinks()[$site], shouldOpenInNewTab: true)
                 )->all())->label('Search by hand')->icon('heroicon-m-magnifying-glass')->button()->outlined()->size('sm'),
+                ActionGroup::make(collect(['Pinterest', 'Etsy', 'Wayfair', 'IKEA', 'Ashley', 'Amazon', 'Target', 'Home Depot', 'Best Buy'])->map(
+                    fn (string $site) => Action::make('shop-'.str($site)->slug())
+                        ->label($site)
+                        ->icon('heroicon-m-shopping-bag')
+                        ->visible(fn (WishlistItem $r) => isset($r->retailLinks()[$site]))
+                        ->url(fn (WishlistItem $r) => $r->retailLinks()[$site] ?? null, shouldOpenInNewTab: true)
+                )->all())->label('Shop for ideas')->icon('heroicon-m-shopping-bag')->button()->outlined()->size('sm'),
                 SearchActions::forRecord()->iconButton()->tooltip('Search Craigslist now'),
                 EditAction::make(),
             ]);

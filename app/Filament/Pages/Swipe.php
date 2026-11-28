@@ -2,16 +2,23 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Resources\Rooms\RoomResource;
 use App\Models\Listing;
 use App\Models\ListingFeedback;
+use App\Models\Room;
 use App\Models\WishlistItem;
+use App\Services\Chat\ClaudeChat;
+use App\Services\Chat\ListingAdvisor;
+use App\Services\Examples;
 use App\Services\PreferenceLearner;
+use App\Services\Rescorer;
 use App\Services\SellerMessage;
 use BackedEnum;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Storage;
 
 /** One match at a time: swipe right to keep, left to pass and say why. */
 class Swipe extends Page
@@ -92,9 +99,18 @@ class Swipe extends Page
         Notification::make()->title('Marked as asked')->success()->send();
     }
 
+    /** Pin this match as the look to find for its wishlist item; matches get re-scored against it. */
+    public function useAsExample(int $id): void
+    {
+        $l = Listing::with('wishlistItem')->findOrFail($id);
+        app(Examples::class)->fromListing($l);
+        app(Rescorer::class)->run();
+        Notification::make()->title('Saved as an example')->body('Matches that look like it now rank higher for '.$l->wishlistItem->name.'.')->success()->send();
+    }
+
     public function ask(int $id): void
     {
-        $r = app(\App\Services\Chat\ListingAdvisor::class)->ask(Listing::findOrFail($id), $this->question);
+        $r = app(ListingAdvisor::class)->ask(Listing::findOrFail($id), $this->question);
         $this->chatNotice = $r['ok'] ? null : $r['text'];
         if ($r['ok']) {
             $this->question = '';
@@ -171,12 +187,12 @@ class Swipe extends Page
             'items' => WishlistItem::whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
                 ->where('score', '>=', config('sparkhouse.alert_score') - 2))->orderBy('priority')->pluck('name', 'id'),
             'reasonOptions' => ListingFeedback::REASONS,
-            'chatReady' => \App\Services\Chat\ClaudeChat::configured(),
-            'rooms' => \App\Models\Room::all()->mapWithKeys(fn ($r) => [$r->name => [
+            'chatReady' => ClaudeChat::configured(),
+            'rooms' => Room::all()->mapWithKeys(fn ($r) => [$r->name => [
                 'img' => ($img = collect($r->style_images ?? [])->first(fn ($p) => str_ends_with($p, '.png')))
-                    ? \Illuminate\Support\Facades\Storage::disk('public')->url($img)
-                    : (($p = collect($r->photos ?? [])->first()) ? \Illuminate\Support\Facades\Storage::disk('public')->url(is_array($p) ? ($p['path'] ?? '') : $p) : null),
-                'url' => \App\Filament\Resources\Rooms\RoomResource::getUrl('view', ['record' => $r]),
+                    ? Storage::disk('public')->url($img)
+                    : (($p = collect($r->photos ?? [])->first()) ? Storage::disk('public')->url(is_array($p) ? ($p['path'] ?? '') : $p) : null),
+                'url' => RoomResource::getUrl('view', ['record' => $r]),
             ]])->filter(fn ($r) => $r['img'])->all(),
         ];
     }

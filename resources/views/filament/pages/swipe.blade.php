@@ -147,6 +147,25 @@
                             <p class="sw-idea">{{ $card->suggestion ?? 'See the room plan for where it would go.' }}</p>
                         </div>
                     @endif
+                    @php($examples = $card->wishlistItem?->examples()->take(3)->get() ?? collect())
+                    <div class="sw-examples">
+                        @if ($examples->isNotEmpty())
+                            <p class="sw-kicker">Your example{{ $examples->count() > 1 ? 's' : '' }}</p>
+                            <div class="sw-ex-row">
+                                @foreach ($examples as $ex)
+                                    <a class="sw-ex" href="{{ $ex->url ?: '#' }}" target="_blank" rel="noopener">
+                                        @if ($ex->image_url)<img src="{{ $ex->image_url }}" alt="" loading="lazy">@endif
+                                        <span>{{ \Illuminate\Support\Str::limit($ex->title, 40) }}@if ($ex->store) · {{ $ex->store }}@endif</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        @endif
+                        @if (! $examples->contains('listing_id', $card->id))
+                            <button type="button" class="sw-link" wire:click="useAsExample({{ $card->id }})" wire:loading.attr="disabled" wire:target="useAsExample">
+                                <x-filament::icon icon="heroicon-m-bookmark" class="h-4 w-4" /> Use as example for {{ $card->wishlistItem?->name }}
+                            </button>
+                        @endif
+                    </div>
                     @if ($card->upgrades)
                         <details class="sw-ask" open>
                             <summary>Upgrade ideas</summary>
@@ -229,6 +248,11 @@
         .sw-roomidea { display: grid; gap: .5rem; padding: .7rem; border-radius: .75rem; background: rgb(16 185 129 / .08); }
         .sw-roomidea img { width: 100%; height: auto; border-radius: .6rem; background: #fff; }
         .sw-headline { justify-content: flex-start; flex-wrap: wrap; }
+        .sw-examples { display: grid; gap: .45rem; }
+        .sw-ex-row { display: flex; gap: .5rem; overflow-x: auto; }
+        .sw-ex { flex: 0 0 9rem; display: grid; gap: .25rem; font-size: .75rem; line-height: 1.3; color: inherit; }
+        .sw-ex img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; background: rgb(120 113 108 / .12); }
+        .sw-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 600; color: rgb(29 107 82); justify-self: start; }
         .sw-upgrades { display: grid; gap: .4rem; margin-top: .5rem; font-size: .875rem; }
         .sw-upgrades li { display: flex; justify-content: space-between; gap: .75rem; }
         .sw-cost { white-space: nowrap; font-weight: 600; color: rgb(120 113 108); }

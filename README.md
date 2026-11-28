@@ -63,3 +63,5 @@ Remove it with `launchctl bootout gui/$(id -u)/com.sparkhouse.scheduler`. Alerts
 - Facebook Marketplace and OfferUp have no public API and block automated searching, so the app links to them instead of scraping. Save those searches in the Facebook app with notifications on.
 - Craigslist has no API either; the app reads its plain HTML results slowly (2.5 s between requests). If it ever refuses, you'll get a push after three refused runs; if the page format changes, you'll get a push saying no listings could be read.
 - Moving to Laravel Cloud later: connect this repo, add `NTFY_TOPIC`, and enable the scheduler. Craigslist may be less friendly to cloud servers than to home internet.
+
+**Examples and store ideas:** each wishlist item has *Shop for ideas* links (Pinterest, Etsy, Wayfair, IKEA, Ashley, Amazon, Target, Home Depot, Best Buy, depending on the item) and an *Examples to look for* list. Add an example from any product or pin link (the app reads the page's photo, price and size when the store allows it) or tap *Use as example* on a match. Thrift matches that share an example's colors, materials or size rank higher.

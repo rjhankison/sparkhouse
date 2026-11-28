@@ -5,7 +5,9 @@ namespace App\Filament\Resources\Listings\Tables;
 use App\Models\Listing;
 use App\Models\ListingFeedback;
 use App\Models\WishlistItem;
+use App\Services\Examples;
 use App\Services\PreferenceLearner;
+use App\Services\Rescorer;
 use App\Support\PlanRooms;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -149,6 +151,14 @@ class ListingsTable
                         Notification::make()->title('Declined')->body($r->title)->send();
                     }),
                 ActionGroup::make([
+                    Action::make('example')
+                        ->label('Use as example')
+                        ->icon('heroicon-m-bookmark')
+                        ->action(function (Listing $r) {
+                            app(Examples::class)->fromListing($r);
+                            app(Rescorer::class)->run();
+                            Notification::make()->title('Saved as an example for '.$r->wishlistItem->name)->success()->send();
+                        }),
                     Action::make('later')
                         ->label('Later: need info')
                         ->icon('heroicon-m-clock')

@@ -16,6 +16,13 @@ use Illuminate\Support\Str;
 
 class WishlistItemForm
 {
+    private static function links(array $links): HtmlString
+    {
+        return new HtmlString(collect($links)
+            ->map(fn ($url, $label) => '<a class="text-primary-600 underline" target="_blank" rel="noopener" href="'.e($url).'">'.e($label).'</a>')
+            ->implode(' · '));
+    }
+
     public static function configure(Schema $schema): Schema
     {
         return $schema
@@ -58,9 +65,13 @@ class WishlistItemForm
                     ->description('Facebook Marketplace and OfferUp block automated searches. Open these and save the search with notifications on.')
                     ->visible(fn (?WishlistItem $record) => $record !== null)
                     ->schema([
-                        Text::make(fn (?WishlistItem $record) => new HtmlString(collect($record?->handSearchLinks() ?? [])
-                            ->map(fn ($url, $label) => '<a class="text-primary-600 underline" target="_blank" rel="noopener" href="'.e($url).'">'.e($label).'</a>')
-                            ->implode(' · '))),
+                        Text::make(fn (?WishlistItem $record) => self::links($record?->handSearchLinks() ?? [])),
+                    ]),
+                Section::make('Shop for ideas')
+                    ->description('New pieces at stores, to find the look you want. Paste a link you like under Examples below, and used pieces like it rank higher.')
+                    ->visible(fn (?WishlistItem $record) => $record !== null)
+                    ->schema([
+                        Text::make(fn (?WishlistItem $record) => self::links($record?->retailLinks() ?? [])),
                     ]),
             ]);
     }
