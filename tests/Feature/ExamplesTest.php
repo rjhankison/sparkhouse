@@ -48,7 +48,7 @@ class ExamplesTest extends TestCase
     {
         $sofa = $this->item('sofa')->retailLinks();
         $this->assertSame(['Pinterest', 'Etsy', 'Wayfair', 'IKEA', 'Ashley', 'Amazon', 'Target', 'Home Depot'], array_keys($sofa));
-        $this->assertStringContainsString('industrial%20sofa', $sofa['Amazon']);
+        $this->assertStringContainsString('industrial%20sectional', $sofa['Amazon']);
         $this->assertSame(['Best Buy', 'Amazon', 'Target'], array_keys($this->item('projector')->retailLinks()));
         $this->get(WishlistItemResource::getUrl('edit', ['record' => $this->item('sofa')]))->assertOk()
             ->assertSee('Shop for ideas')->assertSee('ashleyfurniture.com/search', false);
@@ -75,7 +75,7 @@ class ExamplesTest extends TestCase
     public function test_examples_lift_lookalike_matches(): void
     {
         $sofa = $this->item('sofa');
-        $base = ['title' => 'Sofa', 'price' => 200, 'location' => 'Fitchburg'];
+        $base = ['title' => 'Sectional', 'price' => 200, 'location' => 'Fitchburg'];
         $before = (new ListingScorer)->score($base + ['body' => 'Brown leather sofa, walnut legs, 85 x 38'], $sofa)['score'];
         $sofa->examples()->create(['title' => 'Cognac leather sofa', 'words' => ['leather', 'walnut', 'cognac'], 'width_in' => 84]);
         $after = (new ListingScorer)->score($base + ['body' => 'Brown leather sofa, walnut legs, 85 x 38'], $sofa->fresh());
@@ -86,7 +86,7 @@ class ExamplesTest extends TestCase
 
     public function test_use_a_match_as_example_from_swipe_and_matches(): void
     {
-        $l = $this->listing('sofa', 'Black steel and cognac leather sofa 84 x 36', ['image_url' => 'https://images.craigslist.org/00a_x_600x450.jpg']);
+        $l = $this->listing('sofa', 'Black steel and cognac leather sectional 84 x 36', ['image_url' => 'https://images.craigslist.org/00a_x_600x450.jpg']);
         Livewire::test(Swipe::class)->assertSee('Use as example for')->call('useAsExample', $l->id)->assertSee('Your example');
         $ex = $this->item('sofa')->examples()->first();
         $this->assertSame($l->id, $ex->listing_id);

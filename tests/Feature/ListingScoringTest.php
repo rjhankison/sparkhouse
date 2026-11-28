@@ -72,7 +72,7 @@ class ListingScoringTest extends TestCase
     {
         $scorer = new ListingScorer;
         $sofa = $this->item('sofa');
-        $base = ['title' => 'Sofa', 'price' => 250, 'location' => 'Madison'];
+        $base = ['title' => 'Sectional sofa', 'price' => 250, 'location' => 'Madison'];
 
         $nice = $scorer->score($base + ['body' => 'Room & Board leather sofa, 84" x 36" x 33". Smoke free.'], $sofa);
         $cheap = $scorer->score($base + ['body' => 'Particle board frame, some stains. 84 x 36'], $sofa);
@@ -86,7 +86,7 @@ class ListingScoringTest extends TestCase
     public function test_design_book_quality_signals_count(): void
     {
         $this->artisan('sparkhouse:import-design')->assertSuccessful();
-        $r = (new ListingScorer)->score(['title' => 'Sofa', 'price' => 250, 'location' => 'Madison',
+        $r = (new ListingScorer)->score(['title' => 'Sectional sofa', 'price' => 250, 'location' => 'Madison',
             'body' => '8-way hand-tied springs, kiln-dried hardwood frame'], $this->item('sofa'));
         $this->assertStringContainsString('8-way hand-tied springs', implode(' ', $r['reasons']));
     }

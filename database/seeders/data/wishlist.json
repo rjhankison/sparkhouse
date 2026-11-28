@@ -284,20 +284,19 @@
     },
     {
       "id": "sofa",
-      "name": "Sofa or sectional",
+      "name": "L sectional",
       "room": "Great Room",
-      "source": "guess",
+      "source": "rich",
       "priority": 2,
-      "max_price": 300,
+      "max_price": 400,
       "queries": [
-        "sofa",
         "sectional",
-        "couch"
+        "L shaped sectional",
+        "sectional sofa",
+        "leather sectional"
       ],
       "must_any": [
-        "sofa",
-        "sectional",
-        "couch"
+        "sectional"
       ],
       "exclude": [
         "booster",
@@ -328,7 +327,7 @@
         "washable",
         "like new"
       ],
-      "notes": "Guess. Smoke- and pet-free listings get a boost.",
+      "notes": "Main run 100-108 in, return 78 in max (no more than 84 in), 36-40 in deep. The return's back faces the Kitchen. Smoke- and pet-free listings get a boost.",
       "max_length_in": 108,
       "max_width_in": 95,
       "room_name": "Great Room"

@@ -381,34 +381,46 @@
     },
     {
      "id": "sofa",
-     "name": "Cognac leather sofa",
+     "name": "L sectional: main run (back to front door)",
      "x": 110,
-     "y": 42,
+     "y": 36,
      "w": 38,
-     "d": 88,
+     "d": 104,
      "kind": "seat",
-     "size": "84-90\" W x 36-40\" D",
+     "size": "main ~104\" L x 38\" D",
      "wishlist_id": "sofa",
-     "thrift_budget_usd": 300,
-     "look_for": "top-grain leather, kiln-dried frame; Pottery Barn, RH, Article"
+     "thrift_budget_usd": 400,
+     "look_for": "leather or performance fabric L sectional, 100-108\" x 78-84\", kiln-dried frame"
+    },
+    {
+     "id": "sofa-return",
+     "name": "L sectional: return (back to Kitchen)",
+     "x": 148,
+     "y": 102,
+     "w": 40,
+     "d": 38,
+     "kind": "seat",
+     "size": "return 78\" overall",
+     "wishlist_id": "sofa",
+     "note": "Return's back faces the Kitchen and Dining. Keep it 78\" or shorter overall so 24\" stays open to the console"
     },
     {
      "id": "coffee",
-     "name": "Wood + steel coffee table",
-     "x": 162,
-     "y": 62,
-     "w": 24,
-     "d": 48,
+     "name": "Round or square coffee table / ottoman",
+     "x": 158,
+     "y": 52,
+     "w": 36,
+     "d": 36,
      "kind": "table",
-     "size": "48\" x 24\"",
+     "size": "36\" round or square",
      "wishlist_id": "coffee-tv",
-     "look_for": "reclaimed wood top, black steel base"
+     "look_for": "wood + steel or a leather ottoman; fits inside the L"
     },
     {
      "id": "divider",
      "name": "Open steel shelf divider (backs the sofa)",
      "x": 92,
-     "y": 56,
+     "y": 58,
      "w": 14,
      "d": 60,
      "kind": "storage",
@@ -416,7 +428,7 @@
      "wishlist_id": "sofa-divider",
      "thrift_budget_usd": 120,
      "look_for": "black steel + wood open bookcase, bottom-heavy, 14\"+ deep; books and baskets on the low shelves",
-     "note": "Gives the sofa a solid back toward the front door while light still passes. Keep heavy things low; kids don't climb it"
+     "note": "Front-door side. The sectional's return now buffers the Kitchen side"
     },
     {
      "id": "proj-mount",
@@ -456,8 +468,8 @@
     {
      "id": "lamp1",
      "name": "Black arc or tripod lamp",
-     "x": 110,
-     "y": 134,
+     "x": 92,
+     "y": 124,
      "w": 16,
      "d": 16,
      "kind": "light",

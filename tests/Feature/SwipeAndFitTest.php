@@ -81,16 +81,16 @@ class SwipeAndFitTest extends TestCase
 
     public function test_swipe_keep_decline_feedback_and_undo(): void
     {
-        $a = $this->listing('sofa', 'Glossy white leather sofa');
+        $a = $this->listing('sofa', 'Glossy white leather sectional');
         $b = $this->listing('sofa', 'Glossy white sectional', ['score' => 8]);
-        $c = $this->listing('sofa', 'Cognac leather sofa', ['score' => 7]);
+        $c = $this->listing('sofa', 'Cognac leather sectional', ['score' => 7]);
 
-        $page = Livewire::test(Swipe::class)->assertSee('Glossy white leather sofa')->assertSee('3 matches to go');
+        $page = Livewire::test(Swipe::class)->assertSee('Glossy white leather sectional')->assertSee('3 matches to go');
 
         $page->call('decline', $a->id)->assertSee("What didn't you like?", false)
             ->call('toggleReason', 'wrong_style')->call('toggleReason', 'too_pricey')
             ->set('note', 'Too shiny')->call('saveFeedback')
-            ->assertSee('Cognac leather sofa');
+            ->assertSee('Cognac leather sectional');
         $this->assertSame('dismissed', $a->fresh()->status);
         $this->assertSame(['wrong_style', 'too_pricey'], ListingFeedback::first()->reasons);
 
@@ -104,7 +104,7 @@ class SwipeAndFitTest extends TestCase
 
         // A new glossy sofa now scores lower, and the Style page shows why.
         $sofa = $this->item('sofa');
-        $base = ['title' => 'Sofa', 'price' => 120, 'location' => 'Verona'];
+        $base = ['title' => 'Sectional sofa', 'price' => 120, 'location' => 'Verona'];
         $plain = (new ListingScorer)->score($base + ['body' => 'Comfy sofa'], $sofa);
         $glossy = (new ListingScorer)->score($base + ['body' => 'Comfy glossy sofa'], $sofa);
         $this->assertLessThan($plain['score'] - 2, $glossy['score']);
@@ -229,7 +229,7 @@ class SwipeAndFitTest extends TestCase
         $this->assertSame('good', $tall->check('Bunk bed 80" x 57" x 65"', $this->item('bunk-bed'))['status']);
         $this->assertSame('warn', $tall->check('Bunk bed 80" x 57" x 78"', $this->item('bunk-bed'))['status']);
 
-        $base = ['title' => 'Sofa', 'price' => 150, 'location' => 'Madison'];
+        $base = ['title' => 'Sectional sofa', 'price' => 150, 'location' => 'Madison'];
         $love = (new ListingScorer)->score($base + ['body' => 'Loveseat, leather'], $this->item('sofa'));
         $deep = (new ListingScorer)->score($base + ['body' => 'Deep seat sofa, leather'], $this->item('sofa'));
         $this->assertGreaterThan($love['score'] + 3, $deep['score']);
