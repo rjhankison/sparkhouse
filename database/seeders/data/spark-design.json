@@ -483,6 +483,7 @@
      "w": 5,
      "d": 87,
      "kind": "av",
+     "code": "GR.5",
      "size": "87\" W x 49\" H image",
      "wishlist_id": "projector",
      "note": "Projected straight onto the wall between the side windows; top edge about 84\" up, bottom about 35\". Optional: a slim fixed-frame screen"
@@ -494,6 +495,22 @@
     "No divider or coffee table (Rich, Nov 28). The sectional's main run backs onto the front-door side and the tall plant softens the door line; the return backs onto the Kitchen.",
     "Rental: a ceiling mount is 2-4 screw holes into a joist plus a cord cover to an outlet. Get the landlord's OK in writing and spackle at move-out. No-holes options: a floor-to-ceiling tension-pole mount behind the sofa, or an ultra-short-throw projector on the soundbar table.",
     "Daytime light from the front windows rakes across this wall; use blackout or light-filtering curtains on tension rods for movies."
+   ],
+   "extras": [
+    {
+     "id": "hdmi-run",
+     "code": "GR.11",
+     "name": "25 ft fiber HDMI + paintable raceway",
+     "wishlist_id": "hdmi-run",
+     "note": "Projector on the ceiling to the soundbar table, along the ceiling and down the wall"
+    },
+    {
+     "id": "hdmi-switch",
+     "code": "GR.12",
+     "name": "HDMI switch",
+     "wishlist_id": "hdmi-switch",
+     "note": "On the soundbar table"
+    }
    ],
    "alternatives": [
     {

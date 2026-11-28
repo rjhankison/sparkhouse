@@ -64,7 +64,7 @@ class WishlistItem extends Model
         }
         $d = DesignImporter::design() ?? [];
         $map = [];
-        foreach (array_merge(collect($d['rooms'] ?? [])->flatMap(fn ($r) => $r['items'] ?? [])->all(), [$d['entry'] ?? []]) as $i) {
+        foreach (array_merge(collect($d['rooms'] ?? [])->flatMap(fn ($r) => array_merge($r['items'] ?? [], $r['extras'] ?? []))->all(), [$d['entry'] ?? []]) as $i) {
             if (! empty($i['wishlist_id']) && ! empty($i['code'])) {
                 $map[$i['wishlist_id']][] = $i['code'];
             }
