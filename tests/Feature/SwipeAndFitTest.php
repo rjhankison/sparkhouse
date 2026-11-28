@@ -231,4 +231,46 @@ $respond = fn (string $ua) => (new \App\Http\Responses\LoginResponse)->toRespons
     {
         $this->get(Swipe::getUrl())->assertOk()->assertSee('sh-appnav', false)->assertSee('history.back()', false)->assertSee('sh-viewer', false);
     }
+
+    public function test_ask_claude_on_a_card(): void
+    {
+        $fake = new class extends \App\Services\Chat\ClaudeChat
+        {
+            public array $calls = [];
+
+            public function reply(array $system, array $messages): array
+            {
+                $this->calls[] = compact('system', 'messages');
+
+                return ['text' => 'Yes. **79" x 42"** takes about 3/5 of the 11\'6" wall.', 'input_tokens' => 100, 'output_tokens' => 20, 'refused' => false];
+            }
+        };
+        $this->app->instance(\App\Services\Chat\ClaudeChat::class, $fake);
+        $bunk = $this->listing('bunk-bed', 'Crate loft bunk', ['image_url' => 'https://images.craigslist.org/00a_x_600x450.jpg', 'dimensions' => '79 x 42"']);
+
+        putenv('ANTHROPIC_API_KEY=');
+        Livewire::test(Swipe::class)->set('question', 'Fit?')->call('ask', $bunk->id)->assertSee('ANTHROPIC_API_KEY');
+        $this->assertCount(0, $fake->calls);
+
+        putenv('ANTHROPIC_API_KEY=sk-test');
+        try {
+            Livewire::test(Swipe::class)->set('question', 'Will it fit in both kids rooms?')->call('ask', $bunk->id)
+                ->assertSee('Will it fit in both kids rooms?')->assertSee('<strong>79', false)->assertSet('question', '');
+            $call = $fake->calls[0];
+            $this->assertStringContainsString('6\'5"', $call['system'][0]['text']);
+            $this->assertStringContainsString('fractions', $call['system'][0]['text']);
+            $this->assertSame('user', $call['messages'][0]['role']);
+            $this->assertCount(1, $call['messages']);
+            $this->assertSame('image', $call['messages'][0]['content'][0]['type']);
+            $this->assertStringContainsString('Crate loft bunk', $call['messages'][0]['content'][1]['text']);
+            $this->assertSame(2, $bunk->chats()->count());
+
+            // Follow-ups carry the history; the daily cap stops runaway cost.
+            config(['sparkhouse.chat.daily_limit' => 1]);
+            Livewire::test(Swipe::class)->set('question', 'Weight limit?')->call('ask', $bunk->id)->assertSee("today's limit");
+            $this->assertCount(1, $fake->calls);
+        } finally {
+            putenv('ANTHROPIC_API_KEY');
+        }
+    }
 }

@@ -43,6 +43,10 @@ class Swipe extends Page
 
     public string $lastStatus = 'new';
 
+    public string $question = '';
+
+    public ?string $chatNotice = null;
+
     /** swipe | later */
     public string $tab = 'swipe';
 
@@ -86,6 +90,15 @@ class Swipe extends Page
     {
         Listing::whereKey($id)->update(['contacted_at' => now()]);
         Notification::make()->title('Marked as asked')->success()->send();
+    }
+
+    public function ask(int $id): void
+    {
+        $r = app(\App\Services\Chat\ListingAdvisor::class)->ask(Listing::findOrFail($id), $this->question);
+        $this->chatNotice = $r['ok'] ? null : $r['text'];
+        if ($r['ok']) {
+            $this->question = '';
+        }
     }
 
     public function showTab(string $tab): void
@@ -158,6 +171,7 @@ class Swipe extends Page
             'items' => WishlistItem::whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
                 ->where('score', '>=', config('sparkhouse.alert_score') - 2))->orderBy('priority')->pluck('name', 'id'),
             'reasonOptions' => ListingFeedback::REASONS,
+            'chatReady' => \App\Services\Chat\ClaudeChat::configured(),
             'rooms' => \App\Models\Room::all()->mapWithKeys(fn ($r) => [$r->name => [
                 'img' => ($img = collect($r->style_images ?? [])->first(fn ($p) => str_ends_with($p, '.png')))
                     ? \Illuminate\Support\Facades\Storage::disk('public')->url($img)

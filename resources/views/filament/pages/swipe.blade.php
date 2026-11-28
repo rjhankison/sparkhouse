@@ -154,6 +154,23 @@
                     @if ($card->reasons)
                         <ul class="sw-why">@foreach (array_slice($card->reasons, 0, 6) as $r)<li>{{ $r }}</li>@endforeach</ul>
                     @endif
+                    @php($chats = $card->chats()->get())
+                    <details class="sw-ask sw-chat" @if ($chats->isNotEmpty()) open @endif>
+                        <summary>Ask Claude about this</summary>
+                        @foreach ($chats as $c)
+                            <div class="sw-msg {{ $c->role }}">{!! \Illuminate\Support\Str::markdown($c->content, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}</div>
+                        @endforeach
+                        @if ($chatNotice)<p class="sw-meta">{{ $chatNotice }}</p>@endif
+                        @if (! $chatReady)
+                            <p class="sw-meta">Add <code>ANTHROPIC_API_KEY</code> to <code>.env</code> on your Mac to turn this on.</p>
+                        @endif
+                        <form wire:submit="ask({{ $card->id }})" class="sw-chatform">
+                            <textarea class="sw-note" rows="2" wire:model="question" placeholder="Will it fit in both kids' rooms? How much weight does the top bunk hold?" @disabled(! $chatReady)></textarea>
+                            <button type="submit" class="sw-btn primary" wire:loading.attr="disabled" wire:target="ask" @disabled(! $chatReady)>
+                                <span wire:loading.remove wire:target="ask">Ask</span><span wire:loading wire:target="ask">Thinking…</span>
+                            </button>
+                        </form>
+                    </details>
                     @include('filament.pages.partials.ask-seller', ['l' => $card, 'open' => false])
                 </div>
             </div>
@@ -266,6 +283,12 @@
         .sw-row-body { display: grid; gap: .3rem; min-width: 0; }
         .sw-row-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .25rem; }
         .sw-btn.danger { color: #dc2626; }
+        .sw-chat { display: block; }
+        .sw-msg { margin-top: .6rem; padding: .6rem .75rem; border-radius: .75rem; font-size: .9rem; line-height: 1.5; }
+        .sw-msg.user { background: rgb(29 107 82 / .12); margin-left: 2rem; }
+        .sw-msg.assistant { background: rgb(120 113 108 / .1); margin-right: 1rem; }
+        .sw-msg ul { list-style: disc; padding-left: 1.1rem; } .sw-msg p + p, .sw-msg p + ul { margin-top: .4rem; }
+        .sw-chatform { display: grid; grid-template-columns: 1fr auto; gap: .5rem; align-items: end; margin-top: .6rem; }
         .sw-steps { list-style: decimal; padding-left: 1.2rem; font-size: .85rem; display: grid; gap: .4rem; margin-top: .5rem; }
         .sw-steps a { text-decoration: underline; }
         @media (hover: hover) and (pointer: fine) { .sw-phone-only { display: none; } }

@@ -23,6 +23,14 @@ return [
     // The address your phone uses (your herd share URL), for links in alerts.
     'public_url' => env('SPARKHOUSE_PUBLIC_URL', env('APP_URL')),
 
+    // In-app "Ask Claude" on swipe cards. Needs ANTHROPIC_API_KEY in .env; each question is billed.
+    'chat' => [
+        'model' => env('SPARKHOUSE_CHAT_MODEL', 'claude-opus-5-5'),
+        'effort' => env('SPARKHOUSE_CHAT_EFFORT', 'low'),
+        'daily_limit' => (int) env('SPARKHOUSE_CHAT_DAILY_LIMIT', 40),
+        'max_photos' => 4,
+    ],
+
     'ntfy' => [
         'server' => env('NTFY_SERVER', 'https://ntfy.sh'),
         'topic' => env('NTFY_TOPIC'),

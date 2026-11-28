@@ -44,6 +44,11 @@ class Listing extends Model
         return $this->hasMany(ListingFeedback::class);
     }
 
+    public function chats(): HasMany
+    {
+        return $this->hasMany(ListingChat::class)->orderBy('id');
+    }
+
     /** @return array<string> every photo, main photo first */
     public function gallery(): array
     {

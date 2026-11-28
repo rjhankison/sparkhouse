@@ -43,6 +43,8 @@ Remove it with `launchctl bootout gui/$(id -u)/com.sparkhouse.scheduler`. Alerts
 
 **Swipe matches:** one match at a time. Right (or the heart) keeps it, left passes and asks why, with preset reasons and a note. Each swipe teaches the scorer: words you keep passing on for style or color lose points, price and size limits are learned per item, and towns you call too far drop. The Style page shows what it learned.
 
+**Ask Claude:** each swipe card has an "Ask Claude about this" box. It sends the listing, up to 4 photos, the size and tall-fit checks, the room plans and your style to Claude (`claude-opus-5-5`, low effort) and saves the conversation on the match. Put `ANTHROPIC_API_KEY=...` in `.env`; it's billed per question (typically a few cents) and capped at `SPARKHOUSE_CHAT_DAILY_LIMIT` (40) questions a day. If Claude declines a question on policy grounds, the API's default fallback model answers instead.
+
 **Size fit:** listing sizes (84"W x 36"D, "60 inches wide", 72 x 38 x 30) are checked against the planned spot in the design book's to-scale layouts, then the room, then the doors on the way in (36" front door, 30-32" bedroom doors, a guessed 30" basement door) and the stair turn. Things that come apart, like bunk beds, skip the door check.
 
 ## Commands
