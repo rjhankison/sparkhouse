@@ -62,7 +62,9 @@ class ListingPoller
                         if ($pre !== null && ($item->min_weight_lbs || $pre >= $alertScore - 2)) {
                             try {
                                 $this->pause($delay);
-                                $L['body'] = $this->craigslist->fetchBody($L['url']);
+                                $posting = $this->craigslist->fetchPosting($L['url']);
+                                $L['body'] = $posting['body'];
+                                $L['image'] = $posting['image'];
                             } catch (Throwable) {
                             }
                         }
@@ -77,6 +79,7 @@ class ListingPoller
                             'source' => 'craigslist',
                             'external_id' => $L['external_id'],
                             'url' => $L['url'],
+                            'image_url' => $L['image'] ?? null,
                             'title' => mb_substr($L['title'], 0, 250),
                             'body' => isset($L['body']) ? mb_substr($L['body'], 0, 5000) : null,
                             'price' => $L['price'],
@@ -148,6 +151,7 @@ class ListingPoller
                 ($h->suggested_room ? "For the {$h->suggested_room}: " : "For: {$item->name}. ").($h->suggestion ?? '')
                     ."\n".implode('; ', $h->reasons ?? []).($h->location ? " · {$h->location}" : ''),
                 click: $h->url,
+                attach: $h->image_url,
                 priority: $item->priority === 1 ? 'high' : 'default',
             );
             $h->update(['notified_at' => now()]);

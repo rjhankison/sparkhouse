@@ -73,6 +73,7 @@ class PollListingsTest extends TestCase
 
         $bunk = Listing::where('external_id', 'cl-7801234567')->first();
         $this->assertSame('Bedroom 2 (kids)', $bunk->suggested_room);
+        $this->assertSame('https://images.craigslist.org/00a0a_bunk_600x450.jpg', $bunk->image_url);
         $this->assertStringContainsString('Use it as the full-over-full bunk', $bunk->suggestion);
 
         $this->fakeCraigslist(str_replace(['7801234569', 'Kids cubby bench w/ hooks'], ['7801234570', 'Solid oak kids cubby bench w/ hooks'], file_get_contents(base_path('tests/fixtures/craigslist-search.html'))));

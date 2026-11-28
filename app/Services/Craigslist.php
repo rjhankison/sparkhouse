@@ -38,14 +38,35 @@ class Craigslist
         return $this->parseResults($this->get($this->searchUrl($category, $query, $maxPrice)));
     }
 
-    public function fetchBody(string $url): string
+    /** @return array{body:string, image:?string} description text and main photo of a posting */
+    public function fetchPosting(string $url): array
     {
         $page = $this->get($url);
+
+        return ['body' => $this->parseBody($page), 'image' => $this->parseImage($page)];
+    }
+
+    public function parseBody(string $page): string
+    {
         if (! preg_match('~<section id="postingbody">(.*?)</section>~s', $page, $m)) {
             return '';
         }
 
         return trim(str_replace('QR Code Link to This Post', '', $this->clean($m[1])));
+    }
+
+    /** The listing's first photo: og:image, else the first images.craigslist.org picture. */
+    public function parseImage(string $page): ?string
+    {
+        if (preg_match('~<meta\s+property="og:image"\s+content="([^"]+)"~i', $page, $m)
+            || preg_match('~<meta\s+content="([^"]+)"\s+property="og:image"~i', $page, $m)
+            || preg_match('~(https://images\.craigslist\.org/[^"\'\s]+?\.(?:jpe?g|png|webp))~i', $page, $m)) {
+            $url = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5);
+
+            return str_starts_with($url, 'https://') ? $url : null;
+        }
+
+        return null;
     }
 
     public function parseResults(string $page): array

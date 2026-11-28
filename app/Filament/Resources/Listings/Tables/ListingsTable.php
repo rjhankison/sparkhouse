@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Notifications\Notification;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -23,6 +24,13 @@ class ListingsTable
             ->defaultSort('score', 'desc')
             ->modifyQueryUsing(fn (Builder $query) => $query->with('wishlistItem'))
             ->columns([
+                ImageColumn::make('image_url')
+                    ->label('')
+                    ->imageWidth(96)
+                    ->imageHeight(72)
+                    ->extraImgAttributes(['class' => 'rounded-lg object-cover', 'loading' => 'lazy', 'referrerpolicy' => 'no-referrer'])
+                    ->defaultImageUrl(asset('icons/no-photo.svg'))
+                    ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true),
                 TextColumn::make('title')
                     ->searchable()
                     ->wrap()
