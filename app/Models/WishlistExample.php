@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Dim;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -28,6 +29,6 @@ class WishlistExample extends Model
     {
         $d = array_filter([$this->width_in, $this->depth_in, $this->height_in]);
 
-        return $d ? implode('" x ', $d).'"' : null;
+        return $d ? Dim::size(...$d) : null;
     }
 }

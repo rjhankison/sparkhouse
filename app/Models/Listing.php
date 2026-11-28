@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Dim;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -53,6 +54,12 @@ class Listing extends Model
     public function gallery(): array
     {
         return array_values(array_unique(array_filter([$this->image_url, ...($this->images ?? [])])));
+    }
+
+    /** "84 x 36"" stored in inches, shown as 7' x 3'. */
+    public function dimensionsLabel(): ?string
+    {
+        return $this->dimensions ? preg_replace_callback('/\d+(?:\.\d+)?/', fn ($m) => Dim::ft((int) round((float) $m[0])), rtrim($this->dimensions, '"')) : null;
     }
 
     public function priceLabel(): string

@@ -139,4 +139,10 @@ class PlanRoomsTest extends TestCase
         $this->assertSame('Dining', WishlistItem::where('slug', 'dining-rug')->first()->room->name);
         $this->assertSame(999, WishlistItem::where('slug', 'sofa')->first()->max_price);
     }
+
+    public function test_fit_notes_use_feet_and_inches(): void
+    {
+        $fit = app(RoomFit::class)->check('Bunk bed 80" x 57" x 65" tall', WishlistItem::where('slug', 'bunk-bed')->first());
+        $this->assertStringStartsWith("6'8\" x 4'9\" (80\" x 57\") fits", $fit['notes'][0]);
+    }
 }

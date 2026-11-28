@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\WishlistItem;
+use App\Support\Dim;
 use App\Support\PlanRooms;
 
 /**
@@ -85,14 +86,14 @@ class RoomFit
 
         $long = $size['w'];
         $short = $size['d'];
-        $dims = $long.'"'.($short ? " x {$short}\"" : '').($size['h'] ? " x {$size['h']}\" tall" : '');
+        $dims = Dim::size($long, $short).($size['h'] ? ', '.Dim::ft($size['h']).' tall' : '');
 
         if (! $slots) {
             if ($item->max_length_in && $long > $item->max_length_in) {
-                return $this->result('too_big', 'Too big', ["{$dims}; the spot allows {$item->max_length_in}\"."]);
+                return $this->result('too_big', 'Too big', ["{$dims}; the spot allows ".Dim::ft($item->max_length_in).'.']);
             }
             if ($item->max_width_in && $short && $short > $item->max_width_in) {
-                return $this->result('too_big', 'Too deep', ["{$dims}; the spot allows {$item->max_width_in}\" deep."]);
+                return $this->result('too_big', 'Too deep', ["{$dims}; the spot allows ".Dim::ft($item->max_width_in).' deep.']);
             }
 
             return $item->max_length_in ? $this->result('fits', 'Fits', ["{$dims} fits the spot."]) : $this->result('unknown', 'No planned spot', ["{$dims}"]);
@@ -135,8 +136,8 @@ class RoomFit
         $roomShort = min($room['width_in'] ?? 0, $room['depth_in'] ?? 0);
         $name = RoomSuggester::label($slot['name']);
         $roomName = DesignImporter::ROOM_MAP[$room['id']] ?? PlanRooms::canonical($room['name'] ?? null) ?? 'the room';
-        $spot = "the {$name} spot ({$sl}\" x {$ss}\")";
-        $size = $long.'"'.($short ? " x {$short}\"" : '');
+        $spot = "the {$name} spot (".Dim::size($sl, $ss).')';
+        $size = Dim::size($long, $short);
 
         $within = fn (float $f, int $pad) => $long <= $sl * $f + $pad && (! $short || $short <= $ss * $f + $pad);
 
@@ -145,7 +146,7 @@ class RoomFit
             $within(1.15, 6) => ['tight', 1, "{$size} is a bit over {$spot}; still workable."],
             // Room minus a 36" walkway on one side.
             $roomLong && $long <= min($roomLong - 12, $sl * 1.5) && (! $short || $short <= min($roomShort - 36, $ss * 1.5 + 6)) => ['tight', 2, "{$size} is bigger than {$spot} but fits the {$roomName} if the layout shifts."],
-            default => ['too_big', 3, "{$size} won't fit {$spot}; the {$roomName} is {$roomLong}\" x {$roomShort}\"."],
+            default => ['too_big', 3, "{$size} won't fit {$spot}; the {$roomName} is ".Dim::size($roomLong, $roomShort).'.'],
         };
 
         if ($status !== 'too_big' && $roomLong) {
@@ -187,10 +188,7 @@ class RoomFit
 
     public static function feet(int $in): string
     {
-        $f = intdiv($in, 12);
-        $r = $in % 12;
-
-        return $r ? "{$f}'{$r}\"" : "{$f}'";
+        return Dim::feetOnly($in);
     }
 
     /** Warnings about the doors and stairs between the front door and the room. */
@@ -220,7 +218,7 @@ class RoomFit
         foreach ($doors as [$name, $w]) {
             // Height unknown: only flag when both footprint sides are wider than the door.
             if ($thin > $w - 1) {
-                $warn[] = "Check it fits through the {$name}: {$w}\" wide, its smallest side is {$thin}\".";
+                $warn[] = "Check it fits through the {$name}: ".Dim::ft($w).' wide, its smallest side is '.Dim::ft($thin).'.';
                 break;
             }
         }

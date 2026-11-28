@@ -102,7 +102,7 @@ class ListingsTable
                     ->tooltip(fn (Listing $r) => implode(' ', $r->fit['notes'] ?? []) ?: null)
                     ->placeholder('—'),
                 TextColumn::make('weight_limit_lbs')->label('Holds')->suffix(' lb')->toggleable(),
-                TextColumn::make('dimensions')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('dimensions')->state(fn (Listing $r) => $r->dimensionsLabel())->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('location')->toggleable(),
                 TextColumn::make('status')
                     ->badge()

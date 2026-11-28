@@ -81,7 +81,7 @@ class ExamplesTest extends TestCase
         $after = (new ListingScorer)->score($base + ['body' => 'Brown leather sofa, walnut legs, 85 x 38'], $sofa->fresh());
         $this->assertSame($before + 3, $after['score']);
         $this->assertContains('like your example: leather, walnut', $after['reasons']);
-        $this->assertContains('about the size of your example (84")', $after['reasons']);
+        $this->assertContains("about the size of your example, 7' (84\")", $after['reasons']);
     }
 
     public function test_use_a_match_as_example_from_swipe_and_matches(): void

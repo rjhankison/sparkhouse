@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Listing;
 use App\Models\ListingFeedback;
 use App\Models\Setting;
+use App\Support\Dim;
 
 /**
  * Learns Rich's taste from swipes: words that keep showing up in matches he passes on
@@ -186,11 +187,11 @@ class PreferenceLearner
         }
         if ($long && ($max = $p['max_long'][$slug] ?? null) && $long > $max) {
             $s -= 3;
-            $why[] = "bigger than ones you said were too big ({$max}\")";
+            $why[] = 'bigger than ones you said were too big, over '.Dim::ft($max);
         }
         if ($long && ($min = $p['min_long'][$slug] ?? null) && $long < $min) {
             $s -= 2;
-            $why[] = "smaller than ones you said were too small ({$min}\")";
+            $why[] = 'smaller than ones you said were too small, under '.Dim::ft($min);
         }
         $loc = mb_strtolower(trim((string) $location));
         if ($loc !== '' && in_array($loc, $p['far_towns'] ?? [], true)) {

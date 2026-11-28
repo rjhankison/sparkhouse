@@ -6,6 +6,7 @@ use App\Models\Listing;
 use App\Models\ListingChat;
 use App\Services\DesignImporter;
 use App\Services\PreferenceLearner;
+use App\Support\Dim;
 use App\Support\PlanRooms;
 use Throwable;
 
@@ -84,11 +85,11 @@ class ListingAdvisor
             $doors = collect($r['openings'] ?? [])->whereIn('type', ['door', 'stairs', 'window', 'opening'])
                 ->map(fn ($o) => trim(($o['label'] ?? $o['type']).(isset($o['from'], $o['to']) ? ' '.($o['to'] - $o['from']).'" wide on the '.$o['wall'].' wall' : '').(! empty($o['guess']) ? ' (guess)' : '')))
                 ->implode('; ');
-            $items = collect($r['items'] ?? [])->map(fn ($i) => "{$i['name']} ({$i['w']}\" x {$i['d']}\")")->implode('; ');
+            $items = collect($r['items'] ?? [])->map(fn ($i) => "{$i['name']} (".Dim::size($i['w'], $i['d']).')')->implode('; ');
 
             $name = DesignImporter::ROOM_MAP[$r['id']] ?? PlanRooms::canonical($r['name'] ?? null) ?? $r['name'];
 
-            return "- {$name} ({$r['floor']} floor): {$r['width_in']}\" x {$r['depth_in']}\""
+            return "- {$name} ({$r['floor']} floor): ".Dim::size($r['width_in'], $r['depth_in'])
                 .(! empty($r['dims']) ? " ({$r['dims']})" : '').'. Openings: '.($doors ?: 'n/a').'. Planned pieces: '.($items ?: 'none').'.';
         })->implode("\n");
 
@@ -105,13 +106,14 @@ class ListingAdvisor
 
         The rooms, named exactly as the builder's floor plan labels them: {$planRooms}. The plan doesn't draw the basement; it's unfinished with a framed office section.
 
-        Layouts (inches, width x depth), from the design book's to-scale plans:
+        Layouts (width x depth), from the design book's to-scale plans:
         {$rooms}
 
         How to answer:
         - Lead with the answer in a sentence or two. Short paragraphs or a few bullets; this is read on a phone.
         - Name rooms only with the exact names above (for example "Bedroom #2", never "the kids' room", "BR2", "a reading nook" or "an entry zone"). Don't invent rooms or areas. To say where in a room, describe the wall or what it's next to, after the room name.
-        - For fit, give the actual dimensions and then fractions he can picture: "79" x 42" takes about 2/3 of the 11'6" wall and about 1/4 of the floor, leaving 6' to walk up to the ladder." Name which room(s) work.
+        - Write sizes of 30" and up in feet and inches with inches after, like 8'8" (104"); smaller sizes in inches (16").
+        - For fit, give the actual dimensions and then fractions he can picture: "6'7" x 3'6" (79" x 42") takes about 2/3 of the 11'6" wall and about 1/4 of the floor, leaving 6' to walk up to the ladder." Name which room(s) work.
         - Use only what the listing, its photos and the app's checks say. When something isn't stated (weight limit, height, condition), say so plainly, give the typical range for that kind of piece, and suggest what to ask the seller. Never present a guess as the listing's fact.
         - Weight limits: only the manufacturer's rating counts (often a label on the frame). Say so when safety depends on it.
         - Don't recommend contacting anyone other than the seller, and don't give prices you can't support.
@@ -135,7 +137,7 @@ class ListingAdvisor
             "Listing: {$l->title}",
             'Price: '.$l->priceLabel().' · Location: '.($l->location ?: '?').' · Link: '.$l->url,
             'Stated weight limit: '.($l->weight_limit_lbs ? "{$l->weight_limit_lbs} lb" : 'not stated'),
-            'Sizes found in the listing: '.($l->dimensions ?: 'none'),
+            'Sizes found in the listing: '.($l->dimensionsLabel() ?: 'none'),
             'App size check: '.($fit['label'] ?? 'n/a').(! empty($fit['notes']) ? ' — '.implode(' ', $fit['notes']) : ''),
             'Tall check (6\'5"): '.(($fit['tall']['status'] ?? 'n/a').(! empty($fit['tall']['note']) ? ' — '.$fit['tall']['note'] : '')),
             'Suggested room: '.($l->suggested_room ?: '?').($l->suggestion ? ' — '.$l->suggestion : ''),

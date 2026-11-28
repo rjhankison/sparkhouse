@@ -330,10 +330,10 @@
      "d": 104,
      "kind": "seat",
      "code": "GR.1",
-     "size": "main ~104\" L x 38\" D",
+     "size": "main ~8'8\" (104\") L x 3'2\" (38\") D",
      "wishlist_id": "sofa",
      "thrift_budget_usd": 400,
-     "look_for": "leather or performance fabric L sectional, 100-108\" x 78-84\", kiln-dried frame"
+     "look_for": "leather or performance fabric L sectional, 8'4\"-9' (100-108\") x 6'6\"-7' (78-84\"), kiln-dried frame"
     },
     {
      "id": "sofa-return",
@@ -344,9 +344,9 @@
      "d": 38,
      "kind": "seat",
      "code": "GR.1",
-     "size": "return 78\" overall",
+     "size": "return 6'6\" (78\") overall",
      "wishlist_id": "sofa",
-     "note": "Return's back faces the Kitchen and Dining. Keep it 78\" or shorter overall so ~2 ft stays open to the media stand"
+     "note": "Return's back faces the Kitchen and Dining. Keep it 6'6\" (78\") or shorter overall so ~2 ft stays open to the media stand"
     },
     {
      "id": "coffee",
@@ -357,7 +357,7 @@
      "d": 32,
      "kind": "table",
      "code": "GR.2",
-     "size": "30-34\" square or round, 16-18\" tall",
+     "size": "2'6\"-2'10\" (30-34\") square or round, 16-18\" tall",
      "wishlist_id": "coffee-table",
      "thrift_budget_usd": 80,
      "look_for": "wood + black steel, or a leather ottoman with a tray",
@@ -372,11 +372,11 @@
      "d": 60,
      "kind": "storage",
      "code": "GR.3",
-     "size": "60\" W x 16\" D, 20-24\" tall",
+     "size": "5' (60\") W x 16\" D, 20-24\" tall",
      "wishlist_id": "coffee-tv",
      "thrift_budget_usd": 100,
      "look_for": "steel + wood media console with open shelves or a couple of doors",
-     "note": "Centered under the image, facing the sectional. Keep the top under 30\" so the soundbar doesn't block the picture (image bottom ~35\" up)"
+     "note": "Centered under the image, facing the sectional. Keep the top under 2'6\" (30\") so the soundbar doesn't block the picture (image bottom ~2'11\" (35\") up)"
     },
     {
      "id": "rug",
@@ -412,9 +412,9 @@
      "d": 12,
      "kind": "av",
      "code": "GR.6",
-     "size": "lens ~90\" up, ~11'1\" to the wall",
+     "size": "lens ~7'6\" (90\") up, ~11'1\" to the wall",
      "wishlist_id": "projector-mount",
-     "note": "Throw 133\" for an 87\" wide image = throw ratio ~1.5. Pick a projector with a zoom range covering 1.4-1.6. Lens sits ~13\" above Rich's standing head",
+     "note": "Throw 11'1\" (133\") for an 7'3\" (87\") wide image = throw ratio ~1.5. Pick a projector with a zoom range covering 1.4-1.6. Lens sits ~13\" above Rich's standing head",
      "dashed": true
     },
     {
@@ -439,7 +439,7 @@
      "d": 34,
      "kind": "storage",
      "code": "GR.8",
-     "size": "34\" W x 15\" D",
+     "size": "2'10\" (34\") W x 15\" D",
      "note": "One of Rich's bookshelves, or a steel-frame shelf"
     },
     {
@@ -451,7 +451,7 @@
      "d": 3,
      "kind": "decor",
      "code": "GR.9",
-     "size": "front window ~110\" W + 2 side windows",
+     "size": "front window ~9'2\" (110\") W + 2 side windows",
      "note": "Front and both side windows, for daytime movies"
     },
     {
@@ -475,7 +475,7 @@
      "d": 10,
      "kind": "table",
      "code": "GR.11",
-     "size": "44-54\" W x 10\" D, ~30\" tall",
+     "size": "3'8\"-4'6\" (44-54\") W x 10\" D, ~2'6\" (30\") tall",
      "wishlist_id": "sofa-console",
      "thrift_budget_usd": 70,
      "look_for": "narrow steel + wood sofa table, as tall as the sectional's back; two small lamps on it",
@@ -503,9 +503,9 @@
      "d": 87,
      "kind": "av",
      "code": "GR.6",
-     "size": "87\" W x 49\" H image",
+     "size": "7'3\" (87\") W x 4'1\" (49\") H image",
      "wishlist_id": "projector",
-     "note": "Projected straight onto the wall between the side windows; top edge about 84\" up, bottom about 35\". Optional: a slim fixed-frame screen"
+     "note": "Projected straight onto the wall between the side windows; top edge about 7' (84\") up, bottom about 2'11\" (35\"). Optional: a slim fixed-frame screen"
     }
    ],
    "notes": [
@@ -515,6 +515,60 @@
     "Rental: a ceiling mount is 2-4 screw holes into a joist plus a cord cover to an outlet. Get the landlord's OK in writing and spackle at move-out. No-holes options: a floor-to-ceiling tension-pole mount behind the sofa, or an ultra-short-throw projector on the media stand.",
     "Evening lighting: warm 2700K lamps only in the Great Room (floor lamp + console lamps), Kitchen ceiling lights off. The change in light makes the two areas feel separate.",
     "Daytime light from the front windows rakes across this wall; use blackout or light-filtering curtains on tension rods for movies."
+   ],
+   "dim_lines": [
+    {
+     "x1": 114,
+     "y1": 36,
+     "x2": 114,
+     "y2": 140,
+     "on": "sofa",
+     "t": 0.3
+    },
+    {
+     "x1": 110,
+     "y1": 128,
+     "x2": 188,
+     "y2": 128,
+     "on": "sofa-return",
+     "t": 0.3
+    },
+    {
+     "x1": 164,
+     "y1": 57,
+     "x2": 196,
+     "y2": 57,
+     "on": "coffee"
+    },
+    {
+     "x1": 215,
+     "y1": 57,
+     "x2": 215,
+     "y2": 117,
+     "on": "soundbar-table",
+     "t": 0.22
+    },
+    {
+     "x1": 188,
+     "y1": 110,
+     "x2": 212,
+     "y2": 110,
+     "clear": true
+    },
+    {
+     "x1": 168,
+     "y1": 151,
+     "x2": 168,
+     "y2": 172,
+     "clear": true
+    },
+    {
+     "x1": 148,
+     "y1": 70,
+     "x2": 164,
+     "y2": 70,
+     "clear": true
+    }
    ],
    "extras": [
     {
@@ -541,7 +595,7 @@
     {
      "id": "folding-screen",
      "name": "Folding screen",
-     "summary": "3-panel screen, about 54\" W x 70\" H, angled between the front door and the sofa end. Cheapest and fully movable."
+     "summary": "3-panel screen, about 4'6\" (54\") W x 5'10\" (70\") H, angled between the front door and the sofa end. Cheapest and fully movable."
     }
    ]
   },
@@ -581,6 +635,15 @@
      "guess": true
     }
    ],
+   "dim_lines": [
+    {
+     "x1": 45,
+     "y1": 44,
+     "x2": 45,
+     "y2": 110,
+     "on": "table"
+    }
+   ],
    "items": [
     {
      "id": "rug",
@@ -605,7 +668,7 @@
      "w": 38,
      "d": 66,
      "kind": "table",
-     "size": "66-72\" x 36-40\" max",
+     "size": "5'6\"-6' (66-72\") x 3'-3'4\" (36-40\") max",
      "wishlist_id": "dining",
      "thrift_budget_usd": 200,
      "look_for": "solid or reclaimed wood top, steel or trestle base",
@@ -619,7 +682,7 @@
      "w": 14,
      "d": 54,
      "kind": "seat",
-     "size": "54\" x 14\"",
+     "size": "4'6\" (54\") x 14\"",
      "wishlist_id": "dining",
      "note": "Tucks under; kids love it",
      "code": "DI.3"
@@ -671,7 +734,7 @@
     }
    ],
    "notes": [
-    "Largest table with 36\" clearance all round: 72\" x 38\"."
+    "Largest table with 3' (36\") clearance all round: 6' (72\") x 3'2\" (38\")."
    ]
   },
   {
@@ -740,7 +803,7 @@
      "w": 36,
      "d": 72,
      "kind": "fixed",
-     "size": "~36\" x 72\""
+     "size": "~3' (36\") x 6' (72\")"
     },
     {
      "id": "stool1",
@@ -798,7 +861,7 @@
    ],
    "notes": [
     "Stools sit on the dining side of the island, as in the builder plan.",
-    "Measure island height first: 36\" counter = 24-26\" seat."
+    "Measure island height first: 3' (36\") counter = 24-26\" seat."
    ]
   },
   {
@@ -867,7 +930,7 @@
      "w": 84,
      "d": 64,
      "kind": "bed",
-     "size": "~64\" x 84\" with frame",
+     "size": "~5'4\" (64\") x 7' (84\") with frame",
      "note": "Size guessed: Rich is bringing his own bed. Headboard on the side wall, as the plan shows",
      "code": "PS.2"
     },
@@ -904,7 +967,7 @@
      "w": 18,
      "d": 60,
      "kind": "storage",
-     "size": "60\" W x 18\" D",
+     "size": "5' (60\") W x 18\" D",
      "wishlist_id": "primary-dresser",
      "thrift_budget_usd": 200,
      "look_for": "dark wood 6-drawer with black pulls, dovetailed",
@@ -918,13 +981,13 @@
      "w": 32,
      "d": 32,
      "kind": "seat",
-     "size": "32\" x 32\"",
+     "size": "2'8\" (32\") x 2'8\" (32\")",
      "code": "PS.6"
     }
    ],
    "notes": [
     "Swing-arm plug-in sconces over the nightstands save floor space and need no wiring.",
-    "64\" between the bed foot and the dresser."
+    "5'4\" (64\") between the bed foot and the dresser."
    ]
   },
   {
@@ -986,11 +1049,11 @@
      "w": 82,
      "d": 60,
      "kind": "bed",
-     "size": "~82\" x 60\" footprint",
+     "size": "~6'10\" (82\") x 5' (60\") footprint",
      "wishlist_id": "bunk-bed",
      "thrift_budget_usd": 300,
      "look_for": "steel or solid hardwood, 400+ lb top rating, low-profile (top deck under 60\")",
-     "note": "Ladder on the open end. With an 8 ft ceiling, a 60\" deck + 6\" mattress leaves 30\" headroom. Measure first.",
+     "note": "Ladder on the open end. With an 8 ft ceiling, a 5' (60\") deck + 6\" mattress leaves 2'6\" (30\") headroom. Measure first.",
      "code": "B2.1"
     },
     {
@@ -1001,7 +1064,7 @@
      "w": 36,
      "d": 18,
      "kind": "storage",
-     "size": "36\" W x 18\" D",
+     "size": "3' (36\") W x 18\" D",
      "wishlist_id": "kids-dresser",
      "thrift_budget_usd": 120,
      "look_for": "solid wood 6-drawer or metal locker, anti-tip strap",
@@ -1015,7 +1078,7 @@
      "w": 15,
      "d": 30,
      "kind": "storage",
-     "size": "30\" x 15\"",
+     "size": "2'6\" (30\") x 15\"",
      "wishlist_id": "toy-storage",
      "thrift_budget_usd": 50,
      "code": "B2.3"
@@ -1084,7 +1147,7 @@
      "w": 41,
      "d": 80,
      "kind": "bed",
-     "size": "41\" x 80\"",
+     "size": "3'5\" (41\") x 6'8\" (80\")",
      "wishlist_id": "guest-bed",
      "thrift_budget_usd": 150,
      "look_for": "iron or steel daybed with trundle",
@@ -1109,7 +1172,7 @@
      "w": 40,
      "d": 20,
      "kind": "table",
-     "size": "40\" W x 20\" D",
+     "size": "3'4\" (40\") W x 20\" D",
      "wishlist_id": "kids-desk",
      "thrift_budget_usd": 60,
      "look_for": "steel hairpin or pipe legs, wood top",
@@ -1134,7 +1197,7 @@
      "w": 32,
      "d": 12,
      "kind": "storage",
-     "size": "32\" W x 12\" D",
+     "size": "2'8\" (32\") W x 12\" D",
      "note": "Anchor to a stud",
      "code": "B3.5"
     },
@@ -1146,7 +1209,7 @@
      "w": 30,
      "d": 15,
      "kind": "storage",
-     "size": "30\" x 15\"",
+     "size": "2'6\" (30\") x 15\"",
      "wishlist_id": "toy-storage",
      "code": "B3.6"
     },
@@ -1164,7 +1227,7 @@
     }
    ],
    "notes": [
-    "Closet is on the left wall; keep 30\" in front of it.",
+    "Closet is on the left wall; keep 2'6\" (30\") in front of it.",
     "Toys live here so Bedroom #2 stays calm at bedtime."
    ]
   },
@@ -1234,10 +1297,10 @@
      "w": 49,
      "d": 48,
      "kind": "gear",
-     "size": "~49\" x 48\", 72-90\" tall",
+     "size": "~4'1\" (49\") x 4' (48\"), 6'-7'6\" (72-90\") tall",
      "wishlist_id": "gym-rack",
      "thrift_budget_usd": 300,
-     "note": "The 86\" bar overhangs the rack sides. Check ceiling height and joists first",
+     "note": "The 7'2\" (86\") bar overhangs the rack sides. Check ceiling height and joists first",
      "code": "BA.2"
     },
     {
@@ -1248,7 +1311,7 @@
      "w": 24,
      "d": 50,
      "kind": "gear",
-     "size": "~24\" x 50\"",
+     "size": "~24\" x 4'2\" (50\")",
      "code": "BA.3"
     },
     {
@@ -1306,7 +1369,7 @@
      "w": 18,
      "d": 48,
      "kind": "storage",
-     "size": "48\" W x 18\" D",
+     "size": "4' (48\") W x 18\" D",
      "note": "Storage, totes",
      "code": "BA.8"
     },
@@ -1330,7 +1393,7 @@
      "w": 60,
      "d": 30,
      "kind": "table",
-     "size": "60\" x 30\"",
+     "size": "5' (60\") x 2'6\" (30\")",
      "wishlist_id": "office",
      "thrift_budget_usd": 250,
      "look_for": "solid wood or steel-frame desk; Steelcase / Herman Miller chair",
@@ -1356,7 +1419,7 @@
      "w": 16,
      "d": 32,
      "kind": "storage",
-     "size": "32\" W x 12\" D",
+     "size": "2'8\" (32\") W x 12\" D",
      "code": "BA.12"
     },
     {
@@ -1367,7 +1430,7 @@
      "w": 16,
      "d": 32,
      "kind": "storage",
-     "size": "32\" W x 12\" D",
+     "size": "2'8\" (32\") W x 12\" D",
      "code": "BA.13"
     },
     {
@@ -1479,7 +1542,7 @@
      "w": 74,
      "d": 190,
      "kind": "fixed",
-     "size": "~74\" x 190\""
+     "size": "~6'2\" (74\") x 15'10\" (190\")"
     },
     {
      "id": "shelves",
@@ -1489,7 +1552,7 @@
      "w": 96,
      "d": 18,
      "kind": "storage",
-     "size": "2 x 48\" units",
+     "size": "2 x 4' (48\") units",
      "code": "GA.1"
     },
     {
@@ -1539,19 +1602,19 @@
     "name": "Hooks, 5-year-old",
     "x": 6,
     "y": 42,
-    "note": "42\" high, reachable"
+    "note": "3'6\" (42\") high, reachable"
    },
    {
     "name": "Hooks, 8-year-old",
     "x": 30,
     "y": 48,
-    "note": "48\" high"
+    "note": "4' (48\") high"
    },
    {
     "name": "Rich's key hook",
     "x": 44,
     "y": 66,
-    "note": "66\" high, out of reach"
+    "note": "5'6\" (66\") high, out of reach"
    },
    {
     "name": "Shelf with 2 labeled bins",
@@ -1566,13 +1629,13 @@
     "y": 0,
     "w": 10,
     "h": 2,
-    "note": "30\" x 15\" tray, side view"
+    "note": "2'6\" (30\") x 15\" tray, side view"
    }
   ],
   "wishlist_id": "cubbies",
   "thrift_budget_usd": 120,
-  "look_for": "steel-frame hall tree or locker bench 42-48\" wide, wood seat",
-  "location_note": "Recommended: Laundry (9'0\" x 5'1\"), on the long outside wall past the stacked washer/dryer. 48\" W x 16\" D bench leaves a ~45\" aisle. Garage wall beside the house door gets boots, sleds and outdoor gear only (unheated in winter). Measure before buying: plan dimensions are approximate.",
+  "look_for": "steel-frame hall tree or locker bench 3'6\"-4' (42-48\") wide, wood seat",
+  "location_note": "Recommended: Laundry (9'0\" x 5'1\"), on the long outside wall past the stacked washer/dryer. 4' (48\") W x 16\" D bench leaves a ~3'9\" (45\") aisle. Garage wall beside the house door gets boots, sleds and outdoor gear only (unheated in winter). Measure before buying: plan dimensions are approximate.",
   "location": "laundry",
   "code": "LA.1"
  }

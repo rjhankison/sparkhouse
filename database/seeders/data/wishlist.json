@@ -58,7 +58,7 @@
         "military"
       ],
       "min_weight_lbs": 250,
-      "notes": "Top bunk must be rated for an adult. Alerts show any weight limit found in the listing; if none is stated, look up the model and ask the seller. Full-over-full (about 57\" x 80\") fits the 10x11 room. Plan on new mattresses rather than used.",
+      "notes": "Top bunk must be rated for an adult. Alerts show any weight limit found in the listing; if none is stated, look up the model and ask the seller. Full-over-full (about 4'9\" (57\") x 6'8\" (80\")) fits the 10x11 room. Plan on new mattresses rather than used.",
       "max_length_in": 84,
       "max_width_in": null,
       "room_name": "Bedroom #2",
@@ -195,7 +195,7 @@
         "safety",
         "j-hooks"
       ],
-      "notes": "Guess: you already have weights and a bench, so a rack is the usual next piece. Check basement ceiling height (racks run 72\" to 90\").",
+      "notes": "Guess: you already have weights and a bench, so a rack is the usual next piece. Check basement ceiling height (racks run 6' (72\") to 7'6\" (90\")).",
       "room_name": "Basement",
       "craigslist_categories": [
         "fua",
@@ -327,7 +327,7 @@
         "washable",
         "like new"
       ],
-      "notes": "Main run 100-108 in, return 78 in max (no more than 84 in), 36-40 in deep. The return's back faces the Kitchen. Smoke- and pet-free listings get a boost.",
+      "notes": "Main run 8'4\"-9' (100-108\"), return 6'6\" (78\") max (no more than 7' (84\")), 3'-3'4\" (36-40\") deep. The return's back faces the Kitchen. Smoke- and pet-free listings get a boost.",
       "max_length_in": 108,
       "max_width_in": 95,
       "room_name": "Great Room"
@@ -455,7 +455,7 @@
         "shelf",
         "solid wood"
       ],
-      "notes": "Holds the soundbar and consoles under the projection wall: about 60 in wide, 16 in deep, 20-24 in tall. Slim steel and wood with an open shelf.",
+      "notes": "Holds the soundbar and consoles under the projection wall: about 5' (60\") wide, 16 in deep, 20-24 in tall. Slim steel and wood with an open shelf.",
       "max_length_in": 64,
       "max_width_in": 18,
       "room_name": "Great Room"
@@ -749,7 +749,7 @@
         "input lag",
         "hdmi 2.0"
       ],
-      "notes": "Aim for native 1080p and 2,500+ lumens so it works with some room light. Ask the seller for lamp hours (bulb life). Throw ratio range must cover about 1.5 (about 11 ft to an 87 in wide image). Zoom from 1.4 to 1.6 is ideal. Ceiling mode / image flip is required. For the Switch and consoles: a game mode with input lag under 20 ms and HDMI 2.0 or newer.",
+      "notes": "Aim for native 1080p and 2,500+ lumens so it works with some room light. Ask the seller for lamp hours (bulb life). Throw ratio range must cover about 1.5 (about 11 ft to an 7'3\" (87\") wide image). Zoom from 1.4 to 1.6 is ideal. Ceiling mode / image flip is required. For the Switch and consoles: a game mode with input lag under 20 ms and HDMI 2.0 or newer.",
       "room_name": "Great Room",
       "craigslist_categories": [
         "ela",
@@ -927,7 +927,7 @@
         "square",
         "round"
       ],
-      "notes": "30-34 in square or round, 16-18 in tall. Wood and black steel, or a leather ottoman.",
+      "notes": "2'6\"-2'10\" (30-34\") square or round, 16-18 in tall. Wood and black steel, or a leather ottoman.",
       "max_length_in": 36,
       "max_width_in": 36,
       "room_name": "Great Room"
@@ -967,7 +967,7 @@
         "wood",
         "industrial"
       ],
-      "notes": "Separates the Great Room from the Kitchen: 44-54 in wide, about 10 in deep, about 30 in tall. Narrow steel and wood.",
+      "notes": "Separates the Great Room from the Kitchen: 3'8\"-4'6\" (44-54\") wide, about 10 in deep, about 2'6\" (30\") tall. Narrow steel and wood.",
       "max_length_in": 56,
       "max_width_in": 14,
       "room_name": "Great Room"

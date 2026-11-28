@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\WishlistItem;
+use App\Support\Dim;
 
 /**
  * Rich is 6'5". Seats, desks and the top bunk need to work for a tall body:
@@ -43,16 +44,16 @@ class TallFit
         $long = $size['w'];
         $deep = $size['d'];
         if ($long && $long < 78) {
-            return $this->r('warn', "{$long}\" long: too short to stretch out at 6'5\". Aim for 84\"+.");
+            return $this->r('warn', Dim::ft($long)." long: too short to stretch out at 6'5\". Aim for 7' (84\") or longer.");
         }
         if ($deep && $deep < 34) {
-            return $this->r('warn', "{$deep}\" deep: likely a shallow seat. 38\"+ deep fits long legs.");
+            return $this->r('warn', Dim::ft($deep)." deep: likely a shallow seat. 3'2\" (38\") or deeper fits long legs.");
         }
         $good = $has('deep seat(?:ed|s)?|extra deep|oversized|extra long|chaise|sectional|high back|tall back|pillow back|sleeper');
         if (($long && $long >= 84) || ($deep && $deep >= 38) || $good) {
             $bits = array_filter([
-                $long && $long >= 84 ? "{$long}\" long" : null,
-                $deep && $deep >= 38 ? "{$deep}\" deep" : null,
+                $long && $long >= 84 ? Dim::ft($long).' long' : null,
+                $deep && $deep >= 38 ? Dim::ft($deep).' deep' : null,
                 $good ? 'deep or oversized seating' : null,
             ]);
 
@@ -91,7 +92,7 @@ class TallFit
             return $this->r('warn', 'Likely small for 6\'5". Look for a high back and adjustable height.');
         }
         if ($size['h'] && $size['h'] >= 18 && $size['h'] < 29) {
-            return $this->r('warn', "{$size['h']}\" tall desk is low for 6'5\". About 30\" or adjustable works better.");
+            return $this->r('warn', Dim::ft($size['h'])." tall desk is low for 6'5\". About 2'6\" (30\") or adjustable works better.");
         }
 
         return $this->r('unknown', 'Check for a high back and adjustable seat, or a 30" or adjustable desk.');
@@ -107,8 +108,8 @@ class TallFit
         $headroom = self::UPSTAIRS_CEILING_IN - ($h - 6);
 
         return $headroom >= 32
-            ? $this->r('good', "About {$headroom}\" of headroom on the top bunk under an 8' ceiling.")
-            : $this->r('warn', "Only about {$headroom}\" of headroom on top under an 8' ceiling. Tight for climbing up at 6'5\".");
+            ? $this->r('good', 'About '.Dim::ft($headroom)." of headroom on the top bunk under an 8' ceiling.")
+            : $this->r('warn', 'Only about '.Dim::ft($headroom)." of headroom on top under an 8' ceiling. Tight for climbing up at 6'5\".");
     }
 
     private function r(string $status, ?string $note = null): array

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Listing;
 use App\Models\WishlistExample;
 use App\Models\WishlistItem;
+use App\Support\Dim;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Throwable;
@@ -161,7 +162,7 @@ class Examples
         $why = $shared->isNotEmpty() ? ['like your example: '.$shared->take(3)->implode(', ')] : [];
         if ($long && ($ref = $examples->pluck('width_in')->filter()->first()) && abs($long - $ref) <= max(4, $ref * 0.15)) {
             $s++;
-            $why[] = "about the size of your example ({$ref}\")";
+            $why[] = 'about the size of your example, '.Dim::ft($ref);
         }
 
         return [$s, $why];
