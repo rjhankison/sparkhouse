@@ -334,28 +334,28 @@
     },
     {
      "id": "screen",
-     "name": "Projector screen, 87-100\"",
+     "name": "Projection area on the wall, 100\" (16:9)",
      "x": 228,
-     "y": 42,
+     "y": 43,
      "w": 5,
      "d": 87,
      "kind": "av",
-     "size": "87\" W image",
+     "size": "87\" W x 49\" H image",
      "wishlist_id": "projector",
-     "note": "Between the side windows, on the wall the plan marks for an optional fireplace"
+     "note": "Projected straight onto the wall between the side windows; top edge about 84\" up, bottom about 35\". Optional: a slim fixed-frame screen"
     },
     {
      "id": "console",
-     "name": "Industrial media console",
+     "name": "Low media console",
      "x": 212,
      "y": 52,
      "w": 16,
      "d": 66,
      "kind": "storage",
-     "size": "66\" W x 16\" D",
+     "size": "66\" W x 16\" D, under 24\" tall",
      "wishlist_id": "coffee-tv",
      "thrift_budget_usd": 100,
-     "look_for": "steel frame + wood shelves, open"
+     "look_for": "steel frame + wood shelves, open; stays below the image"
     },
     {
      "id": "spk-l",
@@ -419,18 +419,17 @@
      "note": "Gives the sofa a solid back toward the front door while light still passes. Keep heavy things low; kids don't climb it"
     },
     {
-     "id": "proj-stand",
-     "name": "Projector floor stand",
-     "x": 72,
-     "y": 77,
-     "w": 18,
-     "d": 18,
+     "id": "proj-mount",
+     "name": "Ceiling projector (mount over the divider)",
+     "x": 94,
+     "y": 80,
+     "w": 12,
+     "d": 12,
      "kind": "av",
-     "size": "18\" base, lens at 66-72\"",
-     "wishlist_id": "projector-stand",
-     "thrift_budget_usd": 50,
-     "note": "Lens must sit above a seated 6'5\" head (about 56\" off the floor) or you'll cast a shadow. Throw is about 12 ft",
-     "shape": "circle"
+     "size": "lens ~90\" up, ~11'1\" to the wall",
+     "wishlist_id": "projector-mount",
+     "note": "Throw 133\" for an 87\" wide image = throw ratio ~1.5. Pick a projector with a zoom range covering 1.4-1.6. Lens sits ~13\" above Rich's standing head",
+     "dashed": true
     },
     {
      "id": "plant",
@@ -490,9 +489,11 @@
     }
    ],
    "notes": [
-    "Sofa faces the screen on the side wall. An open shelf divider behind it gives the sofa a solid back, so the front door is no longer directly behind your head.",
-    "Walking path from the front door to the stairs and kitchen stays about 6 ft wide, left of the divider.",
-    "Alternatives: flip the sofa to face a tripod screen at the front windows (command position, door in view) or use a 3-panel folding screen between the door and the sofa."
+    "Project onto the side wall (the one the plan marks for an optional fireplace): it is the only large blank wall. The front wall is mostly window, the left has the front door, closet and stairs, and the back is open to Dining and Kitchen.",
+    "Center the sofa on the image, about 9-10 ft from the wall (seat front ~7 ft, eyes ~9 ft): right for a 100\" image.",
+    "The divider stays on the front-door side behind the sofa, not toward the Kitchen: that is where your back was exposed, and the Kitchen side stays open for watching the kids.",
+    "Rental: a ceiling mount is 2-4 screw holes into a joist plus a cord cover to an outlet. Get the landlord's OK in writing and spackle at move-out. No-holes options: a floor-to-ceiling tension-pole mount behind the sofa, or an ultra-short-throw projector on the media console.",
+    "Daytime light from the front windows rakes across this wall; use blackout or light-filtering curtains on tension rods for movies."
    ],
    "alternatives": [
     {

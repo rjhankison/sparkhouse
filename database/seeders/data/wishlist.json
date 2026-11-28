@@ -741,7 +741,7 @@
         "home theater",
         "screen"
       ],
-      "notes": "Aim for native 1080p and 2,500+ lumens so it works with some room light. Ask the seller for lamp hours (bulb life).",
+      "notes": "Aim for native 1080p and 2,500+ lumens so it works with some room light. Ask the seller for lamp hours (bulb life). Throw ratio range must cover about 1.5 (about 11 ft to an 87 in wide image). Zoom from 1.4 to 1.6 is ideal. Ceiling mode / image flip is required.",
       "room_name": "Great Room",
       "craigslist_categories": [
         "ela",
@@ -870,27 +870,28 @@
       "room_name": "Great Room"
     },
     {
-      "id": "projector-stand",
-      "name": "Projector floor stand",
+      "id": "projector-mount",
+      "name": "Projector ceiling mount or tension-pole mount",
       "room": "Great Room",
       "source": "rich",
       "priority": 3,
-      "max_price": 50,
+      "max_price": 60,
       "queries": [
-        "projector stand",
-        "projector tripod",
-        "tripod stand"
+        "projector ceiling mount",
+        "projector mount",
+        "projector pole"
       ],
       "must_any": [
         "projector",
-        "tripod"
+        "mount"
       ],
       "boost": [
-        "adjustable",
-        "70",
-        "floor"
+        "ceiling",
+        "universal",
+        "pole",
+        "tension"
       ],
-      "notes": "Lens has to reach 66-72 in to clear Rich's seated head.",
+      "notes": "Ceiling mount needs landlord OK (2-4 screw holes into a joist). A floor-to-ceiling tension pole needs no holes.",
       "room_name": "Great Room"
     }
   ]
