@@ -110,6 +110,19 @@ class ListingScoringTest extends TestCase
         $this->assertStringContainsString('watch out', implode(' ', $r['reasons']));
     }
 
+    public function test_style_fit_counts(): void
+    {
+        $s = new ListingScorer;
+        $base = ['title' => 'Dresser', 'price' => 80, 'location' => 'Madison'];
+        $fit = $s->score($base + ['body' => 'Walnut dresser with matte black metal pulls'], $this->item('kids-dresser'));
+        $plain = $s->score($base + ['body' => 'Six drawer dresser'], $this->item('kids-dresser'));
+        $clash = $s->score($base + ['body' => 'Shabby chic pastel pink dresser'], $this->item('kids-dresser'));
+        $this->assertGreaterThan($plain['score'], $fit['score']);
+        $this->assertLessThan($plain['score'], $clash['score']);
+        $this->assertStringContainsString('fits the style', implode(' ', $fit['reasons']));
+        $this->assertStringContainsString('style clash', implode(' ', $clash['reasons']));
+    }
+
     public function test_dimension_and_weight_parsing(): void
     {
         $this->assertSame([84, 36, 30], ListingScorer::dimensions('Measures 84"W x 36"D x 30"H'));

@@ -54,8 +54,8 @@ class PanelPagesTest extends TestCase
         $this->assertContains('style/great-room.png', $great->style_images);
         $this->get(RoomResource::getUrl('view', ['record' => $great]))->assertOk()
             ->assertSee('storage/style/great-room.png', false)
-            ->assertSee('Warm Midwest Modern')
-            ->assertSee('Sofa, 3-seat');
+            ->assertSee('Warm Industrial')
+            ->assertSee('What to look for');
         $this->get(MoveTaskResource::getUrl())->assertOk()->assertSee('Lay basement flooring');
         $this->get(GroceryItemResource::getUrl())->assertOk()->assertSee('Frozen pizza');
     }
@@ -96,6 +96,26 @@ class PanelPagesTest extends TestCase
 
         // Second run doesn't download again.
         $this->artisan('sparkhouse:fetch-house-photos')->expectsOutputToContain('Downloaded 0')->assertSuccessful();
+    }
+
+    public function test_style_page_shows_the_look_and_can_be_confirmed(): void
+    {
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $this->get(\App\Filament\Pages\Style::getUrl())->assertOk()
+            ->assertSee('Palette')->assertSee('matte black')->assertSee('pinterest.com/pin/497858933811848824', false);
+        \Livewire\Livewire::test(\App\Filament\Pages\Style::class)->callAction('confirm');
+        $this->assertTrue(\App\Filament\Pages\Style::confirmedCurrent());
+        \Livewire\Livewire::test(\App\Filament\Pages\Style::class)->callAction('suggest', data: ['note' => 'More black metal']);
+        $this->assertSame('More black metal', \App\Models\Setting::get('style_feedback')[0]['note']);
+    }
+
+    public function test_one_click_decline(): void
+    {
+        $listing = Listing::first();
+        \Livewire\Livewire::test(\App\Filament\Resources\Listings\Pages\ListListings::class)
+            ->callAction(\Filament\Actions\Testing\TestAction::make('decline')->table($listing))
+            ->assertHasNoErrors();
+        $this->assertSame('dismissed', $listing->fresh()->status);
     }
 
     public function test_marking_bought_stops_the_search(): void

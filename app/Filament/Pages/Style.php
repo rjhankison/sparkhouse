@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Models\Setting;
+use App\Services\DesignImporter;
+use App\Services\ListingScorer;
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Forms\Components\Textarea;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Support\Icons\Heroicon;
+
+/** The agreed look for the house, read from the design book, with a confirm step. */
+class Style extends Page
+{
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSwatch;
+
+    protected static ?int $navigationSort = 1;
+
+    protected static ?string $navigationLabel = 'Style';
+
+    protected string $view = 'filament.pages.style';
+
+    /** Rich's reference for the direction. */
+    public const REFERENCES = [
+        ['label' => "Rich's Pinterest pick", 'url' => 'https://www.pinterest.com/pin/497858933811848824/'],
+    ];
+
+    public static function getNavigationBadge(): ?string
+    {
+        return self::confirmedCurrent() ? null : 'Confirm';
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
+
+    public function getTitle(): string
+    {
+        return DesignImporter::design()['style']['name'] ?? 'Style';
+    }
+
+    public static function confirmedCurrent(): bool
+    {
+        $c = Setting::get('style_confirmation');
+        $d = DesignImporter::design();
+
+        return $c && $d && ($c['version'] ?? null) === ($d['version'] ?? null) && ($c['updated'] ?? null) === ($d['updated'] ?? null);
+    }
+
+    protected function getViewData(): array
+    {
+        $d = DesignImporter::design() ?? [];
+        $style = $d['style'] ?? [];
+
+        return [
+            'design' => $d,
+            'style' => $style,
+            'palette' => $d['palette'] ?? [],
+            'materials' => $d['materials'] ?? [],
+            'lighting' => $d['lighting'] ?? null,
+            'fit' => ListingScorer::styleWords(),
+            'references' => collect(self::REFERENCES)
+                ->merge(collect($style['inspiration'] ?? [])->map(fn ($u) => ['label' => str_contains($u, '/pin/') ? 'Pinterest pin' : 'Pinterest board: '.str(rtrim($u, '/'))->afterLast('/')->replace('-', ' '), 'url' => $u]))
+                ->unique('url')->values()->all(),
+            'finishes' => collect($d['house_finishes'] ?? [])->reject(fn ($v, $k) => str_starts_with($k, '_'))->all(),
+            'rules' => $d['rental_rules'] ?? [],
+            'confirmation' => Setting::get('style_confirmation'),
+            'confirmedCurrent' => self::confirmedCurrent(),
+            'feedback' => array_reverse(Setting::get('style_feedback', [])),
+        ];
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('suggest')
+                ->label('Suggest a change')
+                ->icon('heroicon-m-chat-bubble-left-ellipsis')
+                ->color('gray')
+                ->schema([Textarea::make('note')->label('What should change?')->rows(4)->required()])
+                ->action(function (array $data) {
+                    $all = Setting::get('style_feedback', []);
+                    $all[] = ['note' => $data['note'], 'at' => now()->toIso8601String(), 'version' => DesignImporter::design()['version'] ?? null];
+                    Setting::put('style_feedback', $all);
+                    Notification::make()->title('Noted. Claude will pick this up on the next design update.')->success()->send();
+                }),
+            Action::make('confirm')
+                ->label(fn () => self::confirmedCurrent() ? 'Confirmed' : 'This is the look')
+                ->icon('heroicon-m-check')
+                ->disabled(fn () => self::confirmedCurrent() || ! DesignImporter::design())
+                ->action(function () {
+                    $d = DesignImporter::design();
+                    Setting::put('style_confirmation', ['version' => $d['version'] ?? null, 'updated' => $d['updated'] ?? null, 'confirmed_at' => now()->toIso8601String()]);
+                    Notification::make()->title('Style confirmed')->success()->send();
+                }),
+        ];
+    }
+}

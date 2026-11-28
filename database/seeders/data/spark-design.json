@@ -1,112 +1,133 @@
 {
- "_readme": "Design direction and to-scale room layouts for 2741 Spark St. Units: inches. Room origin is the top-left corner of the plan as drawn; x runs along width_in, y along depth_in. 'guess' marks anything Claude assumed. Door, window and closet positions are assumed until Rich confirms them against the floor plan.",
- "version": 1,
+ "_readme": "Design direction and to-scale room layouts for 2741 Spark St. Units: inches. Room origin is the top-left corner of the plan as drawn, oriented like the Veridian Gramercy plan page 2 (front of house at the top). x runs along width_in, y along depth_in. Door/window/closet positions are read from the builder plan and are approximate; 'guess' marks what Claude assumed.",
+ "version": 2,
  "updated": "2026-11-28",
- "status": "first pass, style is a guess",
+ "status": "style picked by Rich (warm industrial); layouts follow the builder plan",
+ "house_finishes": {
+  "_source": "Redfin listing photos + Veridian Gramercy plan",
+  "kitchen_cabinets": "espresso / near-black brown shaker",
+  "counters": "white quartz",
+  "backsplash": "white subway tile",
+  "pendants": "brushed nickel domes over island",
+  "floors_main": "warm gray wood-look LVP",
+  "floors_upstairs": "gray-beige carpet",
+  "walls": "light greige",
+  "trim_doors": "white",
+  "bath": "espresso vanities, black and chrome fixtures",
+  "basement": "bare concrete, framed office walls, open joists"
+ },
  "style": {
-  "name": "Warm Midwest Modern",
-  "guess": true,
-  "summary": "Mid-century and Scandinavian bones in honey oak and walnut, softened with wool, canvas and leather. Calm, light-filled main floor; adventurous kids' rooms; a dark, focused studio basement.",
+  "name": "Warm Industrial",
+  "guess": false,
+  "chosen_by": "Rich",
+  "inspiration": [
+   "https://www.pinterest.com/kathardial/warm-industrial-livingroom/",
+   "https://www.pinterest.com/pin/497858933811848824/",
+   "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
+  ],
+  "summary": "Black steel, rustic wood and cognac leather on the house's greige walls, gray floors and espresso cabinets. Soft industrial, not cold: warm wood, wool and Edison-warm light balance the metal. Everything freestanding or removable for a rental.",
   "keywords": [
-   "mid-century modern",
-   "Scandinavian",
-   "warm wood",
-   "tactile textiles",
-   "kid-proof",
-   "rental-friendly"
+   "warm industrial",
+   "black steel",
+   "reclaimed wood",
+   "cognac leather",
+   "Edison light",
+   "renter-friendly",
+   "kid-proof"
   ],
   "alternatives": [
    {
-    "id": "northwoods",
-    "name": "Modern Northwoods",
-    "summary": "Darker woods, plaid wool, leather, cabin warmth. Cozy for Wisconsin winters."
+    "id": "midcentury",
+    "name": "Midcentury",
+    "summary": "Not chosen. Slim walnut pieces, lighter feel."
    },
    {
-    "id": "industrial",
-    "name": "Warm Industrial",
-    "summary": "Black steel, reclaimed wood, concrete tones, Edison-style light. Matches the basement gym."
-   },
-   {
-    "id": "bright-modern",
-    "name": "Bright Modern",
-    "summary": "White and light oak with bold color blocks. Clean, playful, very kid-forward."
+    "id": "moody-cottage",
+    "name": "Moody modern cottage",
+    "summary": "Not chosen. Dark, plaid, layered."
    }
   ]
  },
  "palette": [
   {
-   "token": "snow",
-   "name": "Snow Wall",
-   "hex": "#EFECE4",
-   "role": "walls (rental white), base"
+   "token": "greige",
+   "name": "Greige Wall",
+   "hex": "#CFCAC2",
+   "role": "existing walls: the backdrop for everything"
   },
   {
-   "token": "oak",
-   "name": "Honey Oak",
-   "hex": "#C89B62",
-   "role": "main wood tone: tables, shelves, frames"
+   "token": "driftwood",
+   "name": "Driftwood Floor",
+   "hex": "#9A8F84",
+   "role": "existing gray LVP; rugs sit on this"
   },
   {
-   "token": "walnut",
-   "name": "Walnut",
-   "hex": "#5A3A28",
-   "role": "accent wood: dressers, sideboard, legs"
-  },
-  {
-   "token": "pine",
-   "name": "Pine Green",
-   "hex": "#2F4A3B",
-   "role": "anchor color: sofa, rug, basement"
-  },
-  {
-   "token": "lake",
-   "name": "Lake Monona Blue",
-   "hex": "#3D6884",
-   "role": "secondary color: textiles, kids' room"
-  },
-  {
-   "token": "goldenrod",
-   "name": "Goldenrod",
-   "hex": "#D6A23E",
-   "role": "pop: pillows, lamps, kids' accents"
+   "token": "espresso",
+   "name": "Espresso",
+   "hex": "#2F2723",
+   "role": "existing cabinets; match dark wood pieces to it"
   },
   {
    "token": "iron",
-   "name": "Iron",
-   "hex": "#2A2C2E",
-   "role": "metal: lamp bases, bunk frame, gym"
+   "name": "Blackened Steel",
+   "hex": "#1E1E1F",
+   "role": "metal: frames, legs, bunk, lamps, hardware"
+  },
+  {
+   "token": "barnwood",
+   "name": "Rustic Oak",
+   "hex": "#8C6844",
+   "role": "warm wood: tables, shelves, stool seats"
+  },
+  {
+   "token": "cognac",
+   "name": "Cognac Leather",
+   "hex": "#94552D",
+   "role": "sofa or chair, stools, the warm accent"
+  },
+  {
+   "token": "olive",
+   "name": "Army Olive",
+   "hex": "#5D6043",
+   "role": "textiles and plants: throws, pillows, canvas"
+  },
+  {
+   "token": "ochre",
+   "name": "Ochre",
+   "hex": "#C48A2C",
+   "role": "kid energy: bins, bedding, small pops"
   }
  ],
  "materials": [
   {
-   "name": "Solid oak / walnut",
-   "use": "case goods, tables",
-   "why": "Refinishes and survives kids; holds resale value at lease end"
+   "name": "Rustic or reclaimed oak",
+   "use": "dining table, coffee table, shelves",
+   "why": "Warms up the gray floors and hides kid wear"
   },
   {
-   "name": "Powder-coated steel",
-   "use": "bunk frame, gym, lamp bases",
-   "why": "Strongest path to an adult-rated top bunk"
+   "name": "Blackened / powder-coated steel",
+   "use": "bunk, shelving frames, stool bases, lamp bases",
+   "why": "The industrial backbone, and the strongest route to an adult-rated top bunk"
   },
   {
-   "name": "Wool and wool-blend",
-   "use": "rugs, throws",
-   "why": "Hides dirt, resists flame and stains, quiets rooms"
+   "name": "Wool and jute rugs",
+   "use": "great room, bedrooms",
+   "why": "Softens a hard-surface house and quiets it"
   },
   {
-   "name": "Cotton canvas / performance fabric",
-   "use": "sofa or slipcover, cushions",
-   "why": "Washable with kids"
+   "name": "Canvas and washable twill",
+   "use": "pillows, slipcovers, kids' bedding",
+   "why": "Rugged, washable"
   },
   {
-   "name": "Top-grain leather",
-   "use": "accent chair, stools",
-   "why": "Wipes clean and ages well"
+   "name": "Top-grain cognac leather",
+   "use": "sofa or chair, stools",
+   "why": "Wipes clean and looks better with age"
   },
   {
-   "name": "Cane / rattan",
-   "use": "one or two accents (lamp shade, chair back)",
-   "why": "Lightness against the wood"
+   "name": "Faux brick or shiplap panels",
+   "use": "one accent wall, removable",
+   "why": "Gets the brick look from the pin Rich liked without damaging the rental"
   },
   {
    "name": "Rubber stall mats",
@@ -116,29 +137,102 @@
  ],
  "lighting": {
   "color_temp_k": 2700,
-  "plan": "Three layers per room: overhead (existing), lamps at eye level, low accent (LED strip or smart bulb). Dimmable warm white in the evening."
+  "plan": "Warm 2700K everywhere. Black metal lamps with exposed or Edison-style bulbs, plug-in swing-arm sconces (no hardwiring), LED strip behind the screen. Leave the nickel kitchen pendants; echo them with one nickel or black dome lamp."
+ },
+ "rental_rules": [
+  "No new holes where avoidable: plug-in sconces, Command strips, tension rods",
+  "Removable peel-and-stick or panel accent wall",
+  "Anchor tall furniture and dressers to studs; patch at move-out",
+  "Mats, rugs and tiles only on floors, nothing glued"
+ ],
+ "style_fit": {
+  "_use": "Words sellers use. Positive = fits Warm Industrial; negative = clashes with it.",
+  "positive": [
+   "industrial",
+   "matte black",
+   "black metal",
+   "black steel",
+   "iron",
+   "wrought iron",
+   "steel frame",
+   "metal frame",
+   "pipe",
+   "reclaimed wood",
+   "rustic",
+   "barnwood",
+   "solid oak",
+   "dark wood",
+   "espresso",
+   "walnut",
+   "farmhouse",
+   "trestle",
+   "leather",
+   "cognac",
+   "saddle",
+   "caramel",
+   "distressed leather",
+   "canvas",
+   "jute",
+   "wool",
+   "vintage",
+   "factory",
+   "edison",
+   "cage",
+   "locker",
+   "hairpin",
+   "Tolix",
+   "mission"
+  ],
+  "negative": [
+   "high gloss",
+   "glossy",
+   "lacquer",
+   "pastel",
+   "pink",
+   "mint",
+   "lavender",
+   "shabby chic",
+   "french provincial",
+   "ornate",
+   "gold leaf",
+   "mirrored",
+   "glam",
+   "velvet tufted",
+   "white wicker",
+   "glass top",
+   "chrome and glass",
+   "faux fur",
+   "neon",
+   "cartoon",
+   "navy",
+   "cherry",
+   "honey oak",
+   "oak veneer"
+  ]
  },
  "quality_signals": {
   "_use": "For scoring thrift listings: each match adds confidence the piece is long-lasting.",
   "positive": [
    "solid wood",
+   "reclaimed wood",
    "dovetail drawers",
+   "steel frame",
+   "welded",
+   "cast iron",
    "kiln-dried hardwood frame",
    "8-way hand-tied springs",
    "top-grain leather",
    "metal ball-bearing drawer glides",
    "made in USA",
    "heavy",
-   "Stickley",
-   "Ethan Allen",
-   "Broyhill",
-   "Lane",
-   "Drexel",
-   "Bassett",
-   "Thomasville",
+   "Restoration Hardware",
+   "Pottery Barn",
    "Room & Board",
    "Crate & Barrel",
+   "Arhaus",
    "Article",
+   "Stickley",
+   "Ethan Allen",
    "Herman Miller",
    "Steelcase",
    "Rogue",
@@ -153,7 +247,8 @@
    "smoke",
    "pet hair",
    "bonded leather",
-   "faux leather peeling"
+   "faux leather peeling",
+   "rust through"
   ],
   "rule": "Prefer fewer, better pieces; skip anything that will not survive one more move."
  },
@@ -165,160 +260,177 @@
    "width_in": 233,
    "depth_in": 172,
    "dims": "19'5\" x 14'4\"",
-   "intent": "Comfortable movie-night room that survives kids",
+   "intent": "Movie nights and lounging: leather, steel, a big soft rug",
    "palette": [
-    "oak",
-    "pine",
-    "goldenrod",
-    "snow"
+    "cognac",
+    "iron",
+    "barnwood",
+    "olive"
    ],
    "openings": [
     {
+     "type": "door",
+     "wall": "top",
+     "from": 6,
+     "to": 42,
+     "hinge": "start",
+     "label": "front door"
+    },
+    {
+     "type": "window",
+     "wall": "top",
+     "from": 70,
+     "to": 180
+    },
+    {
+     "type": "window",
+     "wall": "right",
+     "from": 8,
+     "to": 38,
+     "guess": true
+    },
+    {
+     "type": "window",
+     "wall": "right",
+     "from": 134,
+     "to": 164,
+     "guess": true
+    },
+    {
      "type": "opening",
-     "wall": "left",
-     "from": 20,
-     "to": 150,
-     "label": "open to kitchen + dining",
-     "guess": true
+     "wall": "bottom",
+     "from": 44,
+     "to": 233,
+     "label": "open to dining + kitchen"
     },
     {
-     "type": "window",
-     "wall": "bottom",
-     "from": 40,
-     "to": 110,
-     "guess": true
+     "type": "block",
+     "x": 0,
+     "y": 44,
+     "w": 24,
+     "d": 30,
+     "label": "CLOSET"
     },
     {
-     "type": "window",
-     "wall": "bottom",
-     "from": 125,
-     "to": 195,
-     "guess": true
+     "type": "stairs",
+     "x": 0,
+     "y": 112,
+     "w": 40,
+     "d": 60,
+     "label": "STAIRS UP"
     }
    ],
    "items": [
     {
      "id": "rug",
-     "name": "Wool rug 8x10",
-     "x": 56,
-     "y": 38,
-     "w": 120,
-     "d": 96,
+     "name": "Wool or jute rug 8x10",
+     "x": 104,
+     "y": 26,
+     "w": 96,
+     "d": 120,
      "kind": "rug",
      "size": "8' x 10'",
-     "look_for": "flat-weave or low pile wool, pine or rust tones"
+     "look_for": "vintage-wash or flat-weave, rust/olive/charcoal"
     },
     {
      "id": "screen",
-     "name": "110\" projector screen (16:9)",
-     "x": 68,
-     "y": 0,
-     "w": 96,
-     "d": 3,
+     "name": "Projector screen, 87-100\"",
+     "x": 228,
+     "y": 42,
+     "w": 5,
+     "d": 87,
      "kind": "av",
-     "size": "96\" W image",
+     "size": "87\" W image",
      "wishlist_id": "projector",
-     "note": "Tripod or wall-hung; no TV needed"
+     "note": "Between the side windows, on the wall the plan marks for an optional fireplace"
     },
     {
      "id": "console",
-     "name": "Low media console",
-     "x": 83,
-     "y": 4,
-     "w": 66,
-     "d": 16,
+     "name": "Industrial media console",
+     "x": 212,
+     "y": 52,
+     "w": 16,
+     "d": 66,
      "kind": "storage",
      "size": "66\" W x 16\" D",
      "wishlist_id": "coffee-tv",
      "thrift_budget_usd": 100,
-     "look_for": "mid-century credenza, walnut, sliding doors"
+     "look_for": "steel frame + wood shelves, open"
     },
     {
      "id": "spk-l",
-     "name": "Bookshelf speaker on stand",
-     "x": 50,
-     "y": 4,
-     "w": 8,
-     "d": 10,
+     "name": "Speaker",
+     "x": 218,
+     "y": 40,
+     "w": 10,
+     "d": 8,
      "kind": "av",
      "size": "8\" x 10\"",
      "wishlist_id": "speakers"
     },
     {
      "id": "spk-r",
-     "name": "Bookshelf speaker on stand",
-     "x": 175,
-     "y": 4,
-     "w": 8,
-     "d": 10,
+     "name": "Speaker",
+     "x": 218,
+     "y": 124,
+     "w": 10,
+     "d": 8,
      "kind": "av",
      "size": "8\" x 10\"",
      "wishlist_id": "speakers"
     },
     {
-     "id": "sub",
-     "name": "Subwoofer",
-     "x": 200,
-     "y": 4,
-     "w": 14,
-     "d": 14,
-     "kind": "av",
-     "size": "14\" cube",
-     "wishlist_id": "speakers"
-    },
-    {
-     "id": "coffee",
-     "name": "Coffee table",
-     "x": 92,
-     "y": 68,
-     "w": 48,
-     "d": 24,
-     "kind": "table",
-     "size": "48\" x 24\"",
-     "wishlist_id": "coffee-tv",
-     "look_for": "solid wood, rounded corners for kids"
-    },
-    {
      "id": "sofa",
-     "name": "Sofa, 3-seat",
-     "x": 72,
-     "y": 110,
-     "w": 88,
-     "d": 38,
+     "name": "Cognac leather sofa",
+     "x": 110,
+     "y": 42,
+     "w": 38,
+     "d": 88,
      "kind": "seat",
      "size": "84-90\" W x 36-40\" D",
      "wishlist_id": "sofa",
      "thrift_budget_usd": 300,
-     "look_for": "kiln-dried frame, washable cover, pine green or oatmeal"
+     "look_for": "top-grain leather, kiln-dried frame; Pottery Barn, RH, Article"
+    },
+    {
+     "id": "coffee",
+     "name": "Wood + steel coffee table",
+     "x": 162,
+     "y": 62,
+     "w": 24,
+     "d": 48,
+     "kind": "table",
+     "size": "48\" x 24\"",
+     "wishlist_id": "coffee-tv",
+     "look_for": "reclaimed wood top, black steel base"
     },
     {
      "id": "proj-shelf",
      "name": "Console table + projector",
-     "x": 86,
-     "y": 150,
-     "w": 60,
-     "d": 14,
+     "x": 92,
+     "y": 56,
+     "w": 14,
+     "d": 60,
      "kind": "table",
      "size": "60\" x 14\"",
      "wishlist_id": "projector",
-     "note": "Throw about 13 ft to screen: pick a projector with a 1.4-1.7 throw ratio"
+     "note": "About 11 ft throw: a 1.3-1.6 throw-ratio projector fills a 87\"-100\" screen"
     },
     {
      "id": "chair",
-     "name": "Accent chair",
-     "x": 14,
-     "y": 58,
+     "name": "Leather or canvas sling chair",
+     "x": 158,
+     "y": 4,
      "w": 32,
-     "d": 34,
+     "d": 32,
      "kind": "seat",
-     "size": "32\" x 34\"",
-     "look_for": "leather or cane lounge chair"
+     "size": "32\" x 32\""
     },
     {
      "id": "lamp1",
-     "name": "Floor lamp",
-     "x": 166,
-     "y": 132,
+     "name": "Black arc or tripod lamp",
+     "x": 110,
+     "y": 134,
      "w": 16,
      "d": 16,
      "kind": "light",
@@ -327,211 +439,111 @@
      "shape": "circle"
     },
     {
+     "id": "games",
+     "name": "Pipe shelf for games",
+     "x": 0,
+     "y": 76,
+     "w": 15,
+     "d": 34,
+     "kind": "storage",
+     "size": "34\" W x 15\" D",
+     "note": "One of Rich's bookshelves, or a steel-frame shelf"
+    },
+    {
      "id": "basket",
      "name": "Blanket basket",
-     "x": 50,
-     "y": 132,
+     "x": 80,
+     "y": 140,
      "w": 18,
      "d": 18,
      "kind": "decor",
      "size": "18\" dia",
      "shape": "circle"
-    },
-    {
-     "id": "games",
-     "name": "Board-game shelf",
-     "x": 216,
-     "y": 88,
-     "w": 15,
-     "d": 36,
-     "kind": "storage",
-     "size": "36\" W x 15\" D",
-     "note": "One of Rich's bookshelves"
     }
    ],
    "notes": [
-    "Seat front sits about 9 ft from the screen, eye about 10.5 ft: right for a 100-110\" image.",
-    "Keep 18\" between sofa and coffee table so kids can pass."
-   ]
-  },
-  {
-   "id": "kitchen",
-   "name": "Kitchen",
-   "floor": "main",
-   "width_in": 182,
-   "depth_in": 120,
-   "dims": "15'2\" x 10'",
-   "intent": "Easy mornings; kids help themselves",
-   "palette": [
-    "oak",
-    "snow",
-    "goldenrod"
-   ],
-   "openings": [
-    {
-     "type": "opening",
-     "wall": "right",
-     "from": 10,
-     "to": 110,
-     "label": "to dining",
-     "guess": true
-    },
-    {
-     "type": "opening",
-     "wall": "bottom",
-     "from": 10,
-     "to": 120,
-     "label": "to great room",
-     "guess": true
-    }
-   ],
-   "items": [
-    {
-     "id": "counter",
-     "name": "Existing counters",
-     "x": 0,
-     "y": 0,
-     "w": 182,
-     "d": 25,
-     "kind": "fixed",
-     "size": "25\" D",
-     "note": "Layout approximate"
-    },
-    {
-     "id": "island",
-     "name": "Existing island",
-     "x": 55,
-     "y": 67,
-     "w": 72,
-     "d": 36,
-     "kind": "fixed",
-     "size": "~72\" x 36\""
-    },
-    {
-     "id": "stool1",
-     "name": "Counter stool",
-     "x": 60,
-     "y": 100,
-     "w": 17,
-     "d": 17,
-     "kind": "seat",
-     "size": "24-26\" seat height",
-     "wishlist_id": "stools",
-     "thrift_budget_usd": 100,
-     "look_for": "backed stools, oak or iron, footrest",
-     "shape": "circle"
-    },
-    {
-     "id": "stool2",
-     "name": "Counter stool",
-     "x": 83,
-     "y": 100,
-     "w": 17,
-     "d": 17,
-     "kind": "seat",
-     "size": "24-26\" seat height",
-     "wishlist_id": "stools",
-     "shape": "circle"
-    },
-    {
-     "id": "stool3",
-     "name": "Counter stool",
-     "x": 106,
-     "y": 100,
-     "w": 17,
-     "d": 17,
-     "kind": "seat",
-     "size": "24-26\" seat height",
-     "wishlist_id": "stools",
-     "shape": "circle"
-    },
-    {
-     "id": "kids-drawer",
-     "name": "Kids' snack + cup drawer",
-     "x": 130,
-     "y": 0,
-     "w": 30,
-     "d": 25,
-     "kind": "zone",
-     "size": "low drawer",
-     "note": "Lowest drawer nearest the island"
-    }
-   ],
-   "notes": [
-    "Measure island height before buying stools: 36\" counter = 24-26\" seat."
+    "Sofa faces the side wall, as the builder plan shows. Eye-to-screen is about 8 ft: right for an 87-100\" image.",
+    "Front door opens into this room; keep a clear 36\" path to the stairs and kitchen."
    ]
   },
   {
    "id": "dining",
    "name": "Dining",
    "floor": "main",
-   "width_in": 154,
-   "depth_in": 120,
-   "dims": "12'10\" x 10'",
-   "intent": "Homework and dinners, room for a friend",
+   "width_in": 120,
+   "depth_in": 154,
+   "dims": "10' x 12'10\"",
+   "intent": "Dinners and homework at a big wood table",
    "palette": [
-    "walnut",
-    "oak",
-    "lake"
+    "barnwood",
+    "iron",
+    "olive"
    ],
    "openings": [
     {
-     "type": "window",
+     "type": "opening",
      "wall": "top",
      "from": 40,
-     "to": 114,
-     "guess": true
+     "to": 120,
+     "label": "to great room"
     },
     {
      "type": "opening",
+     "wall": "right",
+     "from": 0,
+     "to": 154,
+     "label": "open to kitchen"
+    },
+    {
+     "type": "window",
      "wall": "left",
-     "from": 10,
-     "to": 110,
-     "label": "to kitchen",
+     "from": 50,
+     "to": 104,
      "guess": true
     }
    ],
    "items": [
     {
      "id": "table",
-     "name": "Dining table",
-     "x": 44,
-     "y": 41,
-     "w": 66,
-     "d": 38,
+     "name": "Farmhouse or trestle table",
+     "x": 41,
+     "y": 44,
+     "w": 38,
+     "d": 66,
      "kind": "table",
-     "size": "60-72\" x 36-40\" max",
+     "size": "66-72\" x 36-40\" max",
      "wishlist_id": "dining",
      "thrift_budget_usd": 200,
-     "look_for": "solid oak or walnut, extension leaf"
+     "look_for": "solid or reclaimed wood top, steel or trestle base"
     },
     {
      "id": "bench",
      "name": "Bench (kids' side)",
-     "x": 50,
-     "y": 83,
-     "w": 54,
-     "d": 14,
+     "x": 83,
+     "y": 50,
+     "w": 14,
+     "d": 54,
      "kind": "seat",
      "size": "54\" x 14\"",
      "wishlist_id": "dining",
-     "note": "Kids love a bench and it tucks fully under"
+     "note": "Tucks under; kids love it"
     },
     {
      "id": "ch1",
-     "name": "Chair",
-     "x": 55,
-     "y": 21,
+     "name": "Metal chair",
+     "x": 21,
+     "y": 55,
      "w": 18,
      "d": 18,
      "kind": "seat",
-     "size": "18\" x 18\""
+     "size": "18\" x 18\"",
+     "look_for": "Tolix-style steel or bentwood"
     },
     {
      "id": "ch2",
-     "name": "Chair",
-     "x": 81,
-     "y": 21,
+     "name": "Metal chair",
+     "x": 21,
+     "y": 85,
      "w": 18,
      "d": 18,
      "kind": "seat",
@@ -539,9 +551,9 @@
     },
     {
      "id": "ch3",
-     "name": "Chair",
-     "x": 22,
-     "y": 51,
+     "name": "End chair",
+     "x": 51,
+     "y": 24,
      "w": 18,
      "d": 18,
      "kind": "seat",
@@ -549,75 +561,194 @@
     },
     {
      "id": "ch4",
-     "name": "Chair",
-     "x": 114,
-     "y": 51,
+     "name": "End chair",
+     "x": 51,
+     "y": 112,
      "w": 18,
      "d": 18,
      "kind": "seat",
      "size": "18\" x 18\""
-    },
-    {
-     "id": "pendant",
-     "name": "Plug-in pendant or lamp",
-     "x": 73,
-     "y": 56,
-     "w": 8,
-     "d": 8,
-     "kind": "light",
-     "wishlist_id": "lamps",
-     "shape": "circle"
     }
    ],
    "notes": [
-    "Largest table that keeps 36\" clearance on every side: 72\" x 38\"."
+    "Largest table with 36\" clearance all round: 72\" x 38\"."
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "floor": "main",
+   "width_in": 120,
+   "depth_in": 182,
+   "dims": "10' x 15'2\"",
+   "intent": "Espresso cabinets stay; add wood, steel and a kid snack spot",
+   "palette": [
+    "espresso",
+    "barnwood",
+    "iron",
+    "greige"
+   ],
+   "openings": [
+    {
+     "type": "opening",
+     "wall": "left",
+     "from": 0,
+     "to": 150,
+     "label": "open to dining"
+    },
+    {
+     "type": "opening",
+     "wall": "top",
+     "from": 0,
+     "to": 95,
+     "label": "to great room"
+    },
+    {
+     "type": "opening",
+     "wall": "bottom",
+     "from": 0,
+     "to": 38,
+     "label": "back hall, sliding door"
+    }
+   ],
+   "items": [
+    {
+     "id": "counter-r",
+     "name": "Counters + range + fridge",
+     "x": 95,
+     "y": 0,
+     "w": 25,
+     "d": 182,
+     "kind": "fixed",
+     "size": "25\" D"
+    },
+    {
+     "id": "counter-b",
+     "name": "Counter + sink",
+     "x": 40,
+     "y": 157,
+     "w": 55,
+     "d": 25,
+     "kind": "fixed",
+     "size": "25\" D"
+    },
+    {
+     "id": "island",
+     "name": "Island (existing)",
+     "x": 20,
+     "y": 40,
+     "w": 36,
+     "d": 72,
+     "kind": "fixed",
+     "size": "~36\" x 72\""
+    },
+    {
+     "id": "stool1",
+     "name": "Counter stool",
+     "x": 3,
+     "y": 48,
+     "w": 17,
+     "d": 17,
+     "kind": "seat",
+     "size": "24-26\" seat",
+     "wishlist_id": "stools",
+     "thrift_budget_usd": 100,
+     "look_for": "black steel base, wood or cognac seat, footrest (the swing-out pin)",
+     "shape": "circle"
+    },
+    {
+     "id": "stool2",
+     "name": "Counter stool",
+     "x": 3,
+     "y": 68,
+     "w": 17,
+     "d": 17,
+     "kind": "seat",
+     "size": "24-26\" seat",
+     "wishlist_id": "stools",
+     "shape": "circle"
+    },
+    {
+     "id": "stool3",
+     "name": "Counter stool",
+     "x": 3,
+     "y": 88,
+     "w": 17,
+     "d": 17,
+     "kind": "seat",
+     "size": "24-26\" seat",
+     "wishlist_id": "stools",
+     "shape": "circle"
+    },
+    {
+     "id": "kids-drawer",
+     "name": "Kids' snack + cup drawer",
+     "x": 95,
+     "y": 120,
+     "w": 25,
+     "d": 30,
+     "kind": "zone",
+     "size": "low drawer",
+     "note": "Lowest drawer nearest the island"
+    }
+   ],
+   "notes": [
+    "Stools sit on the dining side of the island, as in the builder plan.",
+    "Measure island height first: 36\" counter = 24-26\" seat."
    ]
   },
   {
    "id": "primary",
    "name": "Primary bedroom",
    "floor": "upper",
-   "width_in": 144,
-   "depth_in": 166,
-   "dims": "12' x 13'10\"",
-   "intent": "Calm, uncluttered, yours",
+   "width_in": 166,
+   "depth_in": 144,
+   "dims": "13'10\" x 12'",
+   "intent": "Calm and dark-toned: hotel-loft, not cluttered",
    "palette": [
-    "walnut",
-    "lake",
-    "snow",
-    "iron"
+    "espresso",
+    "iron",
+    "greige",
+    "cognac"
    ],
    "openings": [
     {
      "type": "window",
      "wall": "top",
      "from": 40,
-     "to": 104,
-     "guess": true
+     "to": 130
+    },
+    {
+     "type": "door",
+     "wall": "left",
+     "from": 6,
+     "to": 34,
+     "hinge": "start",
+     "label": "to bath"
     },
     {
      "type": "door",
      "wall": "bottom",
-     "from": 104,
-     "to": 136,
-     "hinge": "right",
-     "guess": true
+     "from": 20,
+     "to": 52,
+     "hinge": "start",
+     "label": "door"
     },
     {
-     "type": "closet",
+     "type": "door",
      "wall": "bottom",
-     "from": 6,
-     "to": 80,
-     "depth": 24,
-     "guess": true
+     "from": 112,
+     "to": 140,
+     "hinge": "end",
+     "label": "walk-in"
     }
    ],
    "items": [
     {
      "id": "rug",
      "name": "Rug 8x10",
-     "x": 28,
-     "y": 4,
+     "x": 40,
+     "y": 12,
      "w": 96,
      "d": 120,
      "kind": "rug",
@@ -626,31 +757,31 @@
     {
      "id": "bed",
      "name": "Queen bed (Rich's)",
-     "x": 0,
-     "y": 30,
+     "x": 82,
+     "y": 40,
      "w": 84,
      "d": 64,
      "kind": "bed",
      "size": "~64\" x 84\" with frame",
-     "note": "Size guessed: Rich is bringing his own bed"
+     "note": "Size guessed: Rich is bringing his own bed. Headboard on the side wall, as the plan shows"
     },
     {
      "id": "ns1",
      "name": "Nightstand",
-     "x": 0,
-     "y": 8,
+     "x": 150,
+     "y": 16,
      "w": 16,
      "d": 22,
      "kind": "storage",
      "size": "22\" W x 16\" D",
      "wishlist_id": "primary-dresser",
-     "look_for": "walnut, one drawer"
+     "look_for": "steel + wood, or a small metal locker"
     },
     {
      "id": "ns2",
      "name": "Nightstand",
-     "x": 0,
-     "y": 96,
+     "x": 150,
+     "y": 106,
      "w": 16,
      "d": 22,
      "kind": "storage",
@@ -660,21 +791,21 @@
     {
      "id": "dresser",
      "name": "Dresser",
-     "x": 126,
-     "y": 26,
+     "x": 0,
+     "y": 48,
      "w": 18,
      "d": 60,
      "kind": "storage",
      "size": "60\" W x 18\" D",
      "wishlist_id": "primary-dresser",
      "thrift_budget_usd": 200,
-     "look_for": "mid-century 6- or 9-drawer, dovetailed, walnut"
+     "look_for": "dark wood 6-drawer with black pulls, dovetailed"
     },
     {
      "id": "chair",
-     "name": "Reading chair + lamp",
-     "x": 108,
-     "y": 96,
+     "name": "Leather reading chair + lamp",
+     "x": 30,
+     "y": 4,
      "w": 32,
      "d": 32,
      "kind": "seat",
@@ -682,95 +813,95 @@
     }
    ],
    "notes": [
-    "Bed faces the window so mornings start with light.",
-    "42\" between bed foot and dresser for open drawers."
+    "Swing-arm plug-in sconces over the nightstands save floor space and need no wiring.",
+    "64\" between the bed foot and the dresser."
    ]
   },
   {
    "id": "kids",
    "name": "Kids' room (BR2)",
    "floor": "upper",
-   "width_in": 120,
-   "depth_in": 138,
-   "dims": "10' x 11'6\"",
+   "width_in": 138,
+   "depth_in": 120,
+   "dims": "11'6\" x 10'",
    "intent": "Basecamp: exciting, theirs, sleeps both + you on top",
    "palette": [
-    "lake",
-    "goldenrod",
-    "pine",
-    "oak"
+    "iron",
+    "ochre",
+    "olive",
+    "barnwood"
    ],
    "theme": {
     "name": "Basecamp",
     "guess": true,
     "ideas": [
+     "Black steel bunk like a camp cabin, with canvas fort curtain on the bottom bunk",
      "Glow stars on the ceiling over the top bunk",
-     "Removable mountain or map wall decal behind the bunk",
+     "Removable mountain or topo-map wall decal behind the bunk",
      "Clip-on headlamp-style reading light per bunk",
-     "Pennant bunting with each kid's name",
-     "Canvas curtain that clips to the bottom bunk to make a fort"
+     "Ochre and olive bedding, a pennant with each kid's name"
     ]
    },
    "openings": [
     {
-     "type": "window",
-     "wall": "top",
-     "from": 40,
-     "to": 90,
-     "guess": true
+     "type": "door",
+     "wall": "left",
+     "from": 10,
+     "to": 40,
+     "hinge": "start",
+     "label": "door"
     },
     {
      "type": "door",
-     "wall": "bottom",
-     "from": 80,
-     "to": 110,
-     "hinge": "right",
-     "guess": true
+     "wall": "top",
+     "from": 50,
+     "to": 80,
+     "hinge": "start",
+     "label": "walk-in"
     },
     {
-     "type": "closet",
-     "wall": "bottom",
-     "from": 6,
-     "to": 66,
-     "depth": 24,
+     "type": "window",
+     "wall": "right",
+     "from": 24,
+     "to": 84,
      "guess": true
     }
    ],
    "items": [
     {
      "id": "bunk",
-     "name": "Full-over-full bunk (adult-rated top)",
+     "name": "Full-over-full steel bunk (adult-rated top)",
      "x": 0,
-     "y": 6,
-     "w": 60,
-     "d": 82,
+     "y": 60,
+     "w": 82,
+     "d": 60,
      "kind": "bed",
-     "size": "~60\" x 82\" footprint",
+     "size": "~82\" x 60\" footprint",
      "wishlist_id": "bunk-bed",
      "thrift_budget_usd": 300,
      "look_for": "steel or solid hardwood, 400+ lb top rating, low-profile (top deck under 60\")",
-     "note": "Ladder at the foot end, on the play side. With an 8 ft ceiling, a 60\" deck + 6\" mattress leaves 30\" headroom. Measure first."
+     "note": "Ladder on the open end. With an 8 ft ceiling, a 60\" deck + 6\" mattress leaves 30\" headroom. Measure first."
     },
     {
      "id": "dresser",
      "name": "Kids' dresser (one drawer row each)",
-     "x": 102,
-     "y": 10,
-     "w": 18,
-     "d": 36,
+     "x": 90,
+     "y": 0,
+     "w": 36,
+     "d": 18,
      "kind": "storage",
      "size": "36\" W x 18\" D",
      "wishlist_id": "kids-dresser",
      "thrift_budget_usd": 120,
-     "look_for": "solid wood 6-drawer, anti-tip strap"
+     "look_for": "solid wood 6-drawer or metal locker, anti-tip strap"
     },
     {
      "id": "toys",
      "name": "Toy cube shelf 2x2",
-     "x": 66,
-     "y": 0,
-     "w": 30,
-     "d": 15,
+     "x": 123,
+     "y": 88,
+     "w": 15,
+     "d": 30,
      "kind": "storage",
      "size": "30\" x 15\"",
      "wishlist_id": "toy-storage",
@@ -779,8 +910,8 @@
     {
      "id": "rug",
      "name": "Round play rug",
-     "x": 60,
-     "y": 58,
+     "x": 84,
+     "y": 38,
      "w": 44,
      "d": 44,
      "kind": "rug",
@@ -789,7 +920,7 @@
     }
    ],
    "notes": [
-    "Bunk along the long wall leaves a 5 ft wide play strip.",
+    "Bunk along the long inside wall keeps the top bunk away from the window.",
     "Each kid: own shelf, own light, own wall spot for art."
    ]
   },
@@ -797,59 +928,58 @@
    "id": "br3",
    "name": "Bedroom 3",
    "floor": "upper",
-   "width_in": 120,
-   "depth_in": 133,
-   "dims": "10' x 11'1\"",
+   "width_in": 133,
+   "depth_in": 120,
+   "dims": "11'1\" x 10'",
    "intent": "Reading, homework and sleepover room",
    "palette": [
-    "oak",
-    "goldenrod",
-    "lake"
+    "barnwood",
+    "iron",
+    "ochre"
    ],
    "openings": [
     {
-     "type": "window",
-     "wall": "top",
-     "from": 40,
-     "to": 90,
-     "guess": true
-    },
-    {
      "type": "door",
-     "wall": "bottom",
-     "from": 70,
-     "to": 100,
-     "hinge": "right",
-     "guess": true
+     "wall": "top",
+     "from": 6,
+     "to": 36,
+     "hinge": "start",
+     "label": "door"
     },
     {
-     "type": "closet",
+     "type": "opening",
+     "wall": "left",
+     "from": 50,
+     "to": 110,
+     "label": "closet doors"
+    },
+    {
+     "type": "window",
      "wall": "bottom",
-     "from": 6,
-     "to": 64,
-     "depth": 24,
+     "from": 50,
+     "to": 110,
      "guess": true
     }
    ],
    "items": [
     {
      "id": "daybed",
-     "name": "Twin daybed",
-     "x": 0,
-     "y": 6,
+     "name": "Steel or wood twin daybed",
+     "x": 92,
+     "y": 20,
      "w": 41,
      "d": 80,
      "kind": "bed",
      "size": "41\" x 80\"",
      "wishlist_id": "guest-bed",
      "thrift_budget_usd": 150,
-     "look_for": "solid wood or steel daybed with trundle"
+     "look_for": "iron or steel daybed with trundle"
     },
     {
      "id": "trundle",
      "name": "Trundle pull-out zone",
-     "x": 41,
-     "y": 8,
+     "x": 54,
+     "y": 22,
      "w": 38,
      "d": 76,
      "kind": "zone",
@@ -858,20 +988,21 @@
     {
      "id": "desk",
      "name": "Homework desk",
-     "x": 100,
-     "y": 6,
-     "w": 20,
-     "d": 40,
+     "x": 10,
+     "y": 100,
+     "w": 40,
+     "d": 20,
      "kind": "table",
      "size": "40\" W x 20\" D",
      "wishlist_id": "kids-desk",
-     "thrift_budget_usd": 60
+     "thrift_budget_usd": 60,
+     "look_for": "steel hairpin or pipe legs, wood top"
     },
     {
      "id": "deskchair",
      "name": "Desk chair",
-     "x": 82,
-     "y": 16,
+     "x": 22,
+     "y": 80,
      "w": 17,
      "d": 17,
      "kind": "seat",
@@ -880,10 +1011,10 @@
     {
      "id": "shelf",
      "name": "Bookshelf (Rich's)",
-     "x": 108,
-     "y": 48,
-     "w": 12,
-     "d": 32,
+     "x": 44,
+     "y": 0,
+     "w": 32,
+     "d": 12,
      "kind": "storage",
      "size": "32\" W x 12\" D",
      "note": "Anchor to a stud"
@@ -891,10 +1022,10 @@
     {
      "id": "toys",
      "name": "Toy cube shelf 2x2",
-     "x": 105,
-     "y": 82,
-     "w": 15,
-     "d": 30,
+     "x": 80,
+     "y": 0,
+     "w": 30,
+     "d": 15,
      "kind": "storage",
      "size": "30\" x 15\"",
      "wishlist_id": "toy-storage"
@@ -902,8 +1033,8 @@
     {
      "id": "cushion",
      "name": "Floor cushion reading spot",
-     "x": 48,
-     "y": 92,
+     "x": 22,
+     "y": 50,
      "w": 24,
      "d": 24,
      "kind": "seat",
@@ -912,6 +1043,7 @@
     }
    ],
    "notes": [
+    "Closet is on the left wall; keep 30\" in front of it.",
     "Toys live here so the bunk room stays calm at bedtime."
    ]
   },
@@ -926,9 +1058,9 @@
    "intent": "Your studio: strong, loud on one side, quiet on the other",
    "palette": [
     "iron",
-    "pine",
-    "oak",
-    "goldenrod"
+    "olive",
+    "barnwood",
+    "ochre"
    ],
    "openings": [
     {
@@ -1180,7 +1312,7 @@
   {
    "id": "garage",
    "name": "Garage",
-   "floor": "main",
+   "floor": "main (rear, off the alley)",
    "width_in": 240,
    "depth_in": 240,
    "dims": "20' x 20'",
@@ -1195,7 +1327,7 @@
      "from": 12,
      "to": 228,
      "label": "garage door",
-     "guess": true
+     "overhead": true
     }
    ],
    "items": [
@@ -1296,6 +1428,7 @@
   ],
   "wishlist_id": "cubbies",
   "thrift_budget_usd": 120,
-  "look_for": "hall tree, locker or cubby bench 42-48\" wide, solid wood"
+  "look_for": "steel-frame hall tree or locker bench 42-48\" wide, wood seat",
+  "location_note": "Best by the back hall where the garage, laundry and half bath meet (the kids will come in through the garage). The front-door closet is the backup."
  }
 }

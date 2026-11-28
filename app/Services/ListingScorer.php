@@ -39,6 +39,36 @@ class ListingScorer
         return [];
     }
 
+    /**
+     * Warm industrial on the house's gray, dark brown and black, used until the design book
+     * supplies its own "style_fit" words.
+     */
+    public const STYLE_FIT = [
+        'positive' => [
+            'black metal', 'matte black', 'iron', 'wrought iron', 'steel', 'metal frame', 'industrial', 'reclaimed',
+            'reclaimed wood', 'leather', 'cognac', 'walnut', 'espresso', 'dark wood', 'dark brown', 'charcoal',
+            'gray', 'grey', 'mango wood', 'acacia', 'live edge', 'concrete', 'edison', 'pipe', 'factory', 'loft',
+            'mid century', 'mid-century', 'canvas', 'wool', 'jute', 'bronze', 'rustic modern',
+        ],
+        'negative' => [
+            'high gloss', 'glossy white', 'white lacquer', 'lacquer', 'glam', 'mirrored', 'crystal', 'pastel',
+            'pink', 'baby blue', 'navy', 'shabby chic', 'french provincial', 'ornate', 'victorian', 'gold leaf',
+            'white wicker', 'country cottage', 'golden oak', 'honey oak', 'pine finish', 'floral', 'cherry finish',
+        ],
+    ];
+
+    /** @return array{positive:array<string>, negative:array<string>} */
+    public static function styleWords(): array
+    {
+        $design = DesignImporter::design();
+        $fit = $design['style_fit'] ?? $design['style']['fit'] ?? null;
+        $norm = fn (array $w) => array_values(array_unique(array_map('mb_strtolower', $w)));
+
+        return $fit && (! empty($fit['positive']) || ! empty($fit['negative']))
+            ? ['positive' => $norm($fit['positive'] ?? []), 'negative' => $norm($fit['negative'] ?? [])]
+            : self::STYLE_FIT;
+    }
+
     /** Built-in quality words plus any from the imported design book (quality_signals). */
     public static function qualityWords(): array
     {
@@ -129,6 +159,20 @@ class ListingScorer
             if ($bad) {
                 $s -= 2 * min(count($bad), 2);
                 $why[] = 'watch out: '.implode(', ', array_slice($bad, 0, 2));
+            }
+        }
+
+        if ($item->quality_matters ?? true) {
+            $style = self::styleWords();
+            $fits = array_values(array_filter($style['positive'], fn ($w) => self::hasWord($text, $w)));
+            $clash = array_values(array_filter($style['negative'], fn ($w) => self::hasWord($text, $w)));
+            if ($fits) {
+                $s += min(count($fits), 2);
+                $why[] = 'fits the style: '.implode(', ', array_slice($fits, 0, 3));
+            }
+            if ($clash) {
+                $s -= 2;
+                $why[] = 'style clash: '.implode(', ', array_slice($clash, 0, 2));
             }
         }
 

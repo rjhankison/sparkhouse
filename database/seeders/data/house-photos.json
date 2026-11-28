@@ -8,7 +8,7 @@
     {"n": 15, "rooms": [], "caption": "Builder rendering of the front"},
     {"n": 1, "rooms": ["Great room"], "caption": "Great room from the entry, stairs on the side"},
     {"n": 4, "rooms": ["Great room", "Kitchen and dining"], "caption": "Open main floor, from kitchen and dining toward the great room"},
-    {"n": 2, "rooms": ["Kitchen and dining"], "caption": "Kitchen: navy cabinets, white quartz, island"},
+    {"n": 2, "rooms": ["Kitchen and dining"], "caption": "Kitchen: dark cabinets, white quartz, island"},
     {"n": 3, "rooms": ["Kitchen and dining"], "caption": "Kitchen island and dome pendants"},
     {"n": 6, "rooms": ["Entry drop zone"], "caption": "Laundry: stacked washer and dryer, wire shelves"},
     {"n": 5, "rooms": [], "caption": "Half bath"},

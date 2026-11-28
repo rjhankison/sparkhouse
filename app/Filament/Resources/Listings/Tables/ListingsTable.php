@@ -9,6 +9,7 @@ use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -93,10 +94,17 @@ class ListingsTable
                     ),
             ])
             ->recordActions([
-                Action::make('open')
-                    ->icon('heroicon-m-arrow-top-right-on-square')
+                Action::make('decline')
+                    ->label('Not for me')
+                    ->tooltip('Decline this match')
+                    ->icon('heroicon-m-x-mark')
                     ->iconButton()
-                    ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true),
+                    ->color('danger')
+                    ->visible(fn (Listing $r) => in_array($r->status, ['new', 'interested'], true))
+                    ->action(function (Listing $r) {
+                        $r->update(['status' => 'dismissed']);
+                        Notification::make()->title('Declined')->body($r->title)->send();
+                    }),
                 ActionGroup::make([
                     Action::make('interested')
                         ->icon('heroicon-m-star')
@@ -112,15 +120,15 @@ class ListingsTable
                             $r->wishlistItem->markBought();
                             Notification::make()->title("Nice find. Stopped searching for {$r->wishlistItem->name}.")->success()->send();
                         }),
-                    Action::make('dismiss')
-                        ->icon('heroicon-m-x-mark')
-                        ->color('gray')
-                        ->action(fn (Listing $r) => $r->update(['status' => 'dismissed'])),
+                    Action::make('open')
+                        ->label('Open on Craigslist')
+                        ->icon('heroicon-m-arrow-top-right-on-square')
+                        ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true),
                 ]),
-            ])
+            ], position: RecordActionsPosition::BeforeColumns)
             ->toolbarActions([
                 BulkAction::make('dismiss')
-                    ->label('Dismiss selected')
+                    ->label('Decline selected')
                     ->icon('heroicon-m-x-mark')
                     ->action(fn (Collection $records) => $records->each->update(['status' => 'dismissed'])),
             ]);
