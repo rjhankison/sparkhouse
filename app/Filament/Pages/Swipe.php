@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Actions\AddByLinkAction;
 use App\Filament\Resources\Rooms\RoomResource;
 use App\Models\Listing;
 use App\Models\ListingFeedback;
@@ -64,14 +65,20 @@ class Swipe extends Page
         return $n ? (string) $n : null;
     }
 
+    protected function getHeaderActions(): array
+    {
+        return [AddByLinkAction::make()];
+    }
+
     public static function queue(?int $itemId = null): Builder
     {
         return Listing::query()->with('wishlistItem')
             ->where('status', 'new')
             ->whereNull('decided_at')
-            ->where('score', '>=', config('sparkhouse.alert_score') - 2)
+            // Ones Rich added by link always show, first.
+            ->where(fn (Builder $q) => $q->where('score', '>=', config('sparkhouse.alert_score') - 2)->orWhere('source', '!=', 'craigslist'))
             ->when($itemId, fn (Builder $query) => $query->where('wishlist_item_id', $itemId))
-            ->orderByDesc('score')->orderByDesc('first_seen_at');
+            ->orderByRaw("source = 'craigslist'")->orderByDesc('score')->orderByDesc('first_seen_at');
     }
 
     public function keep(int $id): void
@@ -185,7 +192,8 @@ class Swipe extends Page
             'sms' => fn (Listing $l) => $messages->smsUrl($l),
             'left' => $q->count(),
             'items' => WishlistItem::whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
-                ->where('score', '>=', config('sparkhouse.alert_score') - 2))->orderBy('priority')->pluck('name', 'id'),
+                // Ones Rich added by link always show, first.
+                ->where(fn (Builder $q) => $q->where('score', '>=', config('sparkhouse.alert_score') - 2)->orWhere('source', '!=', 'craigslist')))->orderBy('priority')->pluck('name', 'id'),
             'reasonOptions' => ListingFeedback::REASONS,
             'chatReady' => ClaudeChat::configured(),
             'rooms' => Room::all()->mapWithKeys(fn ($r) => [$r->name => [

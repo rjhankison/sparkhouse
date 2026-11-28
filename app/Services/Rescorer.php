@@ -25,7 +25,8 @@ class Rescorer
                     $L = ['title' => $l->title, 'body' => $l->body ?? '', 'price' => $l->price, 'location' => $l->location];
                     $r = $this->scorer->score($L, $l->wishlistItem);
                     // Kept or parked matches get fresh notes and scores but keep their status.
-                    $decided = in_array($l->status, ['interested', 'later'], true);
+                    // So are ones Rich added by link: he chose them, so filters never hide them.
+                    $decided = in_array($l->status, ['interested', 'later'], true) || ($l->source && $l->source !== 'craigslist');
                     $status = $decided ? $l->status : ($r['score'] === null ? 'rejected' : 'new');
                     $score = $r['score'] ?? -1;
                     if ($score !== $l->score || $status !== $l->status) {
@@ -42,7 +43,7 @@ class Rescorer
                 }
             });
         // Hide reposts: keep the oldest of each item/title/price group.
-        $dupes = Listing::where('status', 'new')->get()
+        $dupes = Listing::where('status', 'new')->where('source', 'craigslist')->get()
             ->groupBy(fn ($l) => $l->wishlist_item_id.'|'.mb_strtolower($l->title).'|'.$l->price)
             ->flatMap(fn ($g) => $g->sortBy('first_seen_at')->slice(1));
         foreach ($dupes as $d) {

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Listings\Pages;
 
+use App\Filament\Actions\AddByLinkAction;
 use App\Filament\Actions\SearchActions;
 use App\Filament\Resources\Listings\ListingResource;
 use Filament\Resources\Pages\ListRecords;
@@ -14,6 +15,6 @@ class ListListings extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [SearchActions::one(), SearchActions::all()];
+        return [AddByLinkAction::make(), SearchActions::one(), SearchActions::all()];
     }
 }
