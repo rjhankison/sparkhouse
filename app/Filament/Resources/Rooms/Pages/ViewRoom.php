@@ -72,7 +72,15 @@ class ViewRoom extends ViewRecord
 
     private function roomLink(): ShareLink
     {
-        return ShareLink::firstOrCreate(['room_id' => $this->record->id, 'active' => true], ['label' => 'Family']);
+        return ShareLink::where('room_id', $this->record->id)->where('active', true)->oldest()->first()
+            ?? ShareLink::create(['room_id' => $this->record->id, 'label' => 'Family']);
+    }
+
+    /** Stops a share link working right away. Opening Share again makes a fresh one. */
+    public function turnOffShare(int $id): void
+    {
+        ShareLink::whereKey($id)->update(['active' => false]);
+        Notification::make()->title('Link turned off')->body('It no longer opens. Tap Share again for a new one.')->success()->send();
     }
 
     protected function getHeaderActions(): array
@@ -85,13 +93,12 @@ class ViewRoom extends ViewRecord
                 ->url(fn () => RoomResource::getUrl('examples', ['record' => $this->record])),
             Action::make('share')->label('Share')->icon('heroicon-m-share')->color('gray')
                 ->modalHeading('Share '.$this->record->name)
-                ->modalDescription('Anyone with the link can see what this room needs and the looks you kept, and send you finds. No login; your address and notes stay private.')
-                ->schema(fn () => [
-                    TextInput::make('url')->label('Link to this room')->readOnly()->copyable()
-                        ->default(fn () => $this->roomLink()->url()),
-                    TextInput::make('house')->label('Or the whole house (every room)')->readOnly()->copyable()
-                        ->default(fn () => ShareLink::firstOrCreate(['room_id' => null, 'active' => true], ['label' => 'Family'])->url()),
-                ])
+                ->modalDescription('No login needed. People see what each room needs, sizes and the looks you kept, and can send you finds. Prices you paid and your notes stay private.')
+                ->modalContent(fn () => view('filament.rooms.share-modal', ['links' => [
+                    ['title' => 'This room', 'link' => $this->roomLink()],
+                    ['title' => 'The whole house (every room)', 'link' => ShareLink::where('room_id', null)->where('active', true)->oldest()->first()
+                        ?? ShareLink::create(['room_id' => null, 'label' => 'Family'])],
+                ]]))
                 ->modalSubmitAction(false)->modalCancelActionLabel('Done')
                 ->extraModalFooterActions([
                     Action::make('manage')->label('Manage links')->link()->url(ShareLinkResource::getUrl('index')),

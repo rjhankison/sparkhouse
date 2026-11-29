@@ -196,4 +196,20 @@ class ShareTest extends TestCase
         $this->assertNull($gr2->fresh()->selected_find_id);
         $this->assertNull($gr2->fresh()->selection());
     }
+
+    public function test_share_modal_shows_both_links_and_can_turn_one_off(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $room = $this->greatRoom();
+        $house = ShareLink::create(['label' => 'Sister']);
+        $page = Livewire::test(ViewRoom::class, ['record' => $room->getRouteKey()])
+            ->mountAction('share')
+            ->assertMountedActionModalSee(['This room', 'The whole house', $house->url(), 'Copy link', 'Turn off']);
+        $roomLink = ShareLink::where('room_id', $room->id)->first();
+        $page->assertMountedActionModalSee($roomLink->url());
+        $this->assertSame(1, ShareLink::whereNull('room_id')->count()); // reuses the house link already sent
+        $page->call('turnOffShare', $roomLink->id);
+        $this->assertFalse($roomLink->fresh()->active);
+        $this->get('/share/'.$roomLink->token)->assertNotFound();
+    }
 }
