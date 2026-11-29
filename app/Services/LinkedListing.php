@@ -71,7 +71,7 @@ class LinkedListing
         }
         $r = $this->scorer->score($L, $item);
         $sg = $this->suggester->suggest($L, $item);
-        $listing = Listing::updateOrCreate(['external_id' => 'link-'.substr(sha1($url), 0, 16)], [
+        $listing = Listing::withoutGlobalScopes()->updateOrCreate(['shopper_id' => (int) $item->user_id, 'external_id' => 'link-'.substr(sha1($url), 0, 16)], [
             'wishlist_item_id' => $item->id, 'source' => self::source($url), 'url' => $url,
             'image_url' => $image, 'images' => $images,
             'title' => mb_substr($title, 0, 250), 'body' => mb_substr($L['body'], 0, 5000) ?: null, 'details' => $L['details'] ?: null,

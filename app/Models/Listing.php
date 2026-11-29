@@ -24,6 +24,12 @@ class Listing extends Model
     /** People see matches for their own wishlist only (see WishlistItem). */
     protected static function booted(): void
     {
+        // Whose it is (0 = Rich): one row per Craigslist post per person.
+        static::saving(function (Listing $l) {
+            if ($l->isDirty('wishlist_item_id') || ! $l->exists) {
+                $l->shopper_id = (int) ($l->wishlist_item_id ? WishlistItem::withoutGlobalScopes()->whereKey($l->wishlist_item_id)->value('user_id') : 0);
+            }
+        });
         static::addGlobalScope('shopper', function (Builder $q) {
             if ($u = User::viewer()) {
                 $q->where(fn (Builder $w) => $w->whereIn($q->qualifyColumn('wishlist_item_id'), WishlistItem::query()->select('id'))

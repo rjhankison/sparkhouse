@@ -58,9 +58,16 @@ class ListingPoller
                     }
 
                     foreach ($results as $L) {
-                        $existing = Listing::withoutGlobalScopes()->where('wishlist_item_id', $item->id)->where('external_id', $L['external_id'])->first();
+                        // One row per post per person, under whichever of their items it fits best.
+                        $existing = Listing::withoutGlobalScopes()->where('shopper_id', (int) $item->user_id)->where('external_id', $L['external_id'])->first();
                         if ($existing) {
-                            $dry || $existing->update(['last_seen_at' => now()]);
+                            if (! $dry) {
+                                $existing->update(['last_seen_at' => now()]);
+                                // Moved to an item it fits better and now a strong match: it counts as found this run.
+                                if ($this->moveIfBetter($existing, $item, $L) && $existing->score >= $alertScore) {
+                                    $hits[] = $existing->setRelation('wishlistItem', $item);
+                                }
+                            }
 
                             continue;
                         }
@@ -78,8 +85,8 @@ class ListingPoller
                             }
                         }
                         $r = $this->scorer->score($L, $item);
-                        // Reposts: same title and price already seen for this item recently.
-                        if ($r['score'] !== null && $this->isRepost($item->id, $L)) {
+                        // Reposts: same title and price, or the same photo, already seen by this person recently.
+                        if ($r['score'] !== null && $this->isRepost((int) $item->user_id, $L)) {
                             $r = ['score' => null, 'reasons' => ['repost of a listing already seen'], 'weight' => null];
                         }
                         $suggestion = $r['score'] !== null ? $this->suggester->suggest($L, $item) : ['room' => null, 'text' => null];
@@ -163,14 +170,46 @@ class ListingPoller
         // After the first run, matches wait for the evening summary (sparkhouse:daily) instead of one push each.
     }
 
-    private function isRepost(int $itemId, array $L): bool
+    private function isRepost(int $shopperId, array $L): bool
     {
-        return Listing::withoutGlobalScopes()->where('wishlist_item_id', $itemId)
+        return Listing::withoutGlobalScopes()->where('shopper_id', $shopperId)
             ->where('external_id', '!=', $L['external_id'])
-            ->whereRaw('lower(title) = ?', [mb_strtolower($L['title'])])
-            ->where('price', $L['price'])
+            ->where('status', '!=', 'rejected')
             ->where('first_seen_at', '>=', now()->subDays(21))
+            ->where(fn ($q) => $q->where(fn ($t) => $t->whereRaw('lower(title) = ?', [mb_strtolower($L['title'])])->where('price', $L['price']))
+                ->when(! empty($L['image']), fn ($t) => $t->orWhere('image_url', $L['image'])))
             ->exists();
+    }
+
+    /**
+     * The same post turned up under another of the person's items (a "sofa and loveseat" set). If no one
+     * has decided on it yet and this item fits it better, move it here; it stays one card either way.
+     */
+    private function moveIfBetter(Listing $existing, WishlistItem $item, array $L): bool
+    {
+        if ($existing->wishlist_item_id === $item->id || $existing->decided_at || ! in_array($existing->status, ['new', 'rejected'], true)
+            || in_array('repost of a listing already seen', $existing->reasons ?? [], true)) {
+            return false;
+        }
+        $L += ['body' => $existing->body ?? '', 'details' => $existing->details ?? [], 'image' => $existing->image_url];
+        $r = $this->scorer->score($L, $item);
+        if ($r['score'] === null || $r['score'] <= $existing->score) {
+            return false;
+        }
+        if ($this->isRepost((int) $item->user_id, $L)) {
+            $existing->update(['status' => 'rejected', 'score' => -1, 'reasons' => ['repost of a listing already seen']]);
+
+            return false;
+        }
+        $suggestion = $this->suggester->suggest($L, $item);
+        $existing->update([
+            'wishlist_item_id' => $item->id, 'status' => 'new', 'score' => $r['score'], 'reasons' => $r['reasons'],
+            'weight_limit_lbs' => $r['weight'], 'dimensions' => $r['dimensions'] ?? null, 'fit' => $r['fit'] ?? null,
+            'style_score' => $r['style'] ?? null, 'upgrade_score' => $r['upgrade']['score'] ?? null, 'upgrades' => $r['upgrade']['ideas'] ?? null,
+            'suggested_room' => $suggestion['room'], 'suggestion' => $suggestion['text'],
+        ]);
+
+        return true;
     }
 
     private function pause(float $seconds): void

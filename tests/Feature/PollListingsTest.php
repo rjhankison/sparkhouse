@@ -53,6 +53,8 @@ class PollListingsTest extends TestCase
         $this->assertCount(1, $this->pushes());
         $this->assertStringContainsString('Sparkhouse alerts are live', $this->pushes()[0]);
         $this->assertSame(1, PollRun::count());
+        // One row per Craigslist post per person, even when a post matches several wishlist items.
+        $this->assertSame(Listing::count(), Listing::distinct()->count('external_id'));
         $this->assertTrue(Listing::where('status', 'rejected')->where('title', 'like', '%Barbie%')->exists());
         $this->assertSame(800, Listing::where('external_id', 'cl-7801234567')->value('weight_limit_lbs'));
         // Craigslist's details box: stored, shown, and "new" counts in the score.

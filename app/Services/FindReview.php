@@ -28,8 +28,8 @@ class FindReview
         $title = Str::limit(trim(($find->note ? Str::before($find->note, "\n") : '') ?: ($find->piece?->name ?? 'Find')), 120, '');
         $L = ['title' => $title, 'body' => (string) $find->note, 'price' => $find->price, 'location' => null];
         $r = $this->scorer->score($L, $item);
-        $listing = Listing::updateOrCreate(['wishlist_item_id' => $item->id, 'external_id' => 'find-'.$find->id], [
-            'source' => 'friend', 'url' => $find->url ?: ($photos[0] ?? rtrim(config('sparkhouse.public_url'), '/')),
+        $listing = Listing::updateOrCreate(['shopper_id' => (int) $item->user_id, 'external_id' => 'find-'.$find->id], [
+            'wishlist_item_id' => $item->id, 'source' => 'friend', 'url' => $find->url ?: ($photos[0] ?? rtrim(config('sparkhouse.public_url'), '/')),
             'title' => $find->fromLabel().'\'s find: '.$title, 'body' => $find->note, 'price' => $find->price,
             'image_url' => $photos[0] ?? null, 'images' => array_slice($photos, 1) ?: null,
             'score' => $r['score'] ?? 0,
