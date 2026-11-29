@@ -9,7 +9,7 @@
             gmail() { return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(this.to.trim()) + '&su=' + encodeURIComponent(this.subject) + '&body=' + encodeURIComponent(this.body) },
             gmailApp() { return 'googlegmail:///co?to=' + encodeURIComponent(this.to.trim()) + '&subject=' + encodeURIComponent(this.subject) + '&body=' + encodeURIComponent(this.body) },
             mail() { return 'mailto:' + encodeURIComponent(this.to.trim()) + '?subject=' + encodeURIComponent(this.subject) + '&body=' + encodeURIComponent(this.body) } }">
-    <summary>Ask the seller</summary>
+    <summary>{{ $label ?? 'Ask the seller' }}</summary>
     <textarea class="sw-note" rows="4" x-model="body">{{ $msg }}</textarea>
     <ol class="sw-steps">
         <li><a href="{{ $l->url }}" target="_blank" rel="noopener">Open the listing</a>, tap <strong>reply</strong>, then <strong>copy</strong> next to the email address.</li>

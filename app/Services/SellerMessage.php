@@ -28,8 +28,16 @@ class SellerMessage
     public function for(Listing $l): string
     {
         $item = $l->wishlistItem;
-        $slug = $item?->slug;
-        $name = Str::of($l->title)->lower()->limit(50, '')->trim()->toString();
+        $own = $item?->isOwners() ?? true;
+        // Friends' items use their template kind (sofa, dining...) for the extra questions.
+        $slug = $own ? $item?->slug : $item?->kind;
+        $tall = $own ? "I'm 6'5\"" : "I'm tall";
+        // Short enough to read naturally, cut at a whole word: "l-shaped sectional sofa with hide-a-bed".
+        $name = Str::of($l->title)->lower()->limit(45, '', preserveWords: true)->trim()->toString();
+        do {
+            $before = $name;
+            $name = preg_replace('/\s+(and|with|w\/|in|for|of|or|the|a|plus)$/u', '', rtrim($name, " -,.;:/&+("));
+        } while ($name !== $before);
 
         $asks = [];
         if (! $l->image_url) {
@@ -46,9 +54,9 @@ class SellerMessage
 
         if (($l->fit['tall']['status'] ?? null) === 'unknown') {
             $asks[] = match ($slug) {
-                'sofa' => "the seat depth and back height (I'm 6'5\")",
+                'sofa' => "the seat depth and back height ({$tall})",
                 'stools' => 'the seat height',
-                'office' => "whether the seat and back adjust (I'm 6'5\")",
+                'office' => "whether the seat and back adjust ({$tall})",
                 'bunk-bed' => 'the overall height',
                 default => null,
             };
@@ -62,7 +70,7 @@ class SellerMessage
         if ($slug && isset(self::ITEM_ASKS[$slug])) {
             $lines[] = 'Also, '.self::ITEM_ASKS[$slug];
         }
-        $lines[] = "I'm in Fitchburg and can pick it up in the next few days. Thanks!";
+        $lines[] = ($own ? "I'm in Fitchburg and can" : "I'm local and can").' pick it up this week. Thanks!';
 
         return implode(' ', $lines);
     }
@@ -70,7 +78,7 @@ class SellerMessage
     /** A phone number in the listing, if the seller put one in the description. */
     public function phone(Listing $l): ?string
     {
-        if (preg_match('/(?<!\d)\(?([2-9]\d{2})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})(?!\d)/', (string) $l->body, $m)) {
+        if (preg_match('/(?<!\d)\(?([2-9]\d{2})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})(?!\d)/', $l->title.' '.$l->body, $m)) {
             return "+1{$m[1]}{$m[2]}{$m[3]}";
         }
 
@@ -82,6 +90,29 @@ class SellerMessage
         $phone = $this->phone($l);
 
         return $phone ? "sms:{$phone}&body=".rawurlencode($this->for($l)) : null;
+    }
+
+    public function telUrl(Listing $l): ?string
+    {
+        $phone = $this->phone($l);
+
+        return $phone ? "tel:{$phone}" : null;
+    }
+
+    /** Where the listing lives, for the "reply there" button: Craigslist, Facebook Marketplace, OfferUp... */
+    public function site(Listing $l): ?string
+    {
+        $host = (string) parse_url((string) $l->url, PHP_URL_HOST);
+
+        return match (true) {
+            str_contains($host, 'craigslist.org') => 'Craigslist',
+            str_contains($host, 'facebook.com') => 'Marketplace',
+            str_contains($host, 'offerup.com') => 'OfferUp',
+            str_contains($host, 'nextdoor.com') => 'Nextdoor',
+            str_contains($host, 'estatesales') => 'EstateSales',
+            $host !== '' && $l->source !== 'friend' => Str::of($host)->after('www.')->before('.')->headline()->toString(),
+            default => null,
+        };
     }
 
     private static function join(array $parts): string

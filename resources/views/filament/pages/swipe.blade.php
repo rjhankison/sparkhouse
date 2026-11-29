@@ -19,7 +19,52 @@
             @endif
         </div>
 
-        @if ($askFor && $card)
+        @if ($contact)
+            {{-- Right after a keep: message the seller in as few taps as possible. Craigslist hides the
+                 seller's relay address behind its Reply button (and captchas), so we copy the message and open the listing. --}}
+            @php
+                $msg = $message($contact);
+                $where = $site($contact);
+            @endphp
+            <div class="sw-sheet" wire:key="contact-{{ $contact->id }}"
+                 x-data="{ body: @js($msg), copied: false,
+                    copy() { const t = this.body; const done = () => { this.copied = true; setTimeout(() => this.copied = false, 2500) };
+                        if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(t).then(done).catch(() => this.fallback(t, done)) } this.fallback(t, done) },
+                    fallback(t, done) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done() } catch (e) {} a.remove() },
+                    copyAndOpen(url) { this.copy(); window.open(url, '_blank', 'noopener') } }">
+                <div class="sw-sheet-head">
+                    @if ($contact->image_url)<img src="{{ $contact->image_url }}" alt="">@endif
+                    <div>
+                        <p class="sw-kicker">Kept · {{ $contact->priceLabel() }}{{ $contact->location ? ' · '.$contact->location : '' }}</p>
+                        <p class="sw-sheet-title">{{ $contact->title }}</p>
+                    </div>
+                </div>
+                <p class="sw-q">Message the seller?</p>
+                <textarea class="sw-note" rows="6" x-model="body" aria-label="Message to the seller">{{ $msg }}</textarea>
+                <div class="sw-contact">
+                    @if ($sms($contact))
+                        <a class="sw-cbtn primary" :href="'{{ 'sms:'.app(\App\Services\SellerMessage::class)->phone($contact) }}&body=' + encodeURIComponent(body)" href="{{ $sms($contact) }}">
+                            <x-filament::icon icon="heroicon-m-chat-bubble-left-right" class="h-5 w-5" /> Text the seller
+                        </a>
+                        <a class="sw-cbtn" href="{{ $tel($contact) }}"><x-filament::icon icon="heroicon-m-phone" class="h-5 w-5" /> Call</a>
+                    @endif
+                    @if ($where && $contact->url)
+                        <button type="button" class="sw-cbtn {{ $sms($contact) ? '' : 'primary' }}" x-on:click="copyAndOpen(@js($contact->url))">
+                            <x-filament::icon icon="heroicon-m-arrow-top-right-on-square" class="h-5 w-5" /> Copy message &amp; reply on {{ $where }}
+                        </button>
+                    @endif
+                    <button type="button" class="sw-cbtn" x-on:click="copy()"><x-filament::icon icon="heroicon-m-clipboard" class="h-5 w-5" /> <span x-text="copied ? 'Copied' : 'Copy message'">Copy message</span></button>
+                </div>
+                <p class="sw-hint" style="text-align:left" x-show="copied" x-cloak>Copied. On {{ $where ?? 'the listing' }}, tap Reply and paste it.</p>
+                @if ($where === 'Craigslist')
+                    @include('filament.pages.partials.ask-seller', ['l' => $contact, 'open' => false, 'label' => 'Email instead (Gmail or Mail)'])
+                @endif
+                <div class="sw-sheet-actions">
+                    <button type="button" class="sw-undo" wire:click="closeContact">Not now</button>
+                    <x-filament::button size="sm" wire:click="contacted({{ $contact->id }})" icon="heroicon-m-check">I messaged them</x-filament::button>
+                </div>
+            </div>
+        @elseif ($askFor && $card)
             {{-- Why not? --}}
             <div class="sw-sheet" wire:key="ask-{{ $card->id }}">
                 <div class="sw-sheet-head">
@@ -281,6 +326,9 @@
         .sw-loc { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; font-weight: 600; color: inherit; text-decoration: none; min-width: 0; }
         .sw-loc.muted { color: rgb(120 113 108); font-weight: 400; }
         .sw-open { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; font-weight: 700; padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--primary-600); color: var(--primary-600); text-decoration: none; white-space: nowrap; }
+        .sw-contact { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr); }
+        .sw-cbtn { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .7rem 1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; border: 1px solid rgb(120 113 108 / .4); text-align: center; }
+        .sw-cbtn.primary { background: var(--primary-600); border-color: var(--primary-600); color: #fff; }
         .sw-upgrades { display: grid; gap: .4rem; margin-top: .5rem; font-size: .875rem; }
         .sw-upgrades li { display: flex; justify-content: space-between; gap: .75rem; }
         .sw-cost { white-space: nowrap; font-weight: 600; color: rgb(120 113 108); }

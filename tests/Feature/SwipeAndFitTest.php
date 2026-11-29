@@ -54,6 +54,30 @@ class SwipeAndFitTest extends TestCase
         ]);
     }
 
+    public function test_keeping_opens_the_contact_the_seller_sheet(): void
+    {
+        $l = $this->listing('sofa', 'Rust tweed sectional', ['body' => 'Great shape. Call or text 608-555-0142.']);
+        Livewire::test(Swipe::class)
+            ->call('keep', $l->id)
+            ->assertSet('contactFor', $l->id)
+            ->assertSee('Message the seller?')
+            ->assertSee('Is your rust tweed sectional still available?')
+            ->assertSee('Text the seller')->assertSee('tel:+16085550142', false)
+            ->assertSee('reply on Craigslist')
+            ->assertSee('Email instead (Gmail or Mail)')
+            ->call('contacted', $l->id)
+            ->assertSet('contactFor', null);
+        $this->assertNotNull($l->fresh()->contacted_at);
+        $this->assertSame('interested', $l->fresh()->status);
+
+        // No phone: the Craigslist reply is the main button; "Not now" just moves on.
+        $m = $this->listing('sofa', 'Gray sofa');
+        Livewire::test(Swipe::class)->call('keep', $m->id)
+            ->assertDontSee('Text the seller')->assertSee('Copy message &amp; reply on Craigslist', false)
+            ->call('closeContact')->assertSet('contactFor', null);
+        $this->assertNull($m->fresh()->contacted_at);
+    }
+
     public function test_reads_labeled_sizes(): void
     {
         $this->assertSame(['w' => 84, 'd' => 36, 'h' => 33, 'all' => [84, 36, 33]], RoomFit::measure('Sofa 84"W x 36"D x 33"H'));
@@ -94,7 +118,7 @@ class SwipeAndFitTest extends TestCase
         $this->assertSame('dismissed', $a->fresh()->status);
         $this->assertSame(['wrong_style', 'too_pricey'], ListingFeedback::first()->reasons);
 
-        $page->call('keep', $c->id)->assertSee('Glossy white sectional');
+        $page->call('keep', $c->id)->assertSee('Message the seller?')->call('closeContact')->assertSee('Glossy white sectional');
         $this->assertSame('interested', $c->fresh()->status);
 
         $page->call('decline', $b->id)->call('toggleReason', 'wrong_style')->call('saveFeedback')->assertSee('All caught up');

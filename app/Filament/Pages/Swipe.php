@@ -58,6 +58,9 @@ class Swipe extends Page
     /** swipe | later */
     public string $tab = 'swipe';
 
+    /** Kept listing whose "contact the seller" sheet is open (right after a right swipe). */
+    public ?int $contactFor = null;
+
     public static function getNavigationBadge(): ?string
     {
         $n = self::queue()->count();
@@ -90,6 +93,20 @@ class Swipe extends Page
         $l->update(['status' => 'interested', 'decided_at' => now()]);
         app(PreferenceLearner::class)->record($l, 'keep');
         $this->lastId = $id;
+        $this->contactFor = $id;
+    }
+
+    public function closeContact(): void
+    {
+        $this->contactFor = null;
+    }
+
+    /** "I messaged them": note it and move on to the next match. */
+    public function contacted(int $id): void
+    {
+        Listing::whereKey($id)->update(['contacted_at' => now()]);
+        $this->contactFor = null;
+        Notification::make()->title('Noted. Find it under Matches, Interested.')->success()->send();
     }
 
     /** Maybe: park it until the seller answers (photos, size, weight limit). */
@@ -179,12 +196,14 @@ class Swipe extends Page
         app(PreferenceLearner::class)->rebuild($l->wishlistItem?->user_id);
         $this->lastId = null;
         $this->askFor = null;
+        $this->contactFor = null;
     }
 
     protected function getViewData(): array
     {
         $q = self::queue($this->itemId);
         $current = $this->askFor ? Listing::with('wishlistItem')->find($this->askFor) : $q->first();
+        $contact = $this->contactFor ? Listing::with('wishlistItem')->find($this->contactFor) : null;
 
         $messages = app(SellerMessage::class);
         $later = Listing::with('wishlistItem')->where('status', 'later')
@@ -192,6 +211,9 @@ class Swipe extends Page
 
         return [
             'card' => $current,
+            'contact' => $contact,
+            'tel' => fn (Listing $l) => $messages->telUrl($l),
+            'site' => fn (Listing $l) => $messages->site($l),
             'later' => $later,
             'message' => fn (Listing $l) => $messages->for($l),
             'sms' => fn (Listing $l) => $messages->smsUrl($l),
