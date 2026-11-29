@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Models\WishlistItem;
 use App\Services\Examples;
 use App\Services\ListingScorer;
+use App\Services\Rescorer;
 use Database\Seeders\HomePlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -139,6 +140,13 @@ class ExamplesTest extends TestCase
         $this->assertLessThan($fabric['score'] - 3, $leather['score']);
         $this->assertContains('not what you want: leather', $leather['reasons']);
         $this->assertEmpty(array_filter($leather['reasons'], fn ($r) => str_contains($r, 'quality: leather') || str_contains($r, 'style: leather')));
+
+        // A parked leather sofa that no longer passes the search keeps its status but drops to the bottom.
+        $parked = $this->listing('sofa', 'Brown Leather Sofa', ['status' => 'later', 'score' => 10, 'decided_at' => now()]);
+        app(Rescorer::class)->run();
+        $this->assertSame('later', $parked->fresh()->status);
+        $this->assertSame(0, $parked->fresh()->score);
+        $this->assertStringStartsWith('no longer matches the search', $parked->fresh()->reasons[0]);
     }
 
     public function test_import_saves_example_images(): void

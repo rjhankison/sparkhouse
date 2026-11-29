@@ -28,11 +28,18 @@ class Rescorer
                     // So are ones Rich added by link: he chose them, so filters never hide them.
                     $decided = in_array($l->status, ['interested', 'later'], true) || ($l->source && $l->source !== 'craigslist');
                     $status = $decided ? $l->status : ($r['score'] === null ? 'rejected' : 'new');
-                    $score = $r['score'] ?? -1;
+                    $score = $r['score'] ?? ($decided ? 0 : -1);
                     if ($score !== $l->score || $status !== $l->status) {
                         $changed++;
                     }
                     if ($decided && $r['score'] === null) {
+                        // Kept or parked but no longer passes the search (the item changed): keep the
+                        // status, but drop it to the bottom and say why, instead of keeping an old high score.
+                        $note = 'no longer matches the search: '.implode(', ', $r['reasons']);
+                        if ($l->score !== 0 || ($l->reasons[0] ?? null) !== $note) {
+                            $l->update(['score' => 0, 'reasons' => [$note]]);
+                        }
+
                         continue;
                     }
                     $sg = $r['score'] !== null ? $this->suggester->suggest($L, $l->wishlistItem) : ['room' => null, 'text' => null];
