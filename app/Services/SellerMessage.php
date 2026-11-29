@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 
 /**
  * A ready-to-send note to a seller that asks for whatever the listing is missing:
- * photos, measurements, the weight limit, condition. Craigslist has no messaging API and
+ * photos (only if it has none), measurements (only if none are written), the weight limit, condition. Craigslist has no messaging API and
  * its reply flow uses relay email and captchas, so Rich copies this into the reply himself.
  */
 class SellerMessage
@@ -40,12 +40,12 @@ class SellerMessage
         } while ($name !== $before);
 
         $asks = [];
-        if (! $l->image_url) {
+        // Only ask for what the listing is missing: photos when it has none, sizes when none are written.
+        if (! $l->gallery()) {
             $asks[] = 'a few photos';
-        } else {
-            $asks[] = 'a couple more photos, including any wear';
         }
-        if (in_array($l->fit['status'] ?? null, ['unknown', null], true) && ($l->fit['label'] ?? '') !== 'Size not needed') {
+        $dims = $l->dimensions ? ListingScorer::dimensions($l->dimensions) : ListingScorer::dimensions($l->title.' '.$l->body);
+        if (! $dims && in_array($l->fit['status'] ?? null, ['unknown', null], true) && ($l->fit['label'] ?? '') !== 'Size not needed') {
             $asks[] = 'the measurements (width, depth and height)';
         }
         if ($item?->min_weight_lbs && ! $l->weight_limit_lbs) {
@@ -57,7 +57,7 @@ class SellerMessage
                 'sofa' => "the seat depth and back height ({$tall})",
                 'stools' => 'the seat height',
                 'office' => "whether the seat and back adjust ({$tall})",
-                'bunk-bed' => 'the overall height',
+                'bunk-bed' => count($dims) >= 3 ? null : 'the overall height',
                 default => null,
             };
             $asks = array_values(array_filter($asks));
@@ -68,7 +68,7 @@ class SellerMessage
             $lines[] = 'If so, could you send me '.self::join($asks).'?';
         }
         if ($slug && isset(self::ITEM_ASKS[$slug])) {
-            $lines[] = 'Also, '.self::ITEM_ASKS[$slug];
+            $lines[] = $asks ? 'Also, '.self::ITEM_ASKS[$slug] : ucfirst(self::ITEM_ASKS[$slug]);
         }
         $lines[] = ($own ? "I'm in Fitchburg and can" : "I'm local and can").' pick it up this week. Thanks!';
 

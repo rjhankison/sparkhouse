@@ -23,7 +23,7 @@
     </td></tr>
     @foreach ($matches as $m)
         <tr><td style="padding:6px 0">
-            <a href="{{ $swipeUrl }}" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e7e5e4;border-radius:14px;overflow:hidden">
+            <a href="{{ $matchUrl($m) }}" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e7e5e4;border-radius:14px;overflow:hidden">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
                     @if ($m->image_url)
                         <td width="112" style="width:112px"><img src="{{ $m->image_url }}" width="112" height="112" alt="" style="display:block;width:112px;height:112px;object-fit:cover"></td>

@@ -55,6 +55,13 @@ class FriendsTest extends TestCase
         $this->get('/login')->assertSee('Sparkhouse');
         $this->withUnencryptedCookie('upthrift', '1')->get('/login')->assertSee('Upthrift');
 
+        // A signed-out friend tapping an email link gets the Upthrift sign-in, then the match.
+        $r = $this->get('/swipe?m=5&brand=upthrift');
+        $r->assertRedirect()->assertCookie('upthrift', '1', false);
+        $this->assertStringContainsString('brand=upthrift', $r->headers->get('Location'));
+        $this->get($r->headers->get('Location'))->assertSee('Upthrift')->assertDontSee('Sparkhouse');
+        $this->assertStringContainsString('m=5', (string) session('url.intended'));
+
         $this->actingAs(User::factory()->create())->get('/manifest.webmanifest')->assertJsonFragment(['name' => 'Sparkhouse']);
     }
 
@@ -217,6 +224,13 @@ class FriendsTest extends TestCase
         $this->assertStringContainsString('Start swiping', $html);
         $this->assertStringContainsString('https://app.test/swipe?brand=upthrift', $html);
         $this->assertStringContainsString('Upthrift', $html);
+        $this->assertStringContainsString('https://app.test/swipe?m='.$match->id.'&amp;brand=upthrift', $html);
+
+        // That link opens the match on its own card, even when others score higher.
+        Listing::withoutGlobalScopes()->create(['wishlist_item_id' => $sofa->id, 'source' => 'craigslist', 'external_id' => 'cl-top', 'url' => 'https://x.test/top', 'title' => 'Top scorer sofa', 'price' => 100, 'score' => 15, 'status' => 'new', 'notified_at' => now(), 'first_seen_at' => now(), 'last_seen_at' => now()]);
+        $this->actingAs($jen->fresh());
+        Livewire::withQueryParams(['m' => $match->id])->test(Swipe::class)->assertSee($match->title)->assertDontSee('Top scorer sofa');
+        Livewire::withQueryParams([])->test(Swipe::class)->assertSee('Top scorer sofa');
 
         // Sent once; the evening roundup only has new strong matches.
         $this->artisan('sparkhouse:friends')->assertSuccessful();

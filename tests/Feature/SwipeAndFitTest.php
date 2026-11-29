@@ -178,6 +178,15 @@ class SwipeAndFitTest extends TestCase
         $this->assertStringContainsString('weight limit for the top bunk', $msg);
         $this->assertStringContainsString('ladder', $msg);
         $this->assertSame('+16085550142', app(SellerMessage::class)->phone($bunk));
+
+        // Photos and sizes already in the listing are not asked for again.
+        $bunk->update(['image_url' => 'https://images.test/bunk.jpg', 'body' => 'Solid oak, 80" x 42" x 65" tall.']);
+        $msg = app(SellerMessage::class)->for($bunk->fresh());
+        $this->assertStringNotContainsString('photos', $msg);
+        $this->assertStringNotContainsString('measurements', $msg);
+        $this->assertStringNotContainsString('overall height', $msg);
+        $this->assertStringContainsString('weight limit for the top bunk', $msg);
+        $bunk->update(['body' => 'Solid oak, converts to twins. Call 608-555-0142.', 'image_url' => null]);
         $page->assertSee('mail.google.com/mail/?view=cm', false)->assertSee('sms:+16085550142', false);
 
         $page->call('markAsked', $bunk->id)->assertSee('Asked');

@@ -32,6 +32,8 @@ class FriendMatches extends Mailable
 
         return new Content(view: 'mail.friend-matches', with: [
             'swipeUrl' => $base.'/swipe?brand=upthrift',
+            // Each match opens on its own card in Swipe (after signing in, if needed).
+            'matchUrl' => fn ($m) => $base.'/swipe?m='.$m->id.'&brand=upthrift',
             'styleUrl' => $base.'/my-style?brand=upthrift',
         ]);
     }

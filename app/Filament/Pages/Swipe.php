@@ -58,6 +58,10 @@ class Swipe extends Page
     /** swipe | later */
     public string $tab = 'swipe';
 
+    /** A match to show first (from a link in an email: /swipe?m=123). Cleared once it's decided. */
+    #[\Livewire\Attributes\Url(as: 'm')]
+    public ?int $show = null;
+
     /** Kept listing whose "contact the seller" sheet is open (right after a right swipe). */
     public ?int $contactFor = null;
 
@@ -202,7 +206,11 @@ class Swipe extends Page
     protected function getViewData(): array
     {
         $q = self::queue($this->itemId);
-        $current = $this->askFor ? Listing::with('wishlistItem')->find($this->askFor) : $q->first();
+        $linked = $this->show ? (clone $q)->whereKey($this->show)->first() : null;
+        if ($this->show && ! $linked) {
+            $this->show = null; // already decided, or not theirs
+        }
+        $current = $this->askFor ? Listing::with('wishlistItem')->find($this->askFor) : ($linked ?? $q->first());
         $contact = $this->contactFor ? Listing::with('wishlistItem')->find($this->contactFor) : null;
 
         $messages = app(SellerMessage::class);
