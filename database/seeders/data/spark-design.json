@@ -388,6 +388,7 @@
      "kind": "rug",
      "code": "GR.4",
      "size": "8' x 10'",
+     "wishlist_id": "rug",
      "look_for": "vintage-wash or flat-weave, rust/olive/charcoal"
     },
     {
@@ -400,6 +401,7 @@
      "kind": "decor",
      "code": "GR.5",
      "size": "20\" pot, 5-6 ft tall",
+     "wishlist_id": "tall-plant",
      "note": "Softens the line from the front door to the sofa",
      "shape": "circle"
     },
@@ -452,6 +454,7 @@
      "kind": "decor",
      "code": "GR.9",
      "size": "front window ~9'2\" (110\") W + 2 side windows",
+     "wishlist_id": "curtains",
      "note": "Front and both side windows, for daytime movies"
     },
     {
@@ -491,6 +494,7 @@
      "kind": "decor",
      "code": "GR.12",
      "size": "20\" pot, 5-6 ft tall",
+     "wishlist_id": "tall-plant",
      "note": "Marks the corner where the Great Room ends",
      "shape": "circle"
     },
