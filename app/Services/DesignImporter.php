@@ -94,6 +94,8 @@ class DesignImporter
             ])->values()->all();
 
             $updates = [
+                // Reviewed once Rich has walked through it; a room built from several design blocks needs one of them reviewed.
+                'reviewed' => collect($srcs)->contains(fn ($s) => ! empty($s['reviewed'])),
                 'design_keys' => collect($srcs)->pluck('id')->all(),
                 'layouts' => $layouts,
                 'palette' => $palette ?: $room->palette,

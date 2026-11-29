@@ -47,7 +47,7 @@ class ShareTest extends TestCase
         $res->assertSee('Great Room: what we')->assertSee('GR.1')->assertSee('L sectional')->assertSee('I found one')
             ->assertSee('data-lb="ex-gr-1"', false)->assertSee('Examples of the look coming soon');
         // Private things stay private: no address, budgets (off by default), notes, matches or the rest of the app.
-        $res->assertDontSee('Spark St')->assertDontSee('Evoke')->assertDontSee('Up to $400')->assertDontSee('/swipe')->assertDontSee('Smoke- and pet-free');
+        $res->assertSee('2741 Spark St')->assertDontSee('Evoke')->assertDontSee('Up to $400')->assertDontSee('/swipe')->assertDontSee('Smoke- and pet-free');
         $link->update(['show_budget' => true]);
         $this->get('/share/'.$link->token)->assertSee('Up to $400');
         $link->update(['active' => false]);
@@ -61,8 +61,11 @@ class ShareTest extends TestCase
         $link = ShareLink::create(['label' => 'Sister']);
         $this->get('/share/'.$link->token)->assertOk()->assertSee('The new house')
             ->assertSee('Great Room')->assertSee('Bedroom #2')->assertSee('/share/'.$link->token.'/bedroom-2', false)
-            ->assertSee('examples coming soon')->assertDontSee('Front Porch');
-        $this->get('/share/'.$link->token.'/bedroom-2')->assertOk()->assertSee('Bedroom #2: what we')->assertSee('B2.1')->assertSee('The whole house');
+            ->assertSee('Dec 2 to Dec 17')->assertSee('2741 Spark St')
+            ->assertSee('class="room "', false)->assertSee('class="room later"', false)->assertSee('not planned yet')->assertDontSee('Front Porch');
+        $this->assertTrue($this->greatRoom()->reviewed);
+        $this->assertFalse(Room::where('name', 'Bedroom #2')->first()->reviewed);
+        $this->get('/share/'.$link->token.'/bedroom-2')->assertOk()->assertSee('Bedroom #2: what we')->assertSee('planned this room yet')->assertSee('B2.1')->assertSee('The whole house');
         $this->get('/share/'.$link->token.'/attic')->assertNotFound();
         // A room link can't open other rooms.
         $room = ShareLink::create(['room_id' => $this->greatRoom()->id]);

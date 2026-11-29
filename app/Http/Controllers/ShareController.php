@@ -7,6 +7,7 @@ use App\Models\Find;
 use App\Models\Piece;
 use App\Models\Room;
 use App\Models\ShareLink;
+use App\Services\HousePhotos;
 use App\Services\Ntfy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -15,9 +16,9 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Shared pages (no login): a house overview linking to each room, or one room. Each room shows
- * what it needs by code, sizes and the looks Rich kept.
- * Nothing else from the app: no address, notes, matches, sellers or prices paid.
+ * Shared pages (no login): a house overview (address, move-in window, listing photos, rooms) linking
+ * to each room, or one room. Each room shows what it needs by code, sizes and the looks Rich kept.
+ * Nothing else from the app: no notes, matches, sellers or budgets (unless the link shows budgets).
  */
 class ShareController extends Controller
 {
@@ -39,7 +40,9 @@ class ShareController extends Controller
         $rooms = $link->rooms()->load(['pieces.examples' => fn ($q) => $q->where('status', 'kept')]);
         $plan = Storage::disk('public')->exists('house/plan-page2.png') ? Storage::disk('public')->url('house/plan-page2.png') : null;
 
-        return $this->private(response()->view('share.house', ['link' => $link, 'rooms' => $rooms, 'plan' => $plan]));
+        $photos = collect(HousePhotos::stored())->map(fn ($p) => ['url' => Storage::disk('public')->url($p['path']), 'caption' => $p['caption']])->all();
+
+        return $this->private(response()->view('share.house', ['link' => $link, 'rooms' => $rooms, 'plan' => $plan, 'photos' => $photos]));
     }
 
     public function room(string $token, string $slug)
@@ -56,7 +59,9 @@ class ShareController extends Controller
     {
         $pieces = $room->pieces()->with(['examples' => fn ($q) => $q->where('status', 'kept')])->get();
 
-        return $this->private(response()->view('share.room', ['link' => $link, 'room' => $room, 'pieces' => $pieces]));
+        $photos = collect($room->photos ?? [])->map(fn ($p) => ['url' => Storage::disk('public')->url($p['path']), 'caption' => $p['caption'] ?? ''])->all();
+
+        return $this->private(response()->view('share.room', ['link' => $link, 'room' => $room, 'pieces' => $pieces, 'photos' => $photos]));
     }
 
     private function private($response)

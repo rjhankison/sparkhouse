@@ -59,6 +59,11 @@
         .room img, .room .ph { width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: .6rem; background: var(--soft); }
         .room h2 { font-size: 1.05rem; }
         .room .go { color: var(--accent); font-size: 1.6rem; font-weight: 700; padding-right: .3rem; }
+        .room.later { opacity: .45; filter: grayscale(1); background: transparent; }
+        .addr { margin: .5rem 0 0; font-size: .95rem; }
+        .photos { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px; }
+        .photos a { flex: 0 0 auto; scroll-snap-align: start; }
+        .photos img { height: 11rem; width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .7rem; display: block; background: var(--line); }
         .floor { font-size: .75rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: .5rem 0 -.25rem; }
     </style>
 </head>
@@ -66,8 +71,18 @@
 <main>
     <header>
         <h1>The new house: what we're looking for</h1>
+        <p class="addr"><strong>{{ config('sparkhouse.address') }}</strong><br>Moving in {{ \Illuminate\Support\Carbon::parse(config('sparkhouse.early_access'))->format('M j') }} to {{ \Illuminate\Support\Carbon::parse(config('sparkhouse.move_in'))->format('M j') }}: things can go in from {{ \Illuminate\Support\Carbon::parse(config('sparkhouse.early_access'))->format('D, M j') }}, official move-in around {{ \Illuminate\Support\Carbon::parse(config('sparkhouse.move_in'))->format('M j') }}.</p>
         <p class="lede">Tap a room to see what it needs, the sizes that fit, and examples of the look. If you spot something secondhand, tap <strong>I found one</strong> on that piece and send a link or a few photos. Thank you!</p>
     </header>
+
+    @if ($photos)
+        <div class="photos">
+            @foreach ($photos as $ph)
+                <a href="{{ $ph['url'] }}" data-lb="house" data-cap="{{ $ph['caption'] }}"><img src="{{ $ph['url'] }}" alt="{{ $ph['caption'] }}" loading="lazy"></a>
+            @endforeach
+        </div>
+        <p class="muted" style="margin-top:-.5rem">{{ count($photos) }} photos from the listing · tap to flip through</p>
+    @endif
 
     @if ($plan)
         <a class="plan" href="{{ $plan }}" data-lb="plan" data-cap="Floor plan: main floor and upstairs"><img src="{{ $plan }}" alt="Floor plan, main floor and upstairs"><span>Floor plan · tap to zoom</span></a>
@@ -82,11 +97,11 @@
                     $kept = $r->pieces->sum(fn ($p) => $p->examples->count());
                     $size = PlanRooms::ROOMS[$r->name]['size'] ?? null;
                 @endphp
-                <a class="room" href="{{ $link->roomPath($r) }}">
+                <a class="room {{ $r->reviewed ? '' : 'later' }}" href="{{ $link->roomPath($r) }}">
                     @if ($card)<img src="{{ Storage::disk('public')->url($card) }}" alt="" loading="lazy">@else<span class="ph"></span>@endif
                     <span>
                         <strong style="display:block;font-size:1.05rem">{{ $r->name }}</strong>
-                        <span class="muted">@if ($size){{ $size }} · @endif{{ $r->pieces->count() }} {{ \Illuminate\Support\Str::plural('piece', $r->pieces->count()) }}@if ($kept) · {{ $kept }} {{ \Illuminate\Support\Str::plural('example', $kept) }}@else · examples coming soon @endif</span>
+                        <span class="muted">@if ($size){{ $size }} · @endif{{ $r->pieces->count() }} {{ \Illuminate\Support\Str::plural('piece', $r->pieces->count()) }}@if (! $r->reviewed) · <em>not planned yet</em> @elseif ($kept) · {{ $kept }} {{ \Illuminate\Support\Str::plural('example', $kept) }}@endif</span>
                     </span>
                     <span class="go" aria-hidden="true">›</span>
                 </a>

@@ -26,6 +26,9 @@
         .thanks { background: var(--soft); border: 1px solid var(--accent); border-radius: .8rem; padding: .8rem 1rem; font-weight: 600; }
         .plan { display: grid; gap: .3rem; color: var(--muted); font-size: .8rem; }
         .plan img { width: 100%; background: #fff; border-radius: .7rem; border: 1px solid var(--line); }
+        .photos { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px; }
+        .photos a { flex: 0 0 auto; scroll-snap-align: start; }
+        .photos img { height: 9.5rem; width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .7rem; display: block; background: var(--line); }
         .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
         .chips a { padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--soft); color: var(--accent); text-decoration: none; }
         main > *, .piece > * { min-width: 0; }
@@ -67,8 +70,20 @@
     <header>
         @if ($link->isHouse())<a href="/share/{{ $link->token }}" style="color:var(--accent);font-weight:600;text-decoration:none">‹ The whole house</a>@endif
         <h1>{{ $room->name }}: what we're looking for</h1>
+        <p class="lede" style="margin-top:.2rem">{{ config('sparkhouse.address') }} · {{ \App\Support\PlanRooms::ROOMS[$room->name]['size'] ?? '' }}</p>
         <p class="lede">Each numbered piece is a spot on the plan. If you spot one secondhand (Facebook Marketplace, a thrift store, a garage sale), tap <strong>I found one</strong> and send a link or a few photos. Thank you!</p>
     </header>
+
+    @if (! $room->reviewed)
+        <p class="thanks" style="border-color:var(--line);background:transparent;font-weight:500">Rich hasn't planned this room yet, so details may change. Finds are still welcome.</p>
+    @endif
+    @if ($photos)
+        <div class="photos">
+            @foreach ($photos as $ph)
+                <a href="{{ $ph['url'] }}" data-lb="room-photos" data-cap="{{ $ph['caption'] }}"><img src="{{ $ph['url'] }}" alt="{{ $ph['caption'] }}" loading="lazy"></a>
+            @endforeach
+        </div>
+    @endif
 
     @if (request('sent'))
         <p class="thanks" id="sent">Got it, thank you! Rich just got a notification.</p>

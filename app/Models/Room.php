@@ -11,7 +11,7 @@ class Room extends Model
 
     protected function casts(): array
     {
-        return ['ideas' => 'array', 'palette' => 'array', 'materials' => 'array', 'style_images' => 'array', 'photos' => 'array', 'design_keys' => 'array', 'layouts' => 'array', 'is_guess' => 'boolean'];
+        return ['ideas' => 'array', 'palette' => 'array', 'materials' => 'array', 'style_images' => 'array', 'photos' => 'array', 'design_keys' => 'array', 'layouts' => 'array', 'is_guess' => 'boolean', 'reviewed' => 'boolean'];
     }
 
     public function sizeLabel(): ?string
