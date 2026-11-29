@@ -117,6 +117,26 @@ class Swipe extends Page
         $this->contactFor = $id;
     }
 
+    /** The seller's number or email, pasted from Craigslist's Reply panel. */
+    public function saveSellerContact(int $id, string $pasted): void
+    {
+        $l = Listing::find($id); // their own only
+        $contact = SellerMessage::parseContact($pasted);
+        if (! $l || ! $contact) {
+            Notification::make()->title('That doesn\'t look like a phone number or email')->warning()->send();
+
+            return;
+        }
+        $l->update($contact);
+    }
+
+    public function forgetSellerContact(int $id, string $which): void
+    {
+        if (in_array($which, ['seller_phone', 'seller_email'], true)) {
+            Listing::find($id)?->update([$which => null]);
+        }
+    }
+
     public function closeContact(): void
     {
         $this->contactFor = null;
@@ -242,6 +262,9 @@ class Swipe extends Page
             'later' => $later,
             'message' => fn (Listing $l) => $messages->for($l),
             'sms' => fn (Listing $l) => $messages->smsUrl($l),
+            'mailto' => fn (Listing $l) => $messages->mailUrl($l),
+            'phone' => fn (Listing $l) => $messages->phone($l),
+            'subject' => fn (Listing $l) => $messages->subject($l),
             'left' => $q->count(),
             'items' => WishlistItem::where('active', true)->whereHas('listings', fn (Builder $query) => $query->where('status', 'new')->whereNull('decided_at')
                 // Ones Rich added by link always show, first.

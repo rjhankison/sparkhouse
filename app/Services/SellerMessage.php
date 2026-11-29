@@ -75,9 +75,12 @@ class SellerMessage
         return implode(' ', $lines);
     }
 
-    /** A phone number in the listing, if the seller put one in the description. */
+    /** The seller's number: pasted from Craigslist's Reply panel, else one in the description. */
     public function phone(Listing $l): ?string
     {
+        if ($l->seller_phone) {
+            return $l->seller_phone;
+        }
         if (preg_match('/(?<!\d)\(?([2-9]\d{2})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})(?!\d)/', $l->title.' '.$l->body, $m)) {
             return "+1{$m[1]}{$m[2]}{$m[3]}";
         }
@@ -90,6 +93,46 @@ class SellerMessage
         $phone = $this->phone($l);
 
         return $phone ? "sms:{$phone}&body=".rawurlencode($this->for($l)) : null;
+    }
+
+    public function subject(Listing $l): string
+    {
+        return Str::limit($l->title, 70).($this->site($l) ? ' ('.$this->site($l).')' : '');
+    }
+
+    /** mailto: with the seller's pasted relay address, subject and the message filled in. */
+    public function mailUrl(Listing $l): ?string
+    {
+        return $l->seller_email
+            ? 'mailto:'.$l->seller_email.'?subject='.rawurlencode($this->subject($l)).'&body='.rawurlencode($this->for($l))
+            : null;
+    }
+
+    /**
+     * Whatever was pasted from the Reply panel, as ['seller_phone' => '+16085551234'] or ['seller_email' => '...'].
+     * Null if it's neither.
+     */
+    public static function parseContact(string $pasted): ?array
+    {
+        $v = trim($pasted);
+        if (preg_match('/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i', $v, $m)) {
+            return ['seller_email' => mb_strtolower($m[0])];
+        }
+        $digits = preg_replace('/\D/', '', $v);
+        if (strlen($digits) === 11 && $digits[0] === '1') {
+            $digits = substr($digits, 1);
+        }
+        if (strlen($digits) === 10 && $digits[0] >= '2') {
+            return ['seller_phone' => '+1'.$digits];
+        }
+
+        return null;
+    }
+
+    /** "+16085551234" as "(608) 555-1234". */
+    public static function prettyPhone(?string $p): ?string
+    {
+        return $p && preg_match('/^\+1(\d{3})(\d{3})(\d{4})$/', $p, $m) ? "({$m[1]}) {$m[2]}-{$m[3]}" : $p;
     }
 
     public function telUrl(Listing $l): ?string

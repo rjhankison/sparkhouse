@@ -86,20 +86,32 @@ class SwipeAndFitTest extends TestCase
             ->assertSet('contactFor', $l->id)
             ->assertSee('Message the seller?')
             ->assertSee('Is your rust tweed sectional still available?')
-            ->assertSee('Text the seller')->assertSee('tel:+16085550142', false)
-            ->assertSee('reply on Craigslist')
-            ->assertSee('Email instead (Gmail or Mail)')
+            ->assertSee('Text (608) 555-0142')->assertSee('sms:+16085550142&amp;body=', false)
+            ->assertSee('chat on Craigslist')
+            ->assertSee('copy</strong> next to the email', false)
             ->call('contacted', $l->id)
             ->assertSet('contactFor', null);
         $this->assertNotNull($l->fresh()->contacted_at);
         $this->assertSame('interested', $l->fresh()->status);
 
-        // No phone: the Craigslist reply is the main button; "Not now" just moves on.
+        // No phone: get it from Craigslist's Reply panel and paste it; then Text is the first button.
         $m = $this->listing('sofa', 'Gray sofa');
-        Livewire::test(Swipe::class)->call('keep', $m->id)
-            ->assertDontSee('Text the seller')->assertSee('Copy message &amp; reply on Craigslist', false)
-            ->call('closeContact')->assertSet('contactFor', null);
+        $page = Livewire::test(Swipe::class)->call('keep', $m->id)
+            ->assertDontSee('Text (')->assertSee('Get their number (or email)')->assertSee('Copy message &amp; chat on Craigslist', false)
+            ->call('saveSellerContact', $m->id, ' (608) 886-4598 ')
+            ->assertSee('Text (608) 886-4598')->assertSee('sms:+16088864598&amp;body=', false)->assertDontSee('Get their number (or email)');
+        $this->assertSame('+16088864598', $m->fresh()->seller_phone);
+        $page->call('saveSellerContact', $m->id, 'bd76abc@sale.craigslist.org')
+            ->assertSee('Email the seller')->assertSee('mailto:bd76abc@sale.craigslist.org?subject=', false)->assertDontSee('next to the email');
+        $this->assertSame('bd76abc@sale.craigslist.org', $m->fresh()->seller_email);
+        $page->call('saveSellerContact', $m->id, 'hello there')->assertNotified();
+        $page->call('forgetSellerContact', $m->id, 'seller_phone')->assertDontSee('Text (608)');
+        $page->call('closeContact')->assertSet('contactFor', null);
         $this->assertNull($m->fresh()->contacted_at);
+
+        // Someone else's listing can't be changed.
+        $this->assertNull(\App\Services\SellerMessage::parseContact('call me'));
+        $this->assertSame(['seller_phone' => '+16085550142'], \App\Services\SellerMessage::parseContact('+1 608.555.0142'));
     }
 
     public function test_reads_labeled_sizes(): void

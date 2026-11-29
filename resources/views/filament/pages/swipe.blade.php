@@ -20,18 +20,27 @@
         </div>
 
         @if ($contact)
-            {{-- Right after a keep: message the seller in as few taps as possible. Craigslist hides the
-                 seller's relay address behind its Reply button (and captchas), so we copy the message and open the listing. --}}
+            {{-- Right after a keep: message the seller in as few taps as possible. Text first, then email, then
+                 Craigslist's own chat. Craigslist hides the seller's number and relay email behind Reply (and
+                 sometimes a captcha), so the app never fetches them: Rich copies one there and pastes it here once. --}}
             @php
                 $msg = $message($contact);
                 $where = $site($contact);
+                $ph = $phone($contact);
+                $subj = $subject($contact);
             @endphp
             <div class="sw-sheet" wire:key="contact-{{ $contact->id }}"
-                 x-data="{ body: @js($msg), copied: false,
+                 x-data="{ body: @js($msg), copied: false, pasting: false, typed: '', manual: false,
                     copy() { const t = this.body; const done = () => { this.copied = true; setTimeout(() => this.copied = false, 2500) };
                         if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(t).then(done).catch(() => this.fallback(t, done)) } this.fallback(t, done) },
                     fallback(t, done) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done() } catch (e) {} a.remove() },
-                    copyAndOpen(url) { this.copy(); window.open(url, '_blank', 'noopener') } }">
+                    copyAndOpen(url) { this.copy(); window.open(url, '_blank', 'noopener') },
+                    paste() { if (! (navigator.clipboard && navigator.clipboard.readText)) { this.manual = true; return }
+                        this.pasting = true; navigator.clipboard.readText().then(t => $wire.saveSellerContact({{ $contact->id }}, t)).catch(() => this.manual = true).finally(() => this.pasting = false) },
+                    save() { if (this.typed.trim()) { $wire.saveSellerContact({{ $contact->id }}, this.typed); this.typed = ''; this.manual = false } },
+                    smsHref(n) { return 'sms:' + n + '&body=' + encodeURIComponent(this.body) },
+                    mailHref(to) { return 'mailto:' + to + '?subject=' + encodeURIComponent(@js($subj)) + '&body=' + encodeURIComponent(this.body) },
+                    gmailHref(to) { return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(@js($subj)) + '&body=' + encodeURIComponent(this.body) } }">
                 <div class="sw-sheet-head">
                     @if ($contact->image_url)<img src="{{ $contact->image_url }}" alt="">@endif
                     <div>
@@ -40,24 +49,55 @@
                     </div>
                 </div>
                 <p class="sw-q">Message the seller?</p>
-                <textarea class="sw-note" rows="6" x-model="body" aria-label="Message to the seller">{{ $msg }}</textarea>
+                <textarea class="sw-note" rows="5" x-model="body" aria-label="Message to the seller">{{ $msg }}</textarea>
                 <div class="sw-contact">
-                    @if ($sms($contact))
-                        <a class="sw-cbtn primary" :href="'{{ 'sms:'.app(\App\Services\SellerMessage::class)->phone($contact) }}&body=' + encodeURIComponent(body)" href="{{ $sms($contact) }}">
-                            <x-filament::icon icon="heroicon-m-chat-bubble-left-right" class="h-5 w-5" /> Text the seller
+                    @if ($ph)
+                        <a class="sw-cbtn primary" :href="smsHref(@js($ph))" href="{{ $sms($contact) }}" x-on:click="copy()">
+                            <x-filament::icon icon="heroicon-m-chat-bubble-left-right" class="h-5 w-5" /> Text {{ \App\Services\SellerMessage::prettyPhone($ph) }}
                         </a>
-                        <a class="sw-cbtn" href="{{ $tel($contact) }}"><x-filament::icon icon="heroicon-m-phone" class="h-5 w-5" /> Call</a>
+                    @endif
+                    @if ($contact->seller_email)
+                        <a class="sw-cbtn {{ $ph ? '' : 'primary' }}" :href="mailHref(@js($contact->seller_email))" href="{{ $mailto($contact) }}" x-on:click="copy()">
+                            <x-filament::icon icon="heroicon-m-envelope" class="h-5 w-5" /> Email the seller
+                        </a>
+                        <a class="sw-cbtn" :href="gmailHref(@js($contact->seller_email))" target="_blank" rel="noopener">
+                            <x-filament::icon icon="heroicon-m-envelope-open" class="h-5 w-5" /> Email in Gmail
+                        </a>
+                    @endif
+                    @if (! $ph || ! $contact->seller_email)
+                        <div class="sw-getcontact">
+                            @if (! $ph && ! $contact->seller_email)
+                                <p class="sw-q" style="margin:0">Get their number (or email)</p>
+                            @endif
+                            <ol class="sw-steps">
+                                @if ($contact->url && $where)
+                                    <li><a href="{{ $contact->url }}" target="_blank" rel="noopener" x-on:click="copy()">Open it on {{ $where }}</a>, tap <strong>reply</strong>, then <strong>copy</strong> next to {{ $ph ? 'the email' : 'text (or email)' }}.</li>
+                                @endif
+                                <li>Come back and
+                                    <button type="button" class="sw-linkbtn" x-on:click="paste()" :disabled="pasting">paste it here</button>.
+                                    <span x-show="manual" x-cloak class="sw-pasterow">
+                                        <input type="text" class="sw-note" x-model="typed" x-on:keydown.enter.prevent="save()" placeholder="(608) 555-1234 or …@sale.craigslist.org" autocomplete="off" aria-label="Seller's number or email">
+                                        <button type="button" class="sw-linkbtn" x-on:click="save()">Save</button>
+                                    </span>
+                                    <button type="button" class="sw-linkbtn muted" x-show="! manual" x-on:click="manual = true">or type it</button>
+                                </li>
+                            </ol>
+                        </div>
                     @endif
                     @if ($where && $contact->url)
-                        <button type="button" class="sw-cbtn {{ $sms($contact) ? '' : 'primary' }}" x-on:click="copyAndOpen(@js($contact->url))">
-                            <x-filament::icon icon="heroicon-m-arrow-top-right-on-square" class="h-5 w-5" /> Copy message &amp; reply on {{ $where }}
+                        <button type="button" class="sw-cbtn {{ ($ph || $contact->seller_email) ? '' : 'primary' }}" x-on:click="copyAndOpen(@js($contact->url))">
+                            <x-filament::icon icon="heroicon-m-arrow-top-right-on-square" class="h-5 w-5" /> Copy message &amp; chat on {{ $where }}
                         </button>
                     @endif
                     <button type="button" class="sw-cbtn" x-on:click="copy()"><x-filament::icon icon="heroicon-m-clipboard" class="h-5 w-5" /> <span x-text="copied ? 'Copied' : 'Copy message'">Copy message</span></button>
                 </div>
-                <p class="sw-hint" style="text-align:left" x-show="copied" x-cloak>Copied. On {{ $where ?? 'the listing' }}, tap Reply and paste it.</p>
-                @if ($where === 'Craigslist')
-                    @include('filament.pages.partials.ask-seller', ['l' => $contact, 'open' => false, 'label' => 'Email instead (Gmail or Mail)'])
+                <p class="sw-hint" style="text-align:left" x-show="copied" x-cloak>The message is copied too, in case you need to paste it.</p>
+                @if ($contact->seller_phone || $contact->seller_email)
+                    <p class="sw-meta">
+                        Saved from {{ $where ?? 'the listing' }}:
+                        @if ($contact->seller_phone){{ \App\Services\SellerMessage::prettyPhone($contact->seller_phone) }} <button type="button" class="sw-linkbtn muted" wire:click="forgetSellerContact({{ $contact->id }}, 'seller_phone')">remove</button>@endif
+                        @if ($contact->seller_email){{ $contact->seller_email }} <button type="button" class="sw-linkbtn muted" wire:click="forgetSellerContact({{ $contact->id }}, 'seller_email')">remove</button>@endif
+                    </p>
                 @endif
                 <div class="sw-sheet-actions">
                     <button type="button" class="sw-undo" wire:click="closeContact">Not now</button>
@@ -337,6 +377,12 @@
         .sw-loc { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; font-weight: 600; color: inherit; text-decoration: none; min-width: 0; }
         .sw-loc.muted { color: rgb(120 113 108); font-weight: 400; }
         .sw-open { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; font-weight: 700; padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--primary-600); color: var(--primary-600); text-decoration: none; white-space: nowrap; }
+        .sw-getcontact { border: 1px dashed rgb(214 211 209); border-radius: .75rem; padding: .6rem .75rem; font-size: .9rem; }
+        .sw-getcontact .sw-steps { margin: .25rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+        .sw-linkbtn { color: rgb(29 107 82); font-weight: 600; text-decoration: underline; background: none; border: 0; padding: 0; cursor: pointer; }
+        .sw-linkbtn.muted { color: rgb(120 113 108); font-weight: 400; }
+        .sw-pasterow { display: flex; gap: .4rem; align-items: center; margin-top: .3rem; }
+        .sw-pasterow input { flex: 1; min-width: 0; }
         .sw-contact { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr); }
         .sw-cbtn { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .7rem 1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; border: 1px solid rgb(120 113 108 / .4); text-align: center; }
         .sw-cbtn.primary { background: var(--primary-600); border-color: var(--primary-600); color: #fff; }

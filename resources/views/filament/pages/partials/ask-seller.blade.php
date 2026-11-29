@@ -5,7 +5,7 @@
 {{-- Craigslist shows the seller's relay address only after you tap Reply (sometimes behind a captcha),
      so the app never fetches it. Paste it here and the Gmail and Mail links fill in "To". --}}
 <details class="sw-ask" @if ($open) open @endif
-         x-data="{ copied: false, to: '', subject: @js($subject), body: @js($msg),
+         x-data="{ copied: false, to: @js($l->seller_email ?? ''), subject: @js($subject), body: @js($msg),
             gmail() { return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(this.to.trim()) + '&su=' + encodeURIComponent(this.subject) + '&body=' + encodeURIComponent(this.body) },
             gmailApp() { return 'googlegmail:///co?to=' + encodeURIComponent(this.to.trim()) + '&subject=' + encodeURIComponent(this.subject) + '&body=' + encodeURIComponent(this.body) },
             mail() { return 'mailto:' + encodeURIComponent(this.to.trim()) + '?subject=' + encodeURIComponent(this.subject) + '&body=' + encodeURIComponent(this.body) } }">
