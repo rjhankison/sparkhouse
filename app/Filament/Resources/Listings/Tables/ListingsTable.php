@@ -45,7 +45,8 @@ class ListingsTable
                     ->grow()
                     ->weight('medium')
                     ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true)
-                    ->description(fn (Listing $r) => $r->wishlistItem?->label()),
+                    // "Bunk bed · New · Harriet Bee · Even Kids Bunk bed" when Craigslist lists them.
+                    ->description(fn (Listing $r) => collect([$r->wishlistItem?->label(), ...array_values($r->detailList())])->filter()->implode(' · ')),
                 TextColumn::make('suggested_room')->visible(fn () => \App\Models\User::viewerIsOwner())
                     ->label('Room idea')
                     ->badge()

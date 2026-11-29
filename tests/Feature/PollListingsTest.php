@@ -55,6 +55,11 @@ class PollListingsTest extends TestCase
         $this->assertSame(1, PollRun::count());
         $this->assertTrue(Listing::where('status', 'rejected')->where('title', 'like', '%Barbie%')->exists());
         $this->assertSame(800, Listing::where('external_id', 'cl-7801234567')->value('weight_limit_lbs'));
+        // Craigslist's details box: stored, shown, and "new" counts in the score.
+        $bunk = Listing::where('external_id', 'cl-7801234567')->first();
+        $this->assertSame(['condition' => 'new', 'make / manufacturer' => 'Harriet Bee', 'model name / number' => 'Even Kids Bunk bed'], $bunk->details);
+        $this->assertSame(['Condition' => 'New', 'Make' => 'Harriet Bee', 'Model' => 'Even Kids Bunk bed'], $bunk->detailList());
+        $this->assertContains('condition: new', $bunk->reasons);
 
         // Second run: same listings plus one new cubby listing -> exactly one push, not one per matching item.
         $html = str_replace(['7801234569', 'Kids cubby bench w/ hooks'], ['7801234570', 'Solid oak kids cubby bench w/ hooks'], file_get_contents(base_path('tests/fixtures/craigslist-search.html')));

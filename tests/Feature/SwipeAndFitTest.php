@@ -54,6 +54,30 @@ class SwipeAndFitTest extends TestCase
         ]);
     }
 
+    public function test_craigslist_details_show_on_the_card_and_older_postings_parse_too(): void
+    {
+        $this->listing('bunk-bed', 'Kids bunk bed', ['details' => ['condition' => 'new', 'make / manufacturer' => 'Harriet Bee', 'model name / number' => 'Even Kids Bunk bed', 'size / dimensions' => '80x42x65']]);
+        Livewire::test(Swipe::class)->assertSeeInOrder(['Condition', 'New', 'Make', 'Harriet Bee', 'Model', 'Even Kids Bunk bed', 'Size', '80x42x65']);
+
+        $old = '<p class="attrgroup"><span>condition: <b>like new</b></span><br><span>make / manufacturer: <b>IKEA</b></span></p>';
+        $this->assertSame(['condition' => 'like new', 'make / manufacturer' => 'IKEA'], app(\App\Services\Craigslist::class)->parseDetails($old));
+        $this->assertSame([], app(\App\Services\Craigslist::class)->parseDetails('<section id="postingbody">Nothing here</section>'));
+    }
+
+    public function test_details_backfill_fills_older_matches_and_rescoring_uses_them(): void
+    {
+        config(['sparkhouse.craigslist.delay_seconds' => 0]);
+        $l = $this->listing('bunk-bed', 'Kids bunk bed', ['score' => 12]);
+        \Illuminate\Support\Facades\Http::fake(['madison.craigslist.org/*' => \Illuminate\Support\Facades\Http::response(file_get_contents(base_path('tests/fixtures/craigslist-posting.html')))]);
+        $this->artisan('sparkhouse:fetch-details')->assertSuccessful();
+        $l->refresh();
+        $this->assertSame('Harriet Bee', $l->details['make / manufacturer']);
+        $this->assertContains('condition: new', $l->reasons);
+        // Already checked: not fetched again.
+        $this->artisan('sparkhouse:fetch-details')->assertSuccessful();
+        \Illuminate\Support\Facades\Http::assertSentCount(1);
+    }
+
     public function test_keeping_opens_the_contact_the_seller_sheet(): void
     {
         $l = $this->listing('sofa', 'Rust tweed sectional', ['body' => 'Great shape. Call or text 608-555-0142.']);

@@ -181,6 +181,13 @@
                             <a class="sw-open" href="{{ $card->url }}" target="_blank" rel="noopener noreferrer">View on {{ $src ?? 'the listing' }} <x-filament::icon icon="heroicon-m-arrow-top-right-on-square" class="h-4 w-4" /></a>
                         @endif
                     </div>
+                    @if ($card->detailList())
+                        <dl class="sw-details">
+                            @foreach ($card->detailList() as $label => $value)
+                                <div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>
+                            @endforeach
+                        </dl>
+                    @endif
                     <p class="sw-meta">Found {{ $card->first_seen_at?->diffForHumans() }}</p>
                     <div class="sw-badges">
                         @if ($fit)<span class="sw-badge {{ $fitClass }}">{{ $fit['label'] }}</span>@endif
@@ -322,6 +329,10 @@
         .sw-ex { flex: 0 0 9rem; display: grid; gap: .25rem; font-size: .75rem; line-height: 1.3; color: inherit; }
         .sw-ex img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; background: rgb(120 113 108 / .12); }
         .sw-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 600; color: rgb(29 107 82); justify-self: start; }
+        .sw-details { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin: .35rem 0 .15rem; font-size: .85rem; }
+        .sw-details div { display: flex; gap: .3rem; min-width: 0; }
+        .sw-details dt { color: rgb(120 113 108); }
+        .sw-details dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
         .sw-where { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: .15rem 0; }
         .sw-loc { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; font-weight: 600; color: inherit; text-decoration: none; min-width: 0; }
         .sw-loc.muted { color: rgb(120 113 108); font-weight: 400; }

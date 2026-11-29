@@ -143,7 +143,8 @@ class ListingScorer
      */
     public function score(array $listing, WishlistItem $item): array
     {
-        $text = mb_strtolower($listing['title'].' '.($listing['body'] ?? ''));
+        $details = $listing['details'] ?? [];
+        $text = mb_strtolower($listing['title'].' '.($listing['body'] ?? '').' '.\App\Models\Listing::detailsText($details));
         $title = mb_strtolower($listing['title']);
 
         $must = $item->must_any ?? [];
@@ -188,6 +189,21 @@ class ListingScorer
             } else {
                 return ['score' => null, 'reasons' => ['over budget'], 'weight' => null];
             }
+        }
+
+        // The seller's own "condition" field on Craigslist.
+        $condition = mb_strtolower((string) ($details['condition'] ?? ''));
+        [$cs, $cw] = match ($condition) {
+            'new' => [2, 'condition: new'],
+            'like new' => [2, 'condition: like new'],
+            'excellent' => [1, 'condition: excellent'],
+            'fair' => [-1, 'condition: fair'],
+            'salvage' => [-3, 'condition: salvage'],
+            default => [0, null],
+        };
+        if ($cw) {
+            $s += $cs;
+            $why[] = $cw;
         }
 
         if ($item->quality_matters ?? true) {

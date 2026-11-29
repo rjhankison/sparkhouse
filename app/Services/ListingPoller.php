@@ -73,6 +73,7 @@ class ListingPoller
                                 $L['body'] = $posting['body'];
                                 $L['image'] = $posting['image'];
                                 $L['images'] = $posting['images'] ?? [];
+                                $L['details'] = $posting['details'] ?? [];
                             } catch (Throwable) {
                             }
                         }
@@ -91,6 +92,7 @@ class ListingPoller
                             'images' => $L['images'] ?? null,
                             'title' => mb_substr($L['title'], 0, 250),
                             'body' => isset($L['body']) ? mb_substr($L['body'], 0, 5000) : null,
+                            'details' => $L['details'] ?? null,
                             'price' => $L['price'],
                             'location' => $L['location'],
                             'score' => $r['score'] ?? -1,

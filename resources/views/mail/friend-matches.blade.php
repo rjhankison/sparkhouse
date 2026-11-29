@@ -32,6 +32,9 @@
                     <td style="padding:10px 14px;vertical-align:top">
                         <p style="margin:0 0 2px;font-size:15px;font-weight:700;line-height:1.3">{{ \Illuminate\Support\Str::limit($m->title, 70) }}</p>
                         <p style="margin:0 0 4px;font-size:14px;color:#1d6b52;font-weight:700">{{ $m->priceLabel() }} <span style="color:#78716c;font-weight:400">· {{ $m->wishlistItem?->name }}{{ $m->location ? ' · '.$m->location : '' }}</span></p>
+                        @if ($m->detailList())
+                            <p style="margin:0 0 4px;font-size:13px;color:#44403c">{{ implode(' · ', array_values($m->detailList())) }}</p>
+                        @endif
                         <p style="margin:0;font-size:13px;color:#78716c;line-height:1.4">{{ \Illuminate\Support\Str::limit(implode(' · ', array_slice($m->reasons ?? [], 0, 3)), 110) }}</p>
                     </td>
                 </tr></table>

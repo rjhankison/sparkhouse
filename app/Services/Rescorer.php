@@ -22,7 +22,7 @@ class Rescorer
                     if (! $l->wishlistItem) {
                         continue;
                     }
-                    $L = ['title' => $l->title, 'body' => $l->body ?? '', 'price' => $l->price, 'location' => $l->location];
+                    $L = ['title' => $l->title, 'body' => $l->body ?? '', 'details' => $l->details ?? [], 'price' => $l->price, 'location' => $l->location];
                     $r = $this->scorer->score($L, $l->wishlistItem);
                     // Kept or parked matches get fresh notes and scores but keep their status.
                     // So are ones Rich added by link: he chose them, so filters never hide them.

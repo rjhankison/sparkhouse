@@ -60,6 +60,7 @@ class LinkedListing
             'price' => $in['price'] ?? $page['price'] ?? null,
             'location' => $in['location'] ?? null,
             'url' => $url,
+            'details' => $cl['details'] ?? [],
         ];
         $image = $in['image_url'] ?? $cl['image'] ?? $page['image_url'] ?? null;
         $images = $cl['images'] ?? ($image ? [$image] : null);
@@ -73,7 +74,7 @@ class LinkedListing
         $listing = Listing::updateOrCreate(['external_id' => 'link-'.substr(sha1($url), 0, 16)], [
             'wishlist_item_id' => $item->id, 'source' => self::source($url), 'url' => $url,
             'image_url' => $image, 'images' => $images,
-            'title' => mb_substr($title, 0, 250), 'body' => mb_substr($L['body'], 0, 5000) ?: null,
+            'title' => mb_substr($title, 0, 250), 'body' => mb_substr($L['body'], 0, 5000) ?: null, 'details' => $L['details'] ?: null,
             'price' => $L['price'], 'location' => $L['location'],
             'score' => $r['score'] ?? -1,
             'reasons' => $r['score'] === null ? array_merge(['added by link; it doesn\'t mention what this item\'s search looks for'], $r['reasons'] ?? []) : $r['reasons'],

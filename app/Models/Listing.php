@@ -38,6 +38,7 @@ class Listing extends Model
             'reasons' => 'array',
             'fit' => 'array',
             'images' => 'array',
+            'details' => 'array',
             'upgrades' => 'array',
             'decided_at' => 'datetime',
             'contacted_at' => 'datetime',
@@ -60,6 +61,42 @@ class Listing extends Model
     public function chats(): HasMany
     {
         return $this->hasMany(ListingChat::class)->orderBy('id');
+    }
+
+    /** Craigslist detail fields shown on cards, in this order, with friendlier names. */
+    public const DETAIL_LABELS = [
+        'condition' => 'Condition',
+        'make / manufacturer' => 'Make',
+        'model name / number' => 'Model',
+        'size / dimensions' => 'Size',
+        'color' => 'Color',
+        'material' => 'Material',
+        'year manufactured' => 'Year',
+    ];
+
+    /**
+     * The listing's details worth showing: ['Condition' => 'New', 'Make' => 'Harriet Bee', ...].
+     *
+     * @return array<string, string>
+     */
+    public function detailList(): array
+    {
+        $d = $this->details ?? [];
+        $out = [];
+        foreach (self::DETAIL_LABELS as $key => $label) {
+            if (! empty($d[$key])) {
+                $out[$label] = $key === 'condition' ? ucfirst($d[$key]) : $d[$key];
+            }
+        }
+
+        return $out;
+    }
+
+    /** "condition: new. make / manufacturer: harriet bee." for the scorer's text search. */
+    public static function detailsText(?array $details): string
+    {
+        // Condition is scored on its own, so "like new" isn't counted twice as a quality word.
+        return collect($details ?? [])->except('condition')->map(fn ($v, $k) => "{$k}: {$v}.")->implode(' ');
     }
 
     /** @return array<string> every photo, main photo first */

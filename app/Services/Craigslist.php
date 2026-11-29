@@ -46,7 +46,34 @@ class Craigslist
 
         $images = $this->parseImages($page);
 
-        return ['body' => $this->parseBody($page), 'image' => $this->parseImage($page) ?? ($images[0] ?? null), 'images' => $images];
+        return ['body' => $this->parseBody($page), 'image' => $this->parseImage($page) ?? ($images[0] ?? null), 'images' => $images, 'details' => $this->parseDetails($page)];
+    }
+
+    /**
+     * The details box on a posting, e.g. ['condition' => 'new', 'make / manufacturer' => 'Harriet Bee',
+     * 'model name / number' => 'Even Kids Bunk bed']. Handles the current layout (labl/valu spans) and
+     * the older one ("condition: <b>new</b>").
+     *
+     * @return array<string, string>
+     */
+    public function parseDetails(string $page): array
+    {
+        $out = [];
+        // Current layout: <div class="attr"><span class="labl">condition:</span><span class="valu">new</span></div>
+        if (preg_match_all('~<span[^>]*class="[^"]*\blabl\b[^"]*"[^>]*>(.*?)</span>\s*<span[^>]*class="[^"]*\bvalu\b[^"]*"[^>]*>(.*?)</span>~s', $page, $m, PREG_SET_ORDER)) {
+            foreach ($m as [, $k, $v]) {
+                $out[rtrim(mb_strtolower($this->clean($k)), ': ')] = $this->clean($v);
+            }
+        }
+        // Older layout: <p class="attrgroup"><span>condition: <b>new</b></span></p>
+        if (! $out && preg_match_all('~<p[^>]*class="[^"]*\battrgroup\b[^"]*"[^>]*>(.*?)</p>~s', $page, $groups)) {
+            preg_match_all('~<span[^>]*>\s*([^<:]{2,40}):\s*<b>(.*?)</b>\s*</span>~s', implode("\n", $groups[1]), $m, PREG_SET_ORDER);
+            foreach ($m as [, $k, $v]) {
+                $out[mb_strtolower($this->clean($k))] = $this->clean($v);
+            }
+        }
+
+        return array_slice(array_filter($out, fn ($v, $k) => $k !== '' && $v !== '' && mb_strlen($v) <= 120, ARRAY_FILTER_USE_BOTH), 0, 20, true);
     }
 
     /**

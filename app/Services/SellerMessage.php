@@ -44,7 +44,7 @@ class SellerMessage
         if (! $l->gallery()) {
             $asks[] = 'a few photos';
         }
-        $dims = $l->dimensions ? ListingScorer::dimensions($l->dimensions) : ListingScorer::dimensions($l->title.' '.$l->body);
+        $dims = $l->dimensions ? ListingScorer::dimensions($l->dimensions) : ListingScorer::dimensions($l->title.' '.$l->body.' '.Listing::detailsText($l->details));
         if (! $dims && in_array($l->fit['status'] ?? null, ['unknown', null], true) && ($l->fit['label'] ?? '') !== 'Size not needed') {
             $asks[] = 'the measurements (width, depth and height)';
         }
