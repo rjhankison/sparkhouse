@@ -42,6 +42,8 @@ class Rescorer
 
                         continue;
                     }
+                    // Keep who found it (finds from family), whatever the new reasons say.
+                    $r['reasons'] = array_values(array_unique(array_merge(array_filter($l->reasons ?? [], fn ($x) => str_starts_with((string) $x, 'found by ')), $r['reasons'] ?? [])));
                     $sg = $r['score'] !== null ? $this->suggester->suggest($L, $l->wishlistItem) : ['room' => null, 'text' => null];
                     $l->update(['suggested_room' => $sg['room'], 'suggestion' => $sg['text'], 'score' => $score, 'reasons' => $r['reasons'],
                         'status' => $status, 'fit' => $r['fit'] ?? null, 'style_score' => $r['style'] ?? null,

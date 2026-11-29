@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Filament\Resources\Finds;
+
+use App\Filament\Resources\Finds\Pages\ListFinds;
+use App\Models\Find;
+use App\Services\FindReview;
+use App\Services\Rescorer;
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Notifications\Notification;
+use Filament\Resources\Resource;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Support\Str;
+
+/** Finds sent by friends and family through a share link, waiting for Rich's review. */
+class FindResource extends Resource
+{
+    protected static ?string $model = Find::class;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGift;
+
+    protected static ?string $navigationLabel = 'Finds from family';
+
+    protected static ?int $navigationSort = 2;
+
+    public static function getNavigationBadge(): ?string
+    {
+        $n = Find::where('status', 'pending')->count();
+
+        return $n ? (string) $n : null;
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->defaultSort('created_at', 'desc')
+            ->modifyQueryUsing(fn ($query) => $query->with(['piece.wishlistItems', 'room', 'shareLink', 'listing']))
+            ->columns([
+                ViewColumn::make('photos')->label('')->view('filament.finds.photos'),
+                TextColumn::make('code')->label('For')->weight('bold')
+                    ->description(fn (Find $r) => Str::limit(trim(($r->piece?->name ?? '').($r->room ? ' · '.$r->room->name : '')), 60)),
+                TextColumn::make('note')->label('Their note')->wrap()->limit(160)->placeholder('—')
+                    ->description(fn (Find $r) => collect([$r->price !== null ? '$'.$r->price : null, 'from '.$r->fromLabel(), $r->created_at?->diffForHumans()])->filter()->implode(' · ')),
+                TextColumn::make('url')->label('Link')->formatStateUsing(fn ($state) => $state ? Str::limit(parse_url($state, PHP_URL_HOST) ?: $state, 30) : null)
+                    ->url(fn (Find $r) => $r->url, shouldOpenInNewTab: true)->color('primary')->placeholder('—'),
+                TextColumn::make('status')->badge()->formatStateUsing(fn ($state) => Find::STATUSES[$state] ?? $state)
+                    ->color(fn ($state) => match ($state) {
+                        'pending' => 'warning', 'approved' => 'success', default => 'gray'
+                    }),
+            ])
+            ->filters([
+                SelectFilter::make('status')->options(Find::STATUSES)->default('pending'),
+            ])
+            ->recordActions([
+                Action::make('swipe')->label('Add to Swipe')->icon('heroicon-m-hand-thumb-up')->color('primary')
+                    ->visible(fn (Find $r) => $r->status !== 'approved' && app(FindReview::class)->item($r))
+                    ->action(function (Find $r) {
+                        app(FindReview::class)->toSwipe($r);
+                        Notification::make()->title('Added to Swipe')->body('It\'s at the front of your queue.')->success()->send();
+                    }),
+                Action::make('example')->label('Keep as example')->icon('heroicon-m-bookmark')->color('gray')
+                    ->visible(fn (Find $r) => $r->status !== 'approved')
+                    ->action(function (Find $r) {
+                        app(FindReview::class)->asExample($r);
+                        app(Rescorer::class)->run();
+                        Notification::make()->title('Kept as an example for '.$r->code)->success()->send();
+                    }),
+                Action::make('dismiss')->label('Dismiss')->icon('heroicon-m-x-mark')->color('gray')
+                    ->visible(fn (Find $r) => $r->status === 'pending')
+                    ->action(fn (Find $r) => $r->update(['status' => 'dismissed'])),
+            ])
+            ->emptyStateHeading('No finds to review')
+            ->emptyStateDescription('When someone sends a find through a share link, it shows up here and your phone gets a notification.');
+    }
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function getPages(): array
+    {
+        return ['index' => ListFinds::route('/')];
+    }
+}

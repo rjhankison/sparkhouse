@@ -1,0 +1,129 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Filament\Resources\Finds\FindResource;
+use App\Filament\Resources\Finds\Pages\ListFinds;
+use App\Models\Find;
+use App\Models\Listing;
+use App\Models\Room;
+use App\Models\ShareLink;
+use App\Models\User;
+use App\Models\WishlistExample;
+use Database\Seeders\HomePlanSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
+use Tests\TestCase;
+
+class ShareTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(HomePlanSeeder::class);
+        $this->artisan('sparkhouse:sync-wishlist')->assertSuccessful();
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        config(['sparkhouse.ntfy.topic' => 'test-topic', 'sparkhouse.ntfy.server' => 'https://ntfy.test', 'sparkhouse.public_url' => 'https://share.test']);
+        Http::fake(['ntfy.test/*' => Http::response('ok')]);
+        Storage::fake('public');
+        WishlistExample::where('code', 'GR.1')->update(['status' => 'kept']);
+    }
+
+    private function greatRoom(): Room
+    {
+        return Room::where('name', 'Great Room')->first();
+    }
+
+    public function test_room_link_shows_needs_and_kept_looks_only(): void
+    {
+        $link = ShareLink::create(['room_id' => $this->greatRoom()->id, 'label' => 'Sister']);
+        $this->assertSame(24, strlen($link->token));
+        $res = $this->get('/share/'.$link->token)->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $res->assertSee('Great Room: what we')->assertSee('GR.1')->assertSee('L sectional')->assertSee('I found one')
+            ->assertSee('data-lb="ex-gr-1"', false)->assertSee('Examples of the look coming soon');
+        // Private things stay private: no address, budgets (off by default), notes, matches or the rest of the app.
+        $res->assertDontSee('Spark St')->assertDontSee('Evoke')->assertDontSee('Up to $400')->assertDontSee('/swipe')->assertDontSee('Smoke- and pet-free');
+        $link->update(['show_budget' => true]);
+        $this->get('/share/'.$link->token)->assertSee('Up to $400');
+        $link->update(['active' => false]);
+        $this->get('/share/'.$link->token)->assertNotFound();
+        $this->get('/share/notarealtokennotarealtoken')->assertNotFound();
+        $this->get('/rooms/'.$this->greatRoom()->id)->assertRedirect(); // the app itself still needs a login
+    }
+
+    public function test_house_link_lists_rooms_and_opens_each(): void
+    {
+        $link = ShareLink::create(['label' => 'Sister']);
+        $this->get('/share/'.$link->token)->assertOk()->assertSee('The new house')
+            ->assertSee('Great Room')->assertSee('Bedroom #2')->assertSee('/share/'.$link->token.'/bedroom-2', false)
+            ->assertSee('examples coming soon')->assertDontSee('Front Porch');
+        $this->get('/share/'.$link->token.'/bedroom-2')->assertOk()->assertSee('Bedroom #2: what we')->assertSee('B2.1')->assertSee('The whole house');
+        $this->get('/share/'.$link->token.'/attic')->assertNotFound();
+        // A room link can't open other rooms.
+        $room = ShareLink::create(['room_id' => $this->greatRoom()->id]);
+        $this->get('/share/'.$room->token.'/bedroom-2')->assertNotFound();
+    }
+
+    public function test_sending_a_find_notifies_rich_and_waits_for_review(): void
+    {
+        $link = ShareLink::create(['label' => 'Sister']);
+        $this->postJson('/share/'.$link->token.'/finds', ['code' => 'GR.1', 'note' => 'Rust tweed L sectional at Goodwill, 104 x 38', 'price' => 180,
+            'from_name' => 'Amy', 'photos' => [UploadedFile::fake()->image('a.jpg'), UploadedFile::fake()->image('b.jpg')]])->assertOk();
+        $find = Find::first();
+        $this->assertSame('pending', $find->status);
+        $this->assertSame('GR.1', $find->code);
+        $this->assertSame($this->greatRoom()->id, $find->room_id);
+        $this->assertCount(2, $find->photos);
+        Storage::disk('public')->assertExists($find->photos[0]);
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'test-topic') && str_contains($r->header('Title')[0], 'Amy found something: GR.1')
+            && str_starts_with($r->header('Attach')[0], 'https://share.test/storage/finds/'));
+
+        // Needs a link or a photo, a code from the shared rooms, and only real images.
+        $this->postJson('/share/'.$link->token.'/finds', ['code' => 'GR.1', 'note' => 'nothing'])->assertStatus(422);
+        $this->postJson('/share/'.$link->token.'/finds', ['code' => 'ZZ.9', 'url' => 'https://x.test'])->assertStatus(422);
+        $this->postJson('/share/'.$link->token.'/finds', ['code' => 'GR.1', 'photos' => [UploadedFile::fake()->create('x.pdf', 10, 'application/pdf')]])->assertStatus(422);
+        $roomOnly = ShareLink::create(['room_id' => $this->greatRoom()->id]);
+        $this->postJson('/share/'.$roomOnly->token.'/finds', ['code' => 'B2.1', 'url' => 'https://x.test/bunk'])->assertStatus(422);
+        // Bots filling the hidden field get a thank-you and nothing is saved.
+        $this->postJson('/share/'.$link->token.'/finds', ['code' => 'GR.1', 'url' => 'https://spam.test', 'website' => 'spam'])->assertOk();
+        $this->assertSame(1, Find::count());
+    }
+
+    public function test_finds_are_rate_limited_per_link(): void
+    {
+        $link = ShareLink::create(['label' => 'Sister']);
+        foreach (range(1, 10) as $i) {
+            $this->postJson('/share/'.$link->token.'/finds', ['code' => 'GR.4', 'url' => "https://x.test/{$i}"])->assertOk();
+        }
+        $this->postJson('/share/'.$link->token.'/finds', ['code' => 'GR.4', 'url' => 'https://x.test/11'])->assertStatus(429);
+    }
+
+    public function test_review_puts_a_find_in_swipe_or_keeps_it_as_example(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $link = ShareLink::create(['label' => 'Sister']);
+        $this->postJson('/share/'.$link->token.'/finds', ['code' => 'GR.1', 'url' => 'https://www.facebook.com/marketplace/item/1', 'note' => 'Olive fabric sectional, like new', 'price' => 150])->assertOk();
+        $this->postJson('/share/'.$link->token.'/finds', ['code' => 'GR.10', 'photos' => [UploadedFile::fake()->image('basket.jpg')], 'note' => 'Woven basket'])->assertOk();
+        [$sofa, $basket] = Find::orderBy('id')->get();
+
+        $this->get(FindResource::getUrl('index'))->assertOk()->assertSee('Olive fabric sectional');
+        Livewire::test(ListFinds::class)
+            ->assertTableActionVisible('swipe', $sofa)->assertTableActionHidden('swipe', $basket)
+            ->callTableAction('swipe', $sofa)
+            ->callTableAction('example', $basket);
+        $listing = Listing::where('source', 'friend')->first();
+        $this->assertSame('new', $listing->status);
+        $this->assertStringStartsWith("Sister's find", $listing->title);
+        $this->assertContains('found by Sister', $listing->reasons);
+        $this->assertSame('approved', $sofa->fresh()->status);
+        $this->assertSame($listing->id, $sofa->fresh()->listing_id);
+        $ex = WishlistExample::where('source', 'friend')->first();
+        $this->assertSame('GR.10', $ex->code);
+        $this->assertSame('kept', $ex->status);
+    }
+}

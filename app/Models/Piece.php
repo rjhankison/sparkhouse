@@ -61,6 +61,10 @@ class Piece extends Model
     /** For a code nothing on the wishlist shops for: Rich already has one, or it's optional. */
     public function haveIt(): bool
     {
+        if ($this->wishlistItems()->exists()) {
+            return false; // something on the wishlist is shopping for it
+        }
+
         return (bool) preg_match("/\\bRich's\\b|\\(existing\\)/i", $this->name.' '.$this->note);
     }
 
