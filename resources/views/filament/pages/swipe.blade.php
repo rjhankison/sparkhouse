@@ -114,7 +114,7 @@
                     @endif
                     <div class="sw-headline">
                         @if ($card->style_score !== null)
-                            <span class="sw-style {{ $card->style_score >= 7 ? 'ok' : ($card->style_score <= 3 ? 'bad' : '') }}" title="How well it matches the Warm Industrial style">Style {{ $card->style_score }}/10</span>
+                            <span class="sw-style {{ $card->style_score >= 7 ? 'ok' : ($card->style_score <= 3 ? 'bad' : '') }}" title="{{ $card->wishlistItem?->isOwners() ? 'How well it matches the Warm Industrial style' : 'How well it matches your style' }}">Style {{ $card->style_score }}/10</span>
                         @endif
                         @if ($card->upgrade_score !== null)
                             <span class="sw-style {{ $card->upgrade_score >= 7 ? 'ok' : ($card->upgrade_score <= 3 ? 'bad' : '') }}" title="How much cheap fixes could improve it">Upgradable {{ $card->upgrade_score }}/10</span>
@@ -122,13 +122,27 @@
                     </div>
                     <p class="sw-kicker">{{ $card->wishlistItem?->label() }}</p>
                     <h2 class="sw-title"><a href="{{ $card->url }}" target="_blank" rel="noopener">{{ $card->title }}</a></h2>
-                    <p class="sw-meta">{{ $card->location }} · found {{ $card->first_seen_at?->diffForHumans() }}</p>
+                    @php($src = ($card->source === 'craigslist' || str_contains((string) $card->url, 'craigslist.org')) ? 'Craigslist' : (\Illuminate\Support\Str::headline((string) $card->source) ?: null))
+                    @php($hasLink = $card->url && str_starts_with($card->url, 'http') && $card->source !== 'friend')
+                    <div class="sw-where" x-on:pointerdown.stop>
+                        @if ($card->location)
+                            <a class="sw-loc" href="https://www.google.com/maps/search/?api=1&query={{ rawurlencode($card->location) }}" target="_blank" rel="noopener noreferrer" title="Show on a map">
+                                <x-filament::icon icon="heroicon-m-map-pin" class="h-4 w-4" /> {{ $card->location }}
+                            </a>
+                        @else
+                            <span class="sw-loc muted"><x-filament::icon icon="heroicon-m-map-pin" class="h-4 w-4" /> Location not listed</span>
+                        @endif
+                        @if ($hasLink)
+                            <a class="sw-open" href="{{ $card->url }}" target="_blank" rel="noopener noreferrer">View on {{ $src ?? 'the listing' }} <x-filament::icon icon="heroicon-m-arrow-top-right-on-square" class="h-4 w-4" /></a>
+                        @endif
+                    </div>
+                    <p class="sw-meta">Found {{ $card->first_seen_at?->diffForHumans() }}</p>
                     <div class="sw-badges">
                         @if ($fit)<span class="sw-badge {{ $fitClass }}">{{ $fit['label'] }}</span>@endif
                         @if ($card->weight_limit_lbs)<span class="sw-badge">Holds {{ $card->weight_limit_lbs }} lb</span>@endif
                         @php($tall = $fit['tall'] ?? null)
                         @if ($tall && $tall['status'] === 'good')<span class="sw-badge ok">Tall-friendly</span>
-                        @elseif ($tall && $tall['status'] === 'warn')<span class="sw-badge bad">Small for 6'5"</span>
+                        @elseif ($tall && $tall['status'] === 'warn')<span class="sw-badge bad">{{ $card->wishlistItem?->isOwners() ? 'Small for 6\'5"' : 'Small for a tall frame' }}</span>
                         @elseif ($tall && $tall['status'] === 'unknown')<span class="sw-badge">Tall fit: ask</span>@endif
                     </div>
                     @if (! empty($fit['notes']))
@@ -220,7 +234,15 @@
     </div>
 
     <style>
-        .sw-wrap { max-width: 28rem; margin: 0 auto; display: grid; gap: 1rem; }
+        .sw-wrap { max-width: 28rem; width: 100%; margin: 0 auto; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+        /* Phones: nothing inside the card may be wider than the screen (wide plan images, long titles, badge rows). */
+        .sw-wrap > *, .sw-card, .sw-body > *, .sw-roomidea > *, .sw-examples > * { min-width: 0; max-width: 100%; }
+        .sw-body, .sw-roomidea, .sw-examples { grid-template-columns: minmax(0, 1fr); }
+        .sw-card img { max-width: 100%; }
+        .sw-card, .sw-photo, .sw-strip { width: 100%; }
+        .sw-strip img { min-width: 0; }
+        .sw-title, .sw-meta, .sw-fit, .sw-idea, .sw-room, .sw-kicker { overflow-wrap: anywhere; }
+        .sw-headline { display: flex; gap: .4rem; }
         .sw-top { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
         .sw-left { font-weight: 600; margin-right: auto; }
         .sw-select { border-radius: .5rem; font-size: .875rem; padding: .35rem 2rem .35rem .6rem; border: 1px solid rgb(120 113 108 / .35); background: transparent; }
@@ -255,6 +277,10 @@
         .sw-ex { flex: 0 0 9rem; display: grid; gap: .25rem; font-size: .75rem; line-height: 1.3; color: inherit; }
         .sw-ex img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; background: rgb(120 113 108 / .12); }
         .sw-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 600; color: rgb(29 107 82); justify-self: start; }
+        .sw-where { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: .15rem 0; }
+        .sw-loc { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; font-weight: 600; color: inherit; text-decoration: none; min-width: 0; }
+        .sw-loc.muted { color: rgb(120 113 108); font-weight: 400; }
+        .sw-open { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; font-weight: 700; padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--primary-600); color: var(--primary-600); text-decoration: none; white-space: nowrap; }
         .sw-upgrades { display: grid; gap: .4rem; margin-top: .5rem; font-size: .875rem; }
         .sw-upgrades li { display: flex; justify-content: space-between; gap: .75rem; }
         .sw-cost { white-space: nowrap; font-weight: 600; color: rgb(120 113 108); }

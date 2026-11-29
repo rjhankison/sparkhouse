@@ -127,8 +127,11 @@ class SwipeAndFitTest extends TestCase
 
     public function test_swipe_page_renders(): void
     {
-        $this->listing('bunk-bed', 'Oak bunk', ['fit' => ['status' => 'fits', 'label' => 'Fits Bedroom #2', 'notes' => ['Fits the spot.'], 'slot' => null, 'room' => null]]);
-        $this->get(Swipe::getUrl())->assertOk()->assertSee('Oak bunk')->assertSee('Fits Bedroom #2');
+        $l = $this->listing('bunk-bed', 'Oak bunk', ['fit' => ['status' => 'fits', 'label' => 'Fits Bedroom #2', 'notes' => ['Fits the spot.'], 'slot' => null, 'room' => null]]);
+        $l->update(['location' => 'Verona']);
+        $this->get(Swipe::getUrl())->assertOk()->assertSee('Oak bunk')->assertSee('Fits Bedroom #2')
+            ->assertSee('Verona')->assertSee('maps/search/?api=1&query=Verona', false)
+            ->assertSee('View on Craigslist')->assertSee('href="'.$l->url.'"', false);
         $this->assertStringContainsString('/swipe', file_get_contents(resource_path('pwa/manifest.webmanifest')));
     }
 
