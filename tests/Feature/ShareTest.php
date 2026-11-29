@@ -45,7 +45,8 @@ class ShareTest extends TestCase
         $this->assertSame(24, strlen($link->token));
         $res = $this->get('/share/'.$link->token)->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $res->assertSee('Great Room: what we')->assertSee('GR.1')->assertSee('L sectional')->assertSee('I found one')
-            ->assertSee('data-lb="ex-gr-1"', false)->assertSee('Examples of the look coming soon');
+            ->assertSee('data-lb="ex-gr-1"', false)->assertSee('Examples of the look coming soon')
+            ->assertSee('data-lb="room-photos"', false);
         // Private things stay private: no address, budgets (off by default), notes, matches or the rest of the app.
         $res->assertSee('2741 Spark St')->assertDontSee('Evoke')->assertDontSee('Up to $400')->assertDontSee('/swipe')->assertDontSee('Smoke- and pet-free');
         $link->update(['show_budget' => true]);

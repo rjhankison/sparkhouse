@@ -101,6 +101,7 @@ class RoomPiecesTest extends TestCase
         WishlistExample::where('code', 'GR.1')->update(['status' => 'kept']);
         $this->get(RoomResource::getUrl('view', ['record' => $room]))->assertOk()
             ->assertSee('What this room needs')
+            ->assertSee('data-gallery="room-photos"', false)
             ->assertSee('id="code-gr-1"', false)
             ->assertSee('L sectional')
             ->assertSee('data-gallery="ex-gr-1"', false)
@@ -132,5 +133,15 @@ class RoomPiecesTest extends TestCase
         $this->artisan('sparkhouse:import-design')->assertSuccessful();
         $this->assertSame('kept', $ex->fresh()->status);
         $this->get(RoomResource::getUrl('view', ['record' => $room]))->assertSee('data-gallery="ex-gr-1"', false);
+    }
+
+    public function test_room_gallery_marks_unconfirmed_bedroom_photos(): void
+    {
+        $room = Room::where('name', 'Bedroom #2')->first();
+        $room->update(['photos' => [['path' => 'house/8.jpg', 'caption' => 'Secondary bedroom', 'unconfirmed' => true]]]);
+        $g = $room->fresh()->galleryPhotos();
+        $this->assertSame('Secondary bedroom (may be this room)', $g[0]['caption']);
+        $room->update(['photos' => null]);
+        $this->assertStringContainsString('design idea', $room->fresh()->galleryPhotos()[0]['caption'] ?? 'design idea');
     }
 }

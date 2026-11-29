@@ -16,6 +16,7 @@
         $plan = collect($room->style_images ?? [])->first(fn ($p) => str_contains($p, '-plan.'));
         $planUrl = $plan ? \Illuminate\Support\Facades\Storage::disk('public')->url($plan) : null;
     @endphp
+    <x-room-photos :photos="$room->galleryPhotos()" />
     @if ($plan)
         <a href="{{ $planUrl }}" class="shp-plan" data-gallery="plan" data-caption="{{ $room->name }} plan, to scale (1 square = 1 ft)">
             <img src="{{ $planUrl }}" alt="{{ $room->name }} plan with numbered pieces" loading="lazy">

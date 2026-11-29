@@ -20,7 +20,7 @@ class RoomInfolist
             ->columns(1)
             ->components([
                 Section::make('What this room needs')
-                    ->description('By code on the plan: the piece, examples of the look, and what you can buy. Tap a photo for the gallery.')
+                    ->description('Photos of the room, then by code on the plan: the piece, examples of the look, and what you can buy. Tap any photo for the gallery.')
                     ->collapsible()
                     ->schema([
                         ViewEntry::make('pieces')->hiddenLabel()->view('filament.rooms.pieces'),

@@ -77,13 +77,7 @@
     @if (! $room->reviewed)
         <p class="thanks" style="border-color:var(--line);background:transparent;font-weight:500">Rich hasn't planned this room yet, so details may change. Finds are still welcome.</p>
     @endif
-    @if ($photos)
-        <div class="photos">
-            @foreach ($photos as $ph)
-                <a href="{{ $ph['url'] }}" data-lb="room-photos" data-cap="{{ $ph['caption'] }}"><img src="{{ $ph['url'] }}" alt="{{ $ph['caption'] }}" loading="lazy"></a>
-            @endforeach
-        </div>
-    @endif
+    <x-room-photos :photos="$photos" attr="data-lb" />
 
     @if (request('sent'))
         <p class="thanks" id="sent">Got it, thank you! Rich just got a notification.</p>

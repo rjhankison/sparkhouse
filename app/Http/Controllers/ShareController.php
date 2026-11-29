@@ -59,7 +59,7 @@ class ShareController extends Controller
     {
         $pieces = $room->pieces()->with(['examples' => fn ($q) => $q->where('status', 'kept')])->get();
 
-        $photos = collect($room->photos ?? [])->map(fn ($p) => ['url' => Storage::disk('public')->url($p['path']), 'caption' => $p['caption'] ?? ''])->all();
+        $photos = $room->galleryPhotos();
 
         return $this->private(response()->view('share.room', ['link' => $link, 'room' => $room, 'pieces' => $pieces, 'photos' => $photos]));
     }

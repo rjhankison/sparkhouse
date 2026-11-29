@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Room extends Model
 {
@@ -33,5 +34,24 @@ class Room extends Model
     public function pieces(): HasMany
     {
         return $this->hasMany(Piece::class)->orderBy('sort');
+    }
+
+    /**
+     * Photos of the room itself for its gallery: the listing photos (unconfirmed bedrooms say so),
+     * else the design book's room card. [{url, caption}]
+     */
+    public function galleryPhotos(): array
+    {
+        $disk = Storage::disk('public');
+        $photos = collect($this->photos ?? [])->filter(fn ($p) => ! empty($p['path']))
+            ->map(fn ($p) => ['url' => $disk->url($p['path']), 'caption' => ($p['caption'] ?? $this->name).(! empty($p['unconfirmed']) ? ' (may be this room)' : ''), 'listing' => true]);
+        if ($photos->isEmpty()) {
+            $card = collect($this->style_images ?? [])->first(fn ($p) => ! str_contains($p, '-plan.'));
+            if ($card) {
+                $photos->push(['url' => $disk->url($card), 'caption' => $this->name.': design idea (no listing photo of this room)', 'listing' => false]);
+            }
+        }
+
+        return $photos->values()->all();
     }
 }
