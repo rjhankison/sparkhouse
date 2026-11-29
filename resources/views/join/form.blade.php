@@ -1,9 +1,9 @@
 @extends('join.layout')
 @section('body')
     <h1>Find great secondhand furniture</h1>
-    <p class="muted">Rich invited you{{ $invite->label ? ', '.$invite->label : '' }}. Tell Sparkhouse what you're looking for and where you live. It searches Craigslist near you every couple of hours, scores what it finds for quality, price and your style, and learns from what you swipe.</p>
+    <p class="muted">Welcome to Upthrift! Tell us what you're looking for and where you live. It searches Craigslist near you every couple of hours, scores what it finds for quality, price and your style, and learns from what you swipe.</p>
     <ul class="muted">
-        <li>About 30 minutes after you set up, you'll get an email with your first matches.</li>
+        <li>After you're set up, you'll get an email within the first 30 minutes with potential matches.</li>
         <li>Swipe right to keep, left to pass. It gets smarter as you go.</li>
     </ul>
     <div class="card">

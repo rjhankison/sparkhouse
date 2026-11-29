@@ -48,7 +48,7 @@ class FriendsTest extends TestCase
     public function test_invite_link_makes_one_account_and_starts_setup(): void
     {
         $invite = Invite::create(['label' => 'Jen']);
-        $this->get('/join/'.$invite->token)->assertOk()->assertSee('Rich invited you, Jen');
+        $this->get('/join/'.$invite->token)->assertOk()->assertSee('Welcome to Upthrift!');
         $this->post('/join/'.$invite->token, ['name' => 'Jen Smith', 'email' => 'Jen@Example.test', 'password' => 'secret-pass-1', 'password_confirmation' => 'secret-pass-1'])
             ->assertRedirect(GetStarted::getUrl());
         $jen = User::where('email', 'jen@example.test')->first();

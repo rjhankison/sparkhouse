@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
-    <title>Sparkhouse: thrift finder</title>
+    <title>Upthrift</title>
     <style>
         :root { --bg: #f7f5f2; --card: #fff; --ink: #1c1917; --muted: #78716c; --line: rgb(120 113 108 / .22); --accent: #1d6b52; --accent-ink: #fff; --soft: rgb(29 107 82 / .08); }
         @media (prefers-color-scheme: dark) { :root { --bg: #151311; --card: #1f1c19; --ink: #f5f5f4; --muted: #a8a29e; --line: rgb(214 211 209 / .15); --accent: #4fae8a; --accent-ink: #0c0a09; --soft: rgb(79 174 138 / .12); } }
