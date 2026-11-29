@@ -28,7 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('')
             ->login()
-            ->brandName('Sparkhouse')
+            ->brandName(fn () => \App\Support\Brand::name())
             ->favicon('/icons/icon-192.png')
             ->colors([
                 'primary' => Color::Emerald,
@@ -43,7 +43,7 @@ class AdminPanelProvider extends PanelProvider
                 <meta name="theme-color" content="#1d6b52">
                 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
                 <meta name="apple-mobile-web-app-capable" content="yes">
-                <meta name="apple-mobile-web-app-title" content="Sparkhouse">
+                <meta name="apple-mobile-web-app-title" content="{{ \App\Support\Brand::name() }}">
                 HTML))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('pwa.loading'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => new \Illuminate\Support\HtmlString(
@@ -62,6 +62,7 @@ class AdminPanelProvider extends PanelProvider
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
                 AuthenticateSession::class,
+                \App\Http\Middleware\RememberBrand::class,
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,
                 SubstituteBindings::class,

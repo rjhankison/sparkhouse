@@ -21,8 +21,8 @@ class FriendMatches extends Mailable
     {
         $n = $this->matches->count();
 
-        return new Envelope(subject: $this->welcome
-            ? ($n ? "Your first {$n} ".($n === 1 ? 'match is' : 'matches are').' ready to swipe' : 'Sparkhouse is searching for you')
+        return new Envelope(from: new \Illuminate\Mail\Mailables\Address((string) config('mail.from.address'), 'Upthrift'), subject: $this->welcome
+            ? ($n ? "Your first {$n} ".($n === 1 ? 'match is' : 'matches are').' ready to swipe' : 'Upthrift is searching for you')
             : "{$n} new ".($n === 1 ? 'match' : 'matches').' to swipe');
     }
 
@@ -31,8 +31,8 @@ class FriendMatches extends Mailable
         $base = rtrim(config('sparkhouse.public_url'), '/');
 
         return new Content(view: 'mail.friend-matches', with: [
-            'swipeUrl' => $base.'/swipe',
-            'styleUrl' => $base.'/my-style',
+            'swipeUrl' => $base.'/swipe?brand=upthrift',
+            'styleUrl' => $base.'/my-style?brand=upthrift',
         ]);
     }
 }

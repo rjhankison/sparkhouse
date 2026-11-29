@@ -45,6 +45,19 @@ class FriendsTest extends TestCase
         return [$u, $i];
     }
 
+    public function test_friends_see_upthrift_and_rich_sees_sparkhouse(): void
+    {
+        [$jen] = $this->friendWithSofa();
+        $this->actingAs($jen)->get(Swipe::getUrl())->assertOk()->assertSee('Upthrift')->assertDontSee('Sparkhouse')->assertCookie('upthrift');
+        $this->get('/manifest.webmanifest')->assertJsonFragment(['name' => 'Upthrift']);
+
+        auth()->logout();
+        $this->get('/login')->assertSee('Sparkhouse');
+        $this->withUnencryptedCookie('upthrift', '1')->get('/login')->assertSee('Upthrift');
+
+        $this->actingAs(User::factory()->create())->get('/manifest.webmanifest')->assertJsonFragment(['name' => 'Sparkhouse']);
+    }
+
     public function test_invite_link_makes_one_account_and_starts_setup(): void
     {
         $invite = Invite::create(['label' => 'Jen']);
@@ -202,7 +215,8 @@ class FriendsTest extends TestCase
         $this->assertNotNull($jen->fresh()->welcome_sent_at);
         $html = (new FriendMatches($jen->fresh(), collect([$match->load('wishlistItem')]), true))->render();
         $this->assertStringContainsString('Start swiping', $html);
-        $this->assertStringContainsString('https://app.test/swipe', $html);
+        $this->assertStringContainsString('https://app.test/swipe?brand=upthrift', $html);
+        $this->assertStringContainsString('Upthrift', $html);
 
         // Sent once; the evening roundup only has new strong matches.
         $this->artisan('sparkhouse:friends')->assertSuccessful();

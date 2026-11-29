@@ -22,6 +22,6 @@ class ProxyTest extends TestCase
     {
         $r = $this->get('/manifest.webmanifest')->assertOk();
         $this->assertSame('application/manifest+json', $r->headers->get('Content-Type'));
-        $this->assertSame('Sparkhouse', json_decode($r->streamedContent() ?: file_get_contents($r->getFile()->getPathname()), true)['name']);
+        $this->assertSame('Sparkhouse', $r->json('name'));
     }
 }

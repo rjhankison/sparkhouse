@@ -5,7 +5,7 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f5f2"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
     <tr><td style="padding:0 4px 16px">
-        <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d6b52">Sparkhouse</p>
+        <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d6b52">Upthrift</p>
         <h1 style="margin:6px 0 8px;font-size:24px;line-height:1.25">
             @if ($welcome)
                 Hi {{ \Illuminate\Support\Str::before($user->name, ' ') }}, {{ $matches->isNotEmpty() ? 'your matches are in' : 'the search is on' }}
@@ -15,9 +15,9 @@
         </h1>
         <p style="margin:0;font-size:15px;line-height:1.5;color:#57534e">
             @if ($matches->isNotEmpty())
-                Sparkhouse searched Craigslist {{ $user->area_label ? 'around '.$user->area_label : 'near you' }} and scored what it found for price, quality and your style. Swipe right to keep, left to pass. It learns from every swipe.
+                Upthrift searched Craigslist {{ $user->area_label ? 'around '.$user->area_label : 'near you' }} and scored what it found for price, quality and your style. Swipe right to keep, left to pass. It learns from every swipe.
             @else
-                Nothing strong turned up on the first pass {{ $user->area_label ? 'around '.$user->area_label : '' }}. Sparkhouse checks again every couple of hours and will email you when good matches show up.
+                Nothing strong turned up on the first pass {{ $user->area_label ? 'around '.$user->area_label : '' }}. Upthrift checks again every couple of hours and will email you when good matches show up.
             @endif
         </p>
     </td></tr>

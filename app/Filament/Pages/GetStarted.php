@@ -58,7 +58,7 @@ class GetStarted extends Page
     {
         return $this->user()->onboarded_at
             ? 'Change your area, what you\'re looking for, sizes or style. Matches are re-scored when you save.'
-            : 'Four quick steps. Sparkhouse starts searching as soon as you finish and emails your first matches in about 30 minutes.';
+            : 'Four quick steps. Upthrift starts searching as soon as you finish and emails your first matches in about 30 minutes.';
     }
 
     private function user(): User
@@ -166,7 +166,7 @@ class GetStarted extends Page
 
         if ($first) {
             Notification::make()->title('You\'re all set!')
-                ->body('Sparkhouse is searching now. Watch your email in about 30 minutes for your first matches, or check Swipe sooner.')
+                ->body('Upthrift is searching now. Watch your email in about 30 minutes for your first matches, or check Swipe sooner.')
                 ->success()->persistent()->send();
             $this->redirect(MyStyle::getUrl());
 
