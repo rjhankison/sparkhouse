@@ -14,3 +14,15 @@ Schedule::command('sparkhouse:poll')
     ->cron('7 7-21/2 * * *')
     ->timezone('America/Chicago')
     ->withoutOverlapping(30);
+
+// Friends: their first search right after setup, and the "matches ready" email about 30 minutes later.
+Schedule::command('sparkhouse:friends')
+    ->everyMinute()
+    ->withoutOverlapping(30)
+    ->runInBackground();
+
+// Friends: an evening email with new strong matches, if there are any.
+Schedule::command('sparkhouse:friends --digest')
+    ->dailyAt('18:00')
+    ->timezone('America/Chicago')
+    ->runInBackground();

@@ -18,14 +18,14 @@ class ManualSearch
         return app(ListingPoller::class)->run(onlyItemIds: [$item->id]);
     }
 
-    /** Returns false if a full search is already running. */
-    public function startAll(): bool
+    /** Returns false if a full search is already running. A friend's "everything" is just their own items. */
+    public function startAll(?int $userId = null): bool
     {
         if (Cache::has(self::LOCK)) {
             return false;
         }
         Cache::put(self::LOCK, now()->toIso8601String(), now()->addMinutes(20));
-        $cmd = escapeshellarg(PHP_BINARY).' '.escapeshellarg(base_path('artisan')).' sparkhouse:poll --release-lock';
+        $cmd = escapeshellarg(PHP_BINARY).' '.escapeshellarg(base_path('artisan')).' sparkhouse:poll --release-lock'.($userId ? ' --user='.(int) $userId : '');
         exec('nohup '.$cmd.' > '.escapeshellarg(storage_path('logs/manual-search.log')).' 2>&1 &');
 
         return true;

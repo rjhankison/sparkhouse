@@ -21,8 +21,9 @@ class ListingPoller
     /**
      * @param  Closure(string):void|null  $log
      * @param  array<int>|null  $onlyItemIds  search just these wishlist items (manual runs)
+     * @param  int|null  $onlyUserId  search just one friend's items (their first search, their "Search everything")
      */
-    public function run(bool $dry = false, ?Closure $log = null, ?array $onlyItemIds = null): PollRun
+    public function run(bool $dry = false, ?Closure $log = null, ?array $onlyItemIds = null, ?int $onlyUserId = null): PollRun
     {
         $log ??= fn () => null;
         $delay = (float) config('sparkhouse.craigslist.delay_seconds');
@@ -33,14 +34,18 @@ class ListingPoller
         $hits = [];
         $blocked = null;
 
-        $items = WishlistItem::query()
+        // Everyone's items: Rich's in his area, each friend's in theirs (friends still setting up are skipped).
+        $items = WishlistItem::withoutGlobalScope('shopper')->with('user')
             ->when($onlyItemIds, fn ($q) => $q->whereIn('id', $onlyItemIds), fn ($q) => $q->where('active', true))
-            ->orderBy('priority')->get();
+            ->when($onlyUserId, fn ($q) => $q->where('user_id', $onlyUserId))
+            ->where(fn ($q) => $q->whereNull('user_id')->orWhereHas('user', fn ($u) => $u->whereNotNull('onboarded_at')))
+            ->orderByRaw('user_id is not null')->orderBy('priority')->get();
         foreach ($items as $item) {
+            $area = $item->user?->searchArea();
             foreach ($item->categories() as $cat) {
                 foreach ($item->queries as $q) {
                     try {
-                        $results = $this->craigslist->search($cat, $q, $item->max_price);
+                        $results = $this->craigslist->search($cat, $q, $item->max_price, $area);
                         $run->searches++;
                         $run->parsed += count($results);
                     } catch (CraigslistBlocked $e) {
@@ -53,7 +58,7 @@ class ListingPoller
                     }
 
                     foreach ($results as $L) {
-                        $existing = Listing::where('wishlist_item_id', $item->id)->where('external_id', $L['external_id'])->first();
+                        $existing = Listing::withoutGlobalScopes()->where('wishlist_item_id', $item->id)->where('external_id', $L['external_id'])->first();
                         if ($existing) {
                             $dry || $existing->update(['last_seen_at' => now()]);
 
@@ -112,6 +117,8 @@ class ListingPoller
             }
         }
 
+        // Phone alerts are Rich's; friends hear about matches by email (sparkhouse:friend-emails).
+        $hits = collect($hits)->filter(fn (Listing $h) => $h->wishlistItem->isOwners());
         // One alert per listing, under its best-matching item.
         $hits = collect($hits)->sortByDesc('score')->unique('external_id')->values();
         $run->new_matches = $hits->count();
@@ -172,7 +179,7 @@ class ListingPoller
 
     private function isRepost(int $itemId, array $L): bool
     {
-        return Listing::where('wishlist_item_id', $itemId)
+        return Listing::withoutGlobalScopes()->where('wishlist_item_id', $itemId)
             ->where('external_id', '!=', $L['external_id'])
             ->whereRaw('lower(title) = ?', [mb_strtolower($L['title'])])
             ->where('price', $L['price'])

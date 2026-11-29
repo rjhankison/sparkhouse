@@ -36,9 +36,9 @@ class WishlistItemForm
                     ->schema([
                         TextInput::make('name')->required()->live(onBlur: true)
                             ->afterStateUpdated(fn ($state, $set, $get) => $get('slug') ? null : $set('slug', Str::slug($state))),
-                        TextInput::make('slug')->required()->unique(ignoreRecord: true),
-                        Select::make('room_id')->relationship('room', 'name')->preload(),
-                        Select::make('pieces')->label('Codes on the plan')
+                        TextInput::make('slug')->required()->unique(ignoreRecord: true)->visible(fn () => \App\Models\User::viewerIsOwner()),
+                        Select::make('room_id')->relationship('room', 'name')->preload()->visible(fn () => \App\Models\User::viewerIsOwner()),
+                        Select::make('pieces')->visible(fn () => \App\Models\User::viewerIsOwner())->label('Codes on the plan')
                             ->relationship('pieces', 'code', fn ($query) => $query->with('room')->orderBy('sort'))
                             ->getOptionLabelFromRecordUsing(fn (Piece $p) => $p->label().($p->room ? ' ('.$p->room->name.')' : ''))
                             ->pivotData(['from_design' => false])
@@ -46,11 +46,11 @@ class WishlistItemForm
                             ->helperText(fn (?WishlistItem $record) => $record && $record->pieces->isNotEmpty() ? new HtmlString('See it on the plan: '.$record->pieces->loadMissing('room')
                                 ->map(fn (Piece $p) => $p->room ? '<a class="text-primary-600 underline" href="'.e(RoomResource::getUrl('view', ['record' => $p->room]).'#'.Piece::anchor($p->code)).'">'.e($p->code.' in '.PlanRooms::the($p->room->name)).'</a>' : e($p->code))
                                 ->implode(' · ')) : 'Which numbered spots in the design book this shops for.'),
-                        TextInput::make('area')->label('Spot in the room'),
+                        TextInput::make('area')->label('Spot in the room')->visible(fn () => \App\Models\User::viewerIsOwner()),
                         Select::make('priority')->options([1 => '1 - must have', 2 => '2 - want', 3 => '3 - nice to have', 4 => '4 - someday'])->default(2)->required(),
                         TextInput::make('max_price')->label('Budget')->prefix('$')->numeric(),
                         Toggle::make('active')->label('Still searching')->default(true),
-                        Toggle::make('is_guess')->label("Claude's guess")->helperText('Not something you asked for directly.'),
+                        Toggle::make('is_guess')->label("Claude's guess")->visible(fn () => \App\Models\User::viewerIsOwner())->helperText('Not something you asked for directly.'),
                         Textarea::make('notes')->rows(3)->columnSpanFull(),
                     ]),
                 Section::make('How to search')
@@ -68,8 +68,9 @@ class WishlistItemForm
                 Section::make('Fit and quality')
                     ->columns(3)
                     ->schema([
-                        TextInput::make('max_length_in')->label('Longest side that fits')->suffix('in')->numeric(),
-                        TextInput::make('max_width_in')->label('Second side that fits')->suffix('in')->numeric(),
+                        TextInput::make('max_length_in')->label('Max width (longest side)')->suffix('in')->numeric()->minValue(1),
+                        TextInput::make('max_width_in')->label('Max depth')->suffix('in')->numeric()->minValue(1),
+                        TextInput::make('max_height_in')->label('Max height')->suffix('in')->numeric()->minValue(1),
                         TextInput::make('min_weight_lbs')->label('Must hold at least')->suffix('lb')->numeric(),
                         Toggle::make('quality_matters')->label('Prefer quality, long-lasting pieces')->default(true)->columnSpanFull()
                             ->helperText('Boosts solid wood, good brands and materials; marks down particle board, stains and damage.'),

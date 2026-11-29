@@ -177,6 +177,7 @@
                     @if ($card->reasons)
                         <ul class="sw-why">@foreach (array_slice($card->reasons, 0, 6) as $r)<li>{{ $r }}</li>@endforeach</ul>
                     @endif
+                    @if ($chatAllowed)
                     @php($chats = $card->chats()->get())
                     <details class="sw-ask sw-chat" @if ($chats->isNotEmpty()) open @endif>
                         <summary>Ask Claude about this</summary>
@@ -194,6 +195,7 @@
                             </button>
                         </form>
                     </details>
+                    @endif
                     @include('filament.pages.partials.ask-seller', ['l' => $card, 'open' => false])
                 </div>
             </div>

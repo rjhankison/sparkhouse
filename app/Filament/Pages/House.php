@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Storage;
 
 class House extends Page
 {
+    use \App\Filament\Concerns\OwnerOnly;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
     protected static ?int $navigationSort = 0;

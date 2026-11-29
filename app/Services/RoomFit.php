@@ -95,8 +95,11 @@ class RoomFit
             if ($item->max_width_in && $short && $short > $item->max_width_in) {
                 return $this->result('too_big', 'Too deep', ["{$dims}; the spot allows ".Dim::ft($item->max_width_in).' deep.']);
             }
+            if ($item->max_height_in && $size['h'] && $size['h'] > $item->max_height_in) {
+                return $this->result('too_big', 'Too tall', ["{$dims}; the spot allows ".Dim::ft($item->max_height_in).' tall.']);
+            }
 
-            return $item->max_length_in ? $this->result('fits', 'Fits', ["{$dims} fits the spot."]) : $this->result('unknown', 'No planned spot', ["{$dims}"]);
+            return $item->max_length_in || $item->max_width_in || $item->max_height_in ? $this->result('fits', 'Fits', ["{$dims} fits the spot."]) : $this->result('unknown', $item->isOwners() ? 'No planned spot' : 'No size limit set', ["{$dims}"]);
         }
 
         // Best of the planned spots for this item.

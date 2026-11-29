@@ -18,6 +18,8 @@ use Filament\Tables\Table;
 /** Private links to the house or one room for friends and family. Turn one off and it stops working. */
 class ShareLinkResource extends Resource
 {
+    use \App\Filament\Concerns\OwnerOnly;
+
     protected static ?string $model = ShareLink::class;
 
     protected static bool $shouldRegisterNavigation = false;

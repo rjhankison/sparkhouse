@@ -16,6 +16,8 @@ use Filament\Tables\Table;
 
 class GroceryItemResource extends Resource
 {
+    use \App\Filament\Concerns\OwnerOnly;
+
     protected static ?string $model = GroceryItem::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingCart;

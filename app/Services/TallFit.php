@@ -26,7 +26,7 @@ class TallFit
         $has = fn (string $re) => (bool) preg_match('/\b(?:'.$re.')\b/', $t);
         $size = RoomFit::measure($text);
 
-        return match ($item->slug) {
+        $r = match ($item->isOwners() ? $item->slug : $item->kind) {
             'sofa' => $this->sofa($has, $size),
             'stools' => $this->stools($t, $has),
             'office' => $this->office($t, $has, $size),
@@ -34,6 +34,11 @@ class TallFit
             'bunk-bed' => $this->bunk($size),
             default => $this->r('n/a'),
         };
+        if (! $item->isOwners() && $r['note']) {
+            $r['note'] = str_replace(["at 6'5\"", "for 6'5\"", "6'5\""], ['for a tall person', 'for a tall person', 'a tall person'], $r['note']);
+        }
+
+        return $r;
     }
 
     private function sofa(callable $has, array $size): array

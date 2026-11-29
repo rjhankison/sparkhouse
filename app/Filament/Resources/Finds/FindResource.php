@@ -22,6 +22,8 @@ use Illuminate\Support\Str;
 /** Finds sent by friends and family through a share link, waiting for Rich's review. */
 class FindResource extends Resource
 {
+    use \App\Filament\Concerns\OwnerOnly;
+
     protected static ?string $model = Find::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGift;

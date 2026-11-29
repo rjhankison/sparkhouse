@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\Dim;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -19,6 +20,17 @@ class Listing extends Model
         'bought' => 'Bought',
         'rejected' => 'Filtered out',
     ];
+
+    /** People see matches for their own wishlist only (see WishlistItem). */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('shopper', function (Builder $q) {
+            if ($u = User::viewer()) {
+                $q->where(fn (Builder $w) => $w->whereIn($q->qualifyColumn('wishlist_item_id'), WishlistItem::query()->select('id'))
+                    ->when($u->isOwner(), fn (Builder $w) => $w->orWhereNull($q->qualifyColumn('wishlist_item_id'))));
+            }
+        });
+    }
 
     protected function casts(): array
     {

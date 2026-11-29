@@ -16,9 +16,10 @@ class Craigslist
 {
     private const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
-    public function searchUrl(string $category, string $query, ?int $maxPrice = null): string
+    /** @param  array{site:string, postal:string, radius_miles:int}|null  $area  a friend's area; Rich's by default */
+    public function searchUrl(string $category, string $query, ?int $maxPrice = null, ?array $area = null): string
     {
-        $cfg = config('sparkhouse.craigslist');
+        $cfg = array_merge(config('sparkhouse.craigslist'), array_filter($area ?? []));
         $params = [
             'query' => $query,
             'postal' => $cfg['postal'],
@@ -33,9 +34,9 @@ class Craigslist
     }
 
     /** @return array<int, array{external_id:string,url:string,title:string,price:?int,location:string}> */
-    public function search(string $category, string $query, ?int $maxPrice = null): array
+    public function search(string $category, string $query, ?int $maxPrice = null, ?array $area = null): array
     {
-        return $this->parseResults($this->get($this->searchUrl($category, $query, $maxPrice)));
+        return $this->parseResults($this->get($this->searchUrl($category, $query, $maxPrice, $area)));
     }
 
     /** @return array{body:string, image:?string} description text and main photo of a posting */

@@ -21,6 +21,8 @@ use Illuminate\Support\Str;
 /** The agreed look for the house, read from the design book, with a confirm step. */
 class Style extends Page
 {
+    use \App\Filament\Concerns\OwnerOnly;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSwatch;
 
     protected static ?int $navigationSort = 1;

@@ -30,7 +30,17 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'is_owner' => true,
         ];
+    }
+
+    /** A friend who signed up with an invite and finished onboarding. */
+    public function friend(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_owner' => false, 'postal' => '53202', 'craigslist_site' => 'https://milwaukee.craigslist.org', 'area_label' => 'Milwaukee',
+            'radius_miles' => 25, 'onboarded_at' => now(), 'style' => ['styles' => ['mid_century'], 'positive' => ['walnut', 'teak'], 'negative' => ['glossy white']],
+        ]);
     }
 
     /**

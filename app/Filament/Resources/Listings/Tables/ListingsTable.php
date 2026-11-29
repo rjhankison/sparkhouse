@@ -46,7 +46,7 @@ class ListingsTable
                     ->weight('medium')
                     ->url(fn (Listing $r) => $r->url, shouldOpenInNewTab: true)
                     ->description(fn (Listing $r) => $r->wishlistItem?->label()),
-                TextColumn::make('suggested_room')
+                TextColumn::make('suggested_room')->visible(fn () => \App\Models\User::viewerIsOwner())
                     ->label('Room idea')
                     ->badge()
                     ->url(fn (Listing $r) => $r->suggested_room ? PlanRooms::url($r->suggested_room) : null)

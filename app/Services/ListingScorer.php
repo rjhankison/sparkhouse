@@ -57,9 +57,19 @@ class ListingScorer
         ],
     ];
 
-    /** @return array{positive:array<string>, negative:array<string>} */
-    public static function styleWords(): array
+    /**
+     * Style words for an item's shopper: a friend's from their onboarding quiz, else Rich's design book.
+     *
+     * @return array{positive:array<string>, negative:array<string>}
+     */
+    public static function styleWords(?WishlistItem $item = null): array
     {
+        if ($item && ! $item->isOwners()) {
+            $st = $item->user?->style ?? [];
+            $norm = fn (array $w) => array_values(array_unique(array_map('mb_strtolower', $w)));
+
+            return ['positive' => $norm($st['positive'] ?? []), 'negative' => $norm($st['negative'] ?? [])];
+        }
         $design = DesignImporter::design();
         $fit = $design['style_fit'] ?? $design['style']['fit'] ?? null;
         $norm = fn (array $w) => array_values(array_unique(array_map('mb_strtolower', $w)));
@@ -101,13 +111,13 @@ class ListingScorer
      * How well a listing matches the agreed style, 0 to 10. 5 means nothing either way.
      * Style words from the design book count most; what swipes taught counts too.
      */
-    public static function styleScore(string $text): int
+    public static function styleScore(string $text, ?WishlistItem $item = null): int
     {
         $text = mb_strtolower($text);
-        $style = self::styleWords();
+        $style = self::styleWords($item);
         $fits = count(array_filter($style['positive'], fn ($w) => self::hasWord($text, $w)));
         $clash = count(array_filter($style['negative'], fn ($w) => self::hasWord($text, $w)));
-        $p = PreferenceLearner::current();
+        $p = PreferenceLearner::current($item?->user_id);
         $has = fn ($w) => (bool) preg_match('/(?<![a-z])'.preg_quote($w, '/').'(?![a-z])/', $text);
         $likes = count(array_filter(array_keys($p['likes'] ?? []), $has));
         $dislikes = count(array_filter(array_keys($p['dislikes'] ?? []), $has));
@@ -197,7 +207,7 @@ class ListingScorer
         }
 
         if ($item->quality_matters ?? true) {
-            $style = self::styleWords();
+            $style = self::styleWords($item);
             $fits = array_values(array_filter($style['positive'], fn ($w) => $notAvoided($w) && self::hasWord($text, $w)));
             $clash = array_values(array_filter($style['negative'], fn ($w) => self::hasWord($text, $w)));
             if ($fits) {
@@ -219,17 +229,17 @@ class ListingScorer
             default => $fit['label'] === 'No size listed' ? [$why[] = 'no size listed, ask for measurements'] : null,
         };
 
-        $fit['tall'] = app(TallFit::class)->check($text, $item);
+        $fit['tall'] = $item->wantsTall() ? app(TallFit::class)->check($text, $item) : ['status' => 'n/a', 'note' => null];
         if ($fit['tall']['status'] === 'good') {
             $s += 2;
             $why[] = 'tall-friendly';
         } elseif ($fit['tall']['status'] === 'warn') {
             $s -= 3;
-            $why[] = "may be small for 6'5\"";
+            $why[] = $item->isOwners() ? "may be small for 6'5\"" : 'may be small for a tall person';
         }
 
         $loc = mb_strtolower($listing['location'] ?? '');
-        if ($loc !== '' && collect(array_slice(config('sparkhouse.nearby_towns'), 0, 6))->contains(fn ($t) => str_contains($loc, $t))) {
+        if ($loc !== '' && $item->isOwners() && collect(array_slice(config('sparkhouse.nearby_towns'), 0, 6))->contains(fn ($t) => str_contains($loc, $t))) {
             $s += 1;
             $why[] = 'close by';
         }
@@ -251,7 +261,7 @@ class ListingScorer
             }
         }
 
-        [$learned, $learnedWhy] = PreferenceLearner::apply($text, $item->slug, $price, $listing['location'] ?? null, RoomFit::measure($text)['w']);
+        [$learned, $learnedWhy] = PreferenceLearner::apply($text, $item->slug, $price, $listing['location'] ?? null, RoomFit::measure($text)['w'], $item->user_id);
         $s += $learned;
         array_push($why, ...$learnedWhy);
 
@@ -262,7 +272,7 @@ class ListingScorer
         // Lower-priority guesses need a better listing to alert.
         $s -= max(0, $item->priority - 2);
 
-        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null, 'fit' => $fit, 'style' => self::styleScore($text),
+        return ['score' => $s, 'reasons' => $why, 'weight' => $weight, 'dimensions' => $dims ? implode(' x ', $dims).'"' : null, 'fit' => $fit, 'style' => self::styleScore($text, $item),
             'upgrade' => app(UpgradeAdvisor::class)->advise($text, $item)];
     }
 }

@@ -10,7 +10,8 @@ class PollListings extends Command
     protected $signature = 'sparkhouse:poll
         {--dry : Search and print matches without saving or notifying}
         {--item=* : Only search these wishlist items (slug or id)}
-        {--release-lock : Clear the manual-search flag when done}';
+        {--release-lock : Clear the manual-search flag when done}
+        {--user= : Only search this friend\'s items (user id)}';
 
     protected $description = 'Search Craigslist for wishlist items and push good new matches to ntfy';
 
@@ -26,7 +27,7 @@ class PollListings extends Command
             }
         }
         try {
-            $poller->run((bool) $this->option('dry'), fn (string $line) => $this->line($line), $ids);
+            $poller->run((bool) $this->option('dry'), fn (string $line) => $this->line($line), $ids, $this->option('user') ? (int) $this->option('user') : null);
         } finally {
             if ($this->option('release-lock')) {
                 \Illuminate\Support\Facades\Cache::forget(\App\Services\ManualSearch::LOCK);

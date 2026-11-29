@@ -18,9 +18,12 @@ class SearchActions
             ->icon('heroicon-m-arrow-path')
             ->requiresConfirmation()
             ->modalHeading('Search Craigslist for everything now?')
-            ->modalDescription('Runs in the background and takes a few minutes. New matches show up in Matches and as phone alerts.')
+            ->modalDescription(fn () => \App\Models\User::viewerIsOwner()
+                ? 'Runs in the background and takes a few minutes. New matches show up in Matches and as phone alerts.'
+                : 'Runs in the background and takes a few minutes. New matches show up in Swipe and Matches.')
             ->action(function () {
-                $started = app(ManualSearch::class)->startAll();
+                $u = \App\Models\User::viewer();
+                $started = app(ManualSearch::class)->startAll($u && ! $u->isOwner() ? $u->id : null);
                 Notification::make()
                     ->title($started ? 'Search started' : 'A search is already running')
                     ->body($started ? 'Refresh Matches in a few minutes.' : null)

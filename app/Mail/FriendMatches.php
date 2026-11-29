@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\User;
+use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Collection;
+
+/** A friend's matches: the first email after setup ("welcome"), then a daily roundup of new strong ones. */
+class FriendMatches extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public function __construct(public User $user, public Collection $matches, public bool $welcome) {}
+
+    public function envelope(): Envelope
+    {
+        $n = $this->matches->count();
+
+        return new Envelope(subject: $this->welcome
+            ? ($n ? "Your first {$n} ".($n === 1 ? 'match is' : 'matches are').' ready to swipe' : 'Sparkhouse is searching for you')
+            : "{$n} new ".($n === 1 ? 'match' : 'matches').' to swipe');
+    }
+
+    public function content(): Content
+    {
+        $base = rtrim(config('sparkhouse.public_url'), '/');
+
+        return new Content(view: 'mail.friend-matches', with: [
+            'swipeUrl' => $base.'/swipe',
+            'styleUrl' => $base.'/my-style',
+        ]);
+    }
+}

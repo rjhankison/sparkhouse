@@ -19,6 +19,8 @@ use Filament\Tables\Table;
 
 class RoomResource extends Resource
 {
+    use \App\Filament\Concerns\OwnerOnly;
+
     protected static ?string $model = Room::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHomeModern;

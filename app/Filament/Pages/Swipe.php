@@ -119,6 +119,9 @@ class Swipe extends Page
 
     public function ask(int $id): void
     {
+        if (! \App\Models\User::viewerIsOwner()) {
+            return;
+        }
         $r = app(ListingAdvisor::class)->ask(Listing::findOrFail($id), $this->question);
         $this->chatNotice = $r['ok'] ? null : $r['text'];
         if ($r['ok']) {
@@ -173,7 +176,7 @@ class Swipe extends Page
         }
         $l->feedback()->latest('id')->first()?->delete();
         $l->update(['status' => $this->lastStatus, 'decided_at' => $this->lastStatus === 'new' ? null : now()]);
-        app(PreferenceLearner::class)->rebuild();
+        app(PreferenceLearner::class)->rebuild($l->wishlistItem?->user_id);
         $this->lastId = null;
         $this->askFor = null;
     }
@@ -198,6 +201,8 @@ class Swipe extends Page
                 ->where(fn (Builder $q) => $q->where('score', '>=', config('sparkhouse.alert_score') - 2)->orWhere('source', '!=', 'craigslist')))->orderBy('priority')->get()->mapWithKeys(fn (WishlistItem $w) => [$w->id => $w->label()]),
             'reasonOptions' => ListingFeedback::REASONS,
             'chatReady' => ClaudeChat::configured(),
+            // Ask Claude is billed to Rich's key: his alone for now.
+            'chatAllowed' => \App\Models\User::viewerIsOwner(),
             'rooms' => Room::all()->mapWithKeys(fn ($r) => [$r->name => [
                 'img' => ($img = collect($r->style_images ?? [])->first(fn ($p) => str_ends_with($p, '.png')))
                     ? Storage::disk('public')->url($img)

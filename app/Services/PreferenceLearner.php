@@ -28,24 +28,33 @@ class PreferenceLearner
 
     public const SETTING = 'learned_prefs';
 
-    private static ?array $cache = null;
+    /** @var array<string, array> learned prefs per shopper */
+    private static array $cache = [];
 
-    public static function current(): array
+    /** Where a shopper's learned taste is kept: Rich's under the original key, a friend's under their id. */
+    public static function key(?int $userId = null): string
     {
-        if (self::$cache === null || app()->runningUnitTests()) {
-            self::$cache = Setting::get(self::SETTING, []) ?: [];
+        return $userId ? self::SETTING.':user:'.$userId : self::SETTING;
+    }
+
+    /** What's been learned for a shopper (null: Rich). */
+    public static function current(?int $userId = null): array
+    {
+        $k = self::key($userId);
+        if (! isset(self::$cache[$k]) || app()->runningUnitTests()) {
+            self::$cache[$k] = Setting::get($k, []) ?: [];
         }
 
-        return self::$cache;
+        return self::$cache[$k];
     }
 
     public static function forget(): void
     {
-        self::$cache = null;
+        self::$cache = [];
     }
 
-    /** Rebuild what's learned from every swipe so far. */
-    public function rebuild(): array
+    /** Rebuild what's learned from every swipe so far, for one shopper (null: Rich). */
+    public function rebuild(?int $userId = null): array
     {
         $vocab = $this->vocab();
         $words = [];       // word => ['no' => n, 'yes' => n]
@@ -57,7 +66,9 @@ class PreferenceLearner
         $reasons = [];
         $notes = [];
 
-        $rows = ListingFeedback::with('listing.wishlistItem')->orderBy('id')->get();
+        $rows = ListingFeedback::with(['listing' => fn ($q) => $q->withoutGlobalScopes(), 'listing.wishlistItem' => fn ($q) => $q->withoutGlobalScopes()])
+            ->orderBy('id')->get()
+            ->filter(fn ($f) => $f->listing?->wishlistItem && $f->listing->wishlistItem->user_id === $userId)->values();
         foreach ($rows as $f) {
             $l = $f->listing;
             if (! $l || ! $l->wishlistItem) {
@@ -124,8 +135,8 @@ class PreferenceLearner
             'wrong_item' => $wrong,
             'notes' => array_slice(array_reverse($notes), 0, 20),
         ];
-        Setting::put(self::SETTING, $prefs);
-        self::$cache = $prefs;
+        Setting::put(self::key($userId), $prefs);
+        self::$cache[self::key($userId)] = $prefs;
 
         return $prefs;
     }
@@ -134,8 +145,9 @@ class PreferenceLearner
     public function record(Listing $listing, string $verdict, array $reasons = [], ?string $note = null): void
     {
         $listing->feedback()->create(['verdict' => $verdict, 'reasons' => array_values($reasons), 'note' => $note ?: null]);
-        $before = Setting::get(self::SETTING);
-        $after = $this->rebuild();
+        $userId = $listing->wishlistItem?->user_id;
+        $before = Setting::get(self::key($userId));
+        $after = $this->rebuild($userId);
         if ($this->scoringChanged($before, $after)) {
             app(Rescorer::class)->run();
         }
@@ -161,9 +173,9 @@ class PreferenceLearner
      *
      * @return array{0:int, 1:array<string>}
      */
-    public static function apply(string $text, string $slug, ?int $price, ?string $location, ?int $long): array
+    public static function apply(string $text, string $slug, ?int $price, ?string $location, ?int $long, ?int $userId = null): array
     {
-        $p = self::current();
+        $p = self::current($userId);
         if (! $p) {
             return [0, []];
         }

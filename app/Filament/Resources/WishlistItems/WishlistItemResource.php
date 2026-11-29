@@ -38,9 +38,7 @@ class WishlistItemResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            RelationManagers\ExamplesRelationManager::class,
-        ];
+        return \App\Models\User::viewerIsOwner() ? [RelationManagers\ExamplesRelationManager::class] : [];
     }
 
     public static function getPages(): array

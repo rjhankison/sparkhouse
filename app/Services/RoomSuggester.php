@@ -15,6 +15,9 @@ class RoomSuggester
     /** @return array{room:?string, text:?string} */
     public function suggest(array $listing, WishlistItem $item): array
     {
+        if (! $item->isOwners()) {
+            return ['room' => null, 'text' => null]; // friends have no floor plan here
+        }
         $slots = $this->slotsFor($item->slug);
         if (! $slots) {
             // Only rooms on the floor plan; never a made-up area.

@@ -25,22 +25,22 @@ class WishlistItemsTable
                 'listings as good_matches_count' => fn (Builder $l) => $l->where('score', '>=', config('sparkhouse.alert_score'))->whereIn('status', ['new', 'interested']),
             ]))
             ->columns([
-                TextColumn::make('code')->label('Code')->state(fn (WishlistItem $r) => $r->codeLabel())->placeholder('—')->color('gray')->size('sm'),
+                TextColumn::make('code')->label('Code')->visible(fn () => \App\Models\User::viewerIsOwner())->state(fn (WishlistItem $r) => $r->codeLabel())->placeholder('—')->color('gray')->size('sm'),
                 TextColumn::make('name')->searchable()->weight('medium')->wrap()
                     ->description(fn (WishlistItem $r) => $r->is_guess ? "Claude's guess" : null),
-                TextColumn::make('room.name')->label('Room')->sortable(),
+                TextColumn::make('room.name')->label('Room')->sortable()->visible(fn () => \App\Models\User::viewerIsOwner()),
                 TextColumn::make('priority')->badge()->sortable()
                     ->color(fn (int $state) => [1 => 'danger', 2 => 'warning'][$state] ?? 'gray'),
                 TextColumn::make('max_price')->label('Budget')->prefix('$')->sortable(),
-                TextColumn::make('examples_count')->label('Examples')->counts('examples')->badge()->color('gray'),
+                TextColumn::make('examples_count')->label('Examples')->visible(fn () => \App\Models\User::viewerIsOwner())->counts('examples')->badge()->color('gray'),
                 TextColumn::make('good_matches_count')->label('Matches')->badge()->color('success')->sortable(),
                 ToggleColumn::make('active')->label('Searching'),
                 IconColumn::make('bought_at')->label('Bought')->boolean()->getStateUsing(fn (WishlistItem $r) => $r->bought_at !== null),
             ])
             ->filters([
-                SelectFilter::make('room')->relationship('room', 'name'),
+                SelectFilter::make('room')->relationship('room', 'name')->visible(fn () => \App\Models\User::viewerIsOwner()),
                 TernaryFilter::make('active')->label('Still searching'),
-                TernaryFilter::make('is_guess')->label("Claude's guesses"),
+                TernaryFilter::make('is_guess')->label("Claude's guesses")->visible(fn () => \App\Models\User::viewerIsOwner()),
             ])
             ->recordActions([
                 ActionGroup::make(collect(['Facebook Marketplace', 'OfferUp', 'Craigslist free'])->map(
