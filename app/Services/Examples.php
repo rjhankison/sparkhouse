@@ -33,18 +33,6 @@ class Examples
         return array_values($found);
     }
 
-    /** A Pinterest pick from the design book, chosen as the look for this item. */
-    public function fromPick(WishlistItem $item, array $pick): WishlistExample
-    {
-        $why = (string) ($pick['why'] ?? '');
-
-        return $item->examples()->updateOrCreate(['image_url' => $pick['image_url']], [
-            'source' => 'pick', 'url' => $pick['source_url'] ?? null, 'store' => 'Pinterest',
-            'title' => Str::limit($why ?: 'Pinterest pick', 250, ''),
-            'words' => self::lookWords($why), 'notes' => $pick['code'] ?? null,
-        ]);
-    }
-
     public function fromListing(Listing $l, ?string $notes = null): WishlistExample
     {
         $text = $l->title.' '.$l->body.' '.$l->dimensions;
@@ -145,6 +133,11 @@ class Examples
         return [];
     }
 
+    public static function storeName(string $url): ?string
+    {
+        return $url ? (new self)->store(strtolower((string) parse_url($url, PHP_URL_HOST))) : null;
+    }
+
     private function store(string $host): ?string
     {
         foreach (self::STORES as $key => $name) {
@@ -163,7 +156,8 @@ class Examples
      */
     public static function apply(string $text, WishlistItem $item, ?int $long): array
     {
-        $examples = $item->relationLoaded('examples') ? $item->examples : $item->examples()->get();
+        // Only looks Rich kept; design-book suggestions he hasn't reviewed (or skipped) don't count.
+        $examples = ($item->relationLoaded('examples') ? $item->examples : $item->examples()->get())->where('status', 'kept');
         if ($examples->isEmpty()) {
             return [0, []];
         }

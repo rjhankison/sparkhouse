@@ -76,6 +76,7 @@ class ExamplesTest extends TestCase
     public function test_examples_lift_lookalike_matches(): void
     {
         $sofa = $this->item('sofa');
+        $sofa->examples()->delete(); // start without the design book's looks
         $base = ['title' => 'Sectional', 'price' => 200, 'location' => 'Fitchburg'];
         $before = (new ListingScorer)->score($base + ['body' => 'Brown leather sofa, walnut legs, 85 x 38'], $sofa)['score'];
         $sofa->examples()->create(['title' => 'Cognac leather sofa', 'words' => ['leather', 'walnut', 'cognac'], 'width_in' => 84]);
@@ -89,14 +90,15 @@ class ExamplesTest extends TestCase
     {
         $l = $this->listing('sofa', 'Black steel and cognac leather sectional 84 x 36', ['image_url' => 'https://images.craigslist.org/00a_x_600x450.jpg']);
         Livewire::test(Swipe::class)->assertSee('Use as example for')->call('useAsExample', $l->id)->assertSee('Your example');
-        $ex = $this->item('sofa')->examples()->first();
+        $ex = $this->item('sofa')->examples()->where('source', 'match')->first();
         $this->assertSame($l->id, $ex->listing_id);
+        $this->assertSame('GR.1', $ex->code);
         $this->assertSame(84, $ex->width_in);
         $this->assertContains('leather', $ex->words);
 
         $other = $this->listing('stools', 'Counter stools, black metal');
         Livewire::test(ListListings::class)->callTableAction('example', $other);
-        $this->assertSame(1, $this->item('stools')->examples()->count());
+        $this->assertSame(1, $this->item('stools')->examples()->where('source', 'match')->count());
     }
 
     public function test_add_example_from_a_link(): void
@@ -109,7 +111,7 @@ class ExamplesTest extends TestCase
         Livewire::test(ExamplesRelationManager::class, ['ownerRecord' => $item, 'pageClass' => EditWishlistItem::class])
             ->callTableAction('fromLink', data: ['url' => 'https://www.wayfair.com/p/123', 'notes' => 'open back'])
             ->callTableAction('fromLink', data: ['url' => 'https://www.amazon.com/dp/B0X']);
-        $ex = $item->examples()->reorder('id')->get();
+        $ex = $item->examples()->where('source', 'link')->reorder('id')->get();
         $this->assertSame('Wayfair', $ex[0]->store);
         $this->assertSame([60, 14, 54], [$ex[0]->width_in, $ex[0]->depth_in, $ex[0]->height_in]);
         $this->assertContains('steel', $ex[0]->words);
@@ -124,32 +126,12 @@ class ExamplesTest extends TestCase
         $this->assertSame(0, Swipe::queue()->count());
     }
 
-    public function test_pinterest_picks_show_on_the_item_and_can_be_chosen(): void
-    {
-        $sofa = $this->item('sofa');
-        $picks = $sofa->picks();
-        $this->assertNotEmpty($picks);
-        $this->assertStringStartsWith('https://i.pinimg.com/', $picks[0]['image_url']);
-        $this->assertSame('GR.1', $picks[0]['code']);
-
-        $page = Livewire::test(EditWishlistItem::class, ['record' => $sofa->getRouteKey()])
-            ->assertSee('Pinterest picks')->assertSee('Use as example');
-        $page->call('usePick', $picks[0]['key'])->assertDispatched('examples-changed')->assertSee('✓ Your example');
-        $ex = $sofa->examples()->first();
-        $this->assertSame('pick', $ex->source);
-        $this->assertSame($picks[0]['image_url'], $ex->image_url);
-        $this->assertContains('cognac', $ex->words);
-
-        $page->call('dropPick', $picks[0]['key']);
-        $this->assertSame(0, $sofa->examples()->count());
-    }
-
-    public function test_import_saves_pick_images(): void
+    public function test_import_saves_example_images(): void
     {
         Storage::fake('public');
         Http::fake(['i.pinimg.com/*' => Http::response('jpg', 200, ['Content-Type' => 'image/jpeg'])]);
         $this->artisan('sparkhouse:import-design')->expectsOutputToContain('Pinterest picks saved')->assertSuccessful();
-        $p = $this->item('sofa')->picks()[0];
-        $this->assertStringContainsString('/storage/picks/', $p['src']);
+        $ex = $this->item('sofa')->examples()->where('source', 'pinterest')->first();
+        $this->assertStringContainsString('/storage/picks/', $ex->gallery()[0]);
     }
 }

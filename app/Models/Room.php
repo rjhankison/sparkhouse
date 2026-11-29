@@ -28,4 +28,10 @@ class Room extends Model
     {
         return $this->hasMany(WishlistItem::class);
     }
+
+    /** What the room needs, in plan order (GR.1, GR.2...). */
+    public function pieces(): HasMany
+    {
+        return $this->hasMany(Piece::class)->orderBy('sort');
+    }
 }

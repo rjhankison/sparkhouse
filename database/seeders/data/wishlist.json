@@ -1008,6 +1008,141 @@
         "fua",
         "hsa"
       ]
+    },
+    {
+      "id": "rug",
+      "name": "8x10 rug for the Great Room",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 2,
+      "max_price": 80,
+      "queries": [
+        "8x10 rug",
+        "vintage rug",
+        "wool rug 8x10",
+        "jute rug 8x10"
+      ],
+      "must_any": [
+        "8x10",
+        "8 x 10",
+        "96 x 120"
+      ],
+      "exclude": [
+        "rug pad only",
+        "runner",
+        "bath rug",
+        "doormat"
+      ],
+      "boost": [
+        "wool",
+        "jute",
+        "vintage",
+        "flat weave",
+        "flatweave",
+        "low pile",
+        "rust",
+        "olive",
+        "charcoal"
+      ],
+      "notes": "8' x 10' (96\" x 120\"), vintage-wash, flat-weave or low pile, wool or jute, in rust, olive or charcoal.",
+      "room_name": "Great Room",
+      "craigslist_categories": [
+        "fua",
+        "hsa"
+      ],
+      "codes": [
+        "GR.4"
+      ]
+    },
+    {
+      "id": "tall-plant",
+      "name": "Two tall plants (5-6 ft)",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 3,
+      "max_price": 40,
+      "queries": [
+        "olive tree",
+        "faux olive tree",
+        "fiddle leaf fig",
+        "tall plant",
+        "large planter"
+      ],
+      "must_any": [
+        "olive",
+        "fiddle",
+        "plant",
+        "tree",
+        "planter"
+      ],
+      "exclude": [
+        "seeds",
+        "bulbs",
+        "garden bed",
+        "herb"
+      ],
+      "boost": [
+        "faux",
+        "artificial",
+        "tall",
+        "6 ft",
+        "5 ft",
+        "pot",
+        "planter"
+      ],
+      "notes": "Two plants 5'-6' tall in about 20\" pots, real or faux olive tree or fiddle leaf: one by the front door (GR.5), one at the end of the sectional's return (GR.12). Up to $40 each.",
+      "room_name": "Great Room",
+      "craigslist_categories": [
+        "fua",
+        "hsa",
+        "gra"
+      ],
+      "codes": [
+        "GR.5",
+        "GR.12"
+      ]
+    },
+    {
+      "id": "curtains",
+      "name": "Blackout curtains and tension rods",
+      "room": "Great Room",
+      "source": "rich",
+      "priority": 2,
+      "max_price": 50,
+      "queries": [
+        "blackout curtains",
+        "curtain panels",
+        "tension rod"
+      ],
+      "must_any": [
+        "curtain",
+        "drape",
+        "panel",
+        "tension rod"
+      ],
+      "exclude": [
+        "shower curtain",
+        "valance only",
+        "kitchen"
+      ],
+      "boost": [
+        "blackout",
+        "84",
+        "thermal",
+        "gray",
+        "brown",
+        "black rod",
+        "matte black"
+      ],
+      "notes": "Front window about 9'2\" (110\") wide plus 2 side windows. 84\" panels, dark or warm gray or brown, on matte black tension rods (no drilling).",
+      "room_name": "Great Room",
+      "craigslist_categories": [
+        "hsa",
+        "fua"
+      ],
+      "codes": [
+        "GR.9"
+      ]
     }
   ]
 }

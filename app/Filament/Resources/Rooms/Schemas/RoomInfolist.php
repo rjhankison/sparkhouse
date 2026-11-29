@@ -34,6 +34,12 @@ class RoomInfolist
                             ->view('filament.rooms.gallery'),
                     ])
                     ->visible(fn (Room $record) => filled($record->style_images)),
+                Section::make('What this room needs')
+                    ->description('By code on the plan: the piece, examples of the look, and what you can buy. Tap a photo for the gallery.')
+                    ->collapsible()
+                    ->schema([
+                        ViewEntry::make('pieces')->hiddenLabel()->view('filament.rooms.pieces'),
+                    ]),
                 Grid::make(['default' => 1, 'lg' => 3])->schema([
                     Section::make('The look')
                         ->columnSpan(['lg' => 2])

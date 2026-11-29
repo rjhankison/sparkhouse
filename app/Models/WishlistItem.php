@@ -3,11 +3,10 @@
 namespace App\Models;
 
 use App\Services\Craigslist;
-use App\Services\DesignImporter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
 
 class WishlistItem extends Model
 {
@@ -38,10 +37,16 @@ class WishlistItem extends Model
         return $this->hasMany(Listing::class);
     }
 
+    /** The numbered spots on the plans this item shops for (GR.1, GR.5 + GR.12). */
+    public function pieces(): BelongsToMany
+    {
+        return $this->belongsToMany(Piece::class)->withPivot('from_design');
+    }
+
     /** Item codes from the design book (GR.1, B2.1, LA.1...), as Rich numbers things. */
     public function codes(): array
     {
-        return self::codeMap()[$this->slug] ?? [];
+        return $this->pieces->sortBy('sort')->pluck('code')->values()->all();
     }
 
     public function codeLabel(): ?string
@@ -55,47 +60,12 @@ class WishlistItem extends Model
         return trim(($this->codeLabel() ?? '').' '.$this->name);
     }
 
-    private static ?array $codes = null;
-
-    /** @return array<string, array<string>> slug => codes */
-    public static function codeMap(): array
+    /** Rooms this item is for, as the plan labels them, from its codes (else its own room). */
+    public function planRooms(): array
     {
-        if (self::$codes !== null && ! app()->runningUnitTests()) {
-            return self::$codes;
-        }
-        $d = DesignImporter::design() ?? [];
-        $map = [];
-        foreach (array_merge(collect($d['rooms'] ?? [])->flatMap(fn ($r) => array_merge($r['items'] ?? [], $r['extras'] ?? []))->all(), [$d['entry'] ?? []]) as $i) {
-            if (! empty($i['wishlist_id']) && ! empty($i['code'])) {
-                $map[$i['wishlist_id']][] = $i['code'];
-            }
-        }
-        $sort = fn ($c) => preg_replace_callback('/\d+/', fn ($m) => str_pad($m[0], 3, '0', STR_PAD_LEFT), $c);
+        $rooms = $this->pieces->loadMissing('room')->sortBy('sort')->pluck('room.name')->filter()->unique()->values()->all();
 
-        return self::$codes = array_map(fn ($c) => collect($c)->unique()->sortBy($sort)->values()->all(), $map);
-    }
-
-    /**
-     * Pinterest picks from the design book for this item.
-     *
-     * @return array<int, array{key:string, src:string, image_url:string, source_url:?string, why:?string, code:?string}>
-     */
-    public function picks(): array
-    {
-        $d = DesignImporter::design() ?? [];
-        $disk = Storage::disk('public');
-
-        return collect($d['rooms'] ?? [])->flatMap(fn ($r) => array_merge($r['items'] ?? [], $r['extras'] ?? []))
-            ->filter(fn ($i) => ($i['wishlist_id'] ?? null) === $this->slug)
-            ->flatMap(fn ($i) => collect($i['examples'] ?? [])->map(fn ($p) => $p + ['code' => $i['code'] ?? null]))
-            ->filter(fn ($p) => ! empty($p['image_url']))
-            ->unique('image_url')
-            ->map(function ($p) use ($disk) {
-                $path = DesignImporter::pickPath($p['image_url']);
-
-                return ['key' => md5($p['image_url']), 'src' => $disk->exists($path) ? $disk->url($path) : $p['image_url'],
-                    'image_url' => $p['image_url'], 'source_url' => $p['source_url'] ?? null, 'why' => $p['why'] ?? null, 'code' => $p['code']];
-            })->values()->all();
+        return $rooms ?: array_filter([$this->room?->name]);
     }
 
     public function examples(): HasMany

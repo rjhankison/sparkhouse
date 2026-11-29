@@ -18,20 +18,13 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Livewire\Attributes\On;
 
-/** Pieces Rich likes, from a store link or a match. Thrift matches that look like them rank higher. */
+/** Looks Rich likes for this item's code: design-book pins, store links, matches. Thrift matches that look like them rank higher. */
 class ExamplesRelationManager extends RelationManager
 {
     protected static string $relationship = 'examples';
 
     protected static ?string $title = 'Examples to look for';
-
-    #[On('examples-changed')]
-    public function examplesChanged(): void
-    {
-        // Re-render after a pick is chosen on the page above.
-    }
 
     public function form(Schema $schema): Schema
     {
@@ -56,7 +49,9 @@ class ExamplesRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('title')
             ->columns([
-                ImageColumn::make('image_url')->label('')->square()->size(64),
+                ImageColumn::make('image_url')->label('')->square()->size(64)
+                    ->getStateUsing(fn (WishlistExample $r) => $r->gallery()[0] ?? null),
+                TextColumn::make('code')->label('Code')->color('gray')->placeholder('—'),
                 TextColumn::make('title')->wrap()->url(fn (WishlistExample $r) => $r->url, shouldOpenInNewTab: true)
                     ->description(fn (WishlistExample $r) => collect([$r->store, $r->price ? '$'.$r->price : null, $r->sizeLabel()])->filter()->implode(' · ')),
                 TextColumn::make('words')->label('Look for')->badge(),

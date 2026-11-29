@@ -21,7 +21,7 @@ class WishlistItemsTable
     {
         return $table
             ->defaultSort('priority')
-            ->modifyQueryUsing(fn (Builder $query) => $query->with('room')->withCount([
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['room', 'pieces'])->withCount([
                 'listings as good_matches_count' => fn (Builder $l) => $l->where('score', '>=', config('sparkhouse.alert_score'))->whereIn('status', ['new', 'interested']),
             ]))
             ->columns([

@@ -333,24 +333,7 @@
      "size": "main ~8'8\" (104\") L x 3'2\" (38\") D",
      "wishlist_id": "sofa",
      "thrift_budget_usd": 400,
-     "look_for": "leather or performance fabric L sectional, 8'4\"-9' (100-108\") x 6'6\"-7' (78-84\"), kiln-dried frame",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/f8/ba/99/f8ba99c4169fe5a0c745807f6b05f577.jpg",
-       "source_url": "https://www.pinterest.com/ideas/cognac-sectional-living-room/950996266240/",
-       "why": "Cognac leather L with a wood + steel coffee table: closest to the plan"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/85/e8/9c/85e89c388a81c55fe539a95dec08c3b5.jpg",
-       "source_url": "https://www.pinterest.com/ideas/cognac-leather-sectional/917583168448/",
-       "why": "Tufted vintage-style leather L with an ottoman"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/28/91/e5/2891e5875b054b10267c159ff67a6a71.jpg",
-       "source_url": "https://www.pinterest.com/ideas/cognac-sectional-living-room/950996266240/",
-       "why": "Low cognac L paired with a round table and leather ottomans"
-      }
-     ]
+     "look_for": "leather or performance fabric L sectional, 8'4\"-9' (100-108\") x 6'6\"-7' (78-84\"), kiln-dried frame"
     },
     {
      "id": "sofa-return",
@@ -378,24 +361,7 @@
      "wishlist_id": "coffee-table",
      "thrift_budget_usd": 80,
      "look_for": "wood + black steel, or a leather ottoman with a tray",
-     "note": "About 16\" of leg room on every side: from the main run, the return and the media stand",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/92/10/f2/9210f296ffd75c20544340b6ae174aae.jpg",
-       "source_url": "https://www.pinterest.com/ideas/small-industrial-coffee-table/942251628032/",
-       "why": "Square-ish reclaimed top on a black steel frame"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/9b/45/7d/9b457d9c4e783959297fdadbc3b8106e.jpg",
-       "source_url": "https://www.pinterest.com/ideas/industrial-coffee-table-ideas/951754171919/",
-       "why": "Square steel X-frame with a wood top"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/bb/f7/6d/bbf76d2615ae258c896b1178fe8ac5fd.jpg",
-       "source_url": "https://www.pinterest.com/ideas/industrial-coffee-table-ideas/951754171919/",
-       "why": "Factory cart on casters: easy to roll aside for floor games"
-      }
-     ]
+     "note": "About 16\" of leg room on every side: from the main run, the return and the media stand"
     },
     {
      "id": "soundbar-table",
@@ -410,24 +376,7 @@
      "wishlist_id": "coffee-tv",
      "thrift_budget_usd": 100,
      "look_for": "steel + wood media console with open shelves or a couple of doors",
-     "note": "Centered under the image, facing the sectional. Keep the top under 2'6\" (30\") so the soundbar doesn't block the picture (image bottom ~2'11\" (35\") up)",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/bc/a0/12/bca012f183c1d2ce45190af195a67738.jpg",
-       "source_url": "https://www.pinterest.com/ideas/steel-and-wood-tv-stand/949687298206/",
-       "why": "Low two-tier wood + steel stand, open shelf for the soundbar"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/a4/62/43/a4624309841c25c54e882e32d63df596.jpg",
-       "source_url": "https://www.pinterest.com/ideas/steel-and-wood-tv-stand/949687298206/",
-       "why": "Black steel with open shelves for game consoles and baskets"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/27/a1/92/27a192a2a06a941e92bd53d807db22e2.jpg",
-       "source_url": "https://www.pinterest.com/ideas/modern-industrial-media-console/916709392359/",
-       "why": "Darker steel-wrapped console with doors to hide cables"
-      }
-     ]
+     "note": "Centered under the image, facing the sectional. Keep the top under 2'6\" (30\") so the soundbar doesn't block the picture (image bottom ~2'11\" (35\") up)"
     },
     {
      "id": "rug",
@@ -439,24 +388,7 @@
      "kind": "rug",
      "code": "GR.4",
      "size": "8' x 10'",
-     "look_for": "vintage-wash or flat-weave, rust/olive/charcoal",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/d4/70/2c/d4702c76f4cf0aa0ff99080e580ef4fd.jpg",
-       "source_url": "https://www.pinterest.com/ideas/vintage-leather-sofa-living-rooms/956840565644/",
-       "why": "Red-rust vintage rug under leather"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/2d/aa/c7/2daac7c902c8fae4a8706c326c263e7b.jpg",
-       "source_url": "https://www.pinterest.com/ideas/vintage-leather-sofa-living-rooms/956840565644/",
-       "why": "Faded vintage-wash rug with leather and wood"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/c0/71/35/c07135c64988dddccc0a5ede53dcede5.jpg",
-       "source_url": "https://www.pinterest.com/ideas/vintage-leather-sofa-living-rooms/956840565644/",
-       "why": "Neutral rug, leather sofa and an industrial coffee table"
-      }
-     ]
+     "look_for": "vintage-wash or flat-weave, rust/olive/charcoal"
     },
     {
      "id": "plant",
@@ -469,19 +401,7 @@
      "code": "GR.5",
      "size": "20\" pot, 5-6 ft tall",
      "note": "Softens the line from the front door to the sofa",
-     "shape": "circle",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/f8/80/1e/f8801e52377f4b8c409ee956cdb63c2c.jpg",
-       "source_url": "https://www.pinterest.com/ideas/olive-trees-in-living-room/927213403496/",
-       "why": "Tall olive tree in a plain pot with a plug-in uplight"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/af/2c/40/af2c405fe96764857d3f020fbb812e0c.jpg",
-       "source_url": "https://www.pinterest.com/ideas/olive-trees-in-living-room/927213403496/",
-       "why": "Olive tree in a big stone-look pot"
-      }
-     ]
+     "shape": "circle"
     },
     {
      "id": "proj-mount",
@@ -495,24 +415,7 @@
      "size": "lens ~7'6\" (90\") up, ~11'1\" to the wall",
      "wishlist_id": "projector-mount",
      "note": "Throw 11'1\" (133\") for an 7'3\" (87\") wide image = throw ratio ~1.5. Pick a projector with a zoom range covering 1.4-1.6. Lens sits ~13\" above Rich's standing head",
-     "dashed": true,
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/f7/b5/38/f7b538645752dd4484d3cfdff7ceee41.jpg",
-       "source_url": "https://www.pinterest.com/ideas/projector-in-living-room/928773597288/",
-       "why": "Picture straight on a blank wall over a low console: the plan's setup"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/71/76/0a/71760a8770d6cc4a5b85d54d2e25c2f6.jpg",
-       "source_url": "https://www.pinterest.com/ideas/projector-in-living-room/928773597288/",
-       "why": "Big wall image with a sectional and warm lamps"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/df/a4/aa/dfa4aab1a231155ea5beea9825bc66a6.jpg",
-       "source_url": "https://www.pinterest.com/ideas/projector-in-living-room/928773597288/",
-       "why": "Wall projection with a leather sling chair"
-      }
-     ]
+     "dashed": true
     },
     {
      "id": "lamp1",
@@ -525,24 +428,7 @@
      "code": "GR.7",
      "size": "16\" base",
      "wishlist_id": "lamps",
-     "shape": "circle",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/1b/6a/8f/1b6a8fae19438e833331c33df619b9af.jpg",
-       "source_url": "https://www.pinterest.com/ideas/industrial-floor-lamp-living-room/916175545519/",
-       "why": "Black arc lamp with a dome shade"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/13/b5/03/13b503005ddd5369029f75d3ff9f8393.jpg",
-       "source_url": "https://www.pinterest.com/ideas/industrial-floor-lamp-living-room/916175545519/",
-       "why": "Black task-arm floor lamp over a sofa"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/a2/40/bc/a240bc9af754905b7cd92ce7c7f62a72.jpg",
-       "source_url": "https://www.pinterest.com/ideas/industrial-floor-lamp-living-room/916175545519/",
-       "why": "Copper + wood tripod spotlight lamp"
-      }
-     ]
+     "shape": "circle"
     },
     {
      "id": "games",
@@ -554,19 +440,7 @@
      "kind": "storage",
      "code": "GR.8",
      "size": "2'10\" (34\") W x 15\" D",
-     "note": "One of Rich's bookshelves, or a steel-frame shelf",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/c3/a7/a5/c3a7a5ee1a3bcde49cbe7e0757efdd73.jpg",
-       "source_url": "https://www.pinterest.com/ideas/industrial-pipe-bookcase/896604313783/",
-       "why": "Pipe-and-board bookcase with bins on the low shelves"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/7e/e9/63/7ee963b17b8014d88a242c57411727ec.jpg",
-       "source_url": "https://www.pinterest.com/ideas/industrial-pipe-bookcase/896604313783/",
-       "why": "Narrow pipe shelf: fits the 2'10\" (34\") spot"
-      }
-     ]
+     "note": "One of Rich's bookshelves, or a steel-frame shelf"
     },
     {
      "id": "curtains",
@@ -578,19 +452,7 @@
      "kind": "decor",
      "code": "GR.9",
      "size": "front window ~9'2\" (110\") W + 2 side windows",
-     "note": "Front and both side windows, for daytime movies",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/59/cc/8f/59cc8fbc20ccf5c7105612a54e0b2528.jpg",
-       "source_url": "https://www.pinterest.com/ideas/curtains-black-rod/905565502234/",
-       "why": "Dark curtains on a black rod over light sheers"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/e0/f0/a6/e0f0a6d369af39f32af7ad69aba4cd99.jpg",
-       "source_url": "https://www.pinterest.com/ideas/curtains-black-rod/905565502234/",
-       "why": "Warm gray-brown panels on a black rod"
-      }
-     ]
+     "note": "Front and both side windows, for daytime movies"
     },
     {
      "id": "basket",
@@ -617,19 +479,7 @@
      "wishlist_id": "sofa-console",
      "thrift_budget_usd": 70,
      "look_for": "narrow steel + wood sofa table, as tall as the sectional's back; two small lamps on it",
-     "note": "Marks the Kitchen edge of the Great Room. Leaves about 21\" behind it; the main walk to the Kitchen is on the stairs side",
-     "examples": [
-      {
-       "image_url": "https://i.pinimg.com/736x/1c/7f/02/1c7f026bb0c4f3b3e2abc7bddb64ca11.jpg",
-       "source_url": "https://www.pinterest.com/ideas/sectional-with-console-table-behind/898612849607/",
-       "why": "Steel X-frame console behind a sofa, lamps and baskets"
-      },
-      {
-       "image_url": "https://i.pinimg.com/736x/a2/dd/30/a2dd307060eeefa621dcdab718f90e49.jpg",
-       "source_url": "https://www.pinterest.com/ideas/sectional-with-console-table-behind/898612849607/",
-       "why": "Narrow console behind the sofa with baskets underneath"
-      }
-     ]
+     "note": "Marks the Kitchen edge of the Great Room. Leaves about 21\" behind it; the main walk to the Kitchen is on the stairs side"
     },
     {
      "id": "plant2",
@@ -1788,5 +1638,293 @@
   "location_note": "Recommended: Laundry (9'0\" x 5'1\"), on the long outside wall past the stacked washer/dryer. 4' (48\") W x 16\" D bench leaves a ~3'9\" (45\") aisle. Garage wall beside the house door gets boots, sleds and outdoor gear only (unheated in winter). Measure before buying: plan dimensions are approximate.",
   "location": "laundry",
   "code": "LA.1"
- }
+ },
+ "examples": [
+  {
+   "id": "gr-1-ex1",
+   "code": "GR.1",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/f8/ba/99/f8ba99c4169fe5a0c745807f6b05f577.jpg",
+   "source_url": "https://www.pinterest.com/ideas/cognac-sectional-living-room/950996266240/",
+   "why": "Cognac leather L with a wood + steel coffee table: closest to the plan"
+  },
+  {
+   "id": "gr-1-ex2",
+   "code": "GR.1",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/85/e8/9c/85e89c388a81c55fe539a95dec08c3b5.jpg",
+   "source_url": "https://www.pinterest.com/ideas/cognac-leather-sectional/917583168448/",
+   "why": "Tufted vintage-style leather L with an ottoman"
+  },
+  {
+   "id": "gr-1-ex3",
+   "code": "GR.1",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/28/91/e5/2891e5875b054b10267c159ff67a6a71.jpg",
+   "source_url": "https://www.pinterest.com/ideas/cognac-sectional-living-room/950996266240/",
+   "why": "Low cognac L paired with a round table and leather ottomans"
+  },
+  {
+   "id": "gr-2-ex1",
+   "code": "GR.2",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "coffee",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/92/10/f2/9210f296ffd75c20544340b6ae174aae.jpg",
+   "source_url": "https://www.pinterest.com/ideas/small-industrial-coffee-table/942251628032/",
+   "why": "Square-ish reclaimed top on a black steel frame"
+  },
+  {
+   "id": "gr-2-ex2",
+   "code": "GR.2",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "coffee",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/9b/45/7d/9b457d9c4e783959297fdadbc3b8106e.jpg",
+   "source_url": "https://www.pinterest.com/ideas/industrial-coffee-table-ideas/951754171919/",
+   "why": "Square steel X-frame with a wood top"
+  },
+  {
+   "id": "gr-2-ex3",
+   "code": "GR.2",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "coffee",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/bb/f7/6d/bbf76d2615ae258c896b1178fe8ac5fd.jpg",
+   "source_url": "https://www.pinterest.com/ideas/industrial-coffee-table-ideas/951754171919/",
+   "why": "Factory cart on casters: easy to roll aside for floor games"
+  },
+  {
+   "id": "gr-3-ex1",
+   "code": "GR.3",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "soundbar-table",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/bc/a0/12/bca012f183c1d2ce45190af195a67738.jpg",
+   "source_url": "https://www.pinterest.com/ideas/steel-and-wood-tv-stand/949687298206/",
+   "why": "Low two-tier wood + steel stand, open shelf for the soundbar"
+  },
+  {
+   "id": "gr-3-ex2",
+   "code": "GR.3",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "soundbar-table",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/a4/62/43/a4624309841c25c54e882e32d63df596.jpg",
+   "source_url": "https://www.pinterest.com/ideas/steel-and-wood-tv-stand/949687298206/",
+   "why": "Black steel with open shelves for game consoles and baskets"
+  },
+  {
+   "id": "gr-3-ex3",
+   "code": "GR.3",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "soundbar-table",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/27/a1/92/27a192a2a06a941e92bd53d807db22e2.jpg",
+   "source_url": "https://www.pinterest.com/ideas/modern-industrial-media-console/916709392359/",
+   "why": "Darker steel-wrapped console with doors to hide cables"
+  },
+  {
+   "id": "gr-4-ex1",
+   "code": "GR.4",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "rug",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/d4/70/2c/d4702c76f4cf0aa0ff99080e580ef4fd.jpg",
+   "source_url": "https://www.pinterest.com/ideas/vintage-leather-sofa-living-rooms/956840565644/",
+   "why": "Red-rust vintage rug under leather"
+  },
+  {
+   "id": "gr-4-ex2",
+   "code": "GR.4",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "rug",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/2d/aa/c7/2daac7c902c8fae4a8706c326c263e7b.jpg",
+   "source_url": "https://www.pinterest.com/ideas/vintage-leather-sofa-living-rooms/956840565644/",
+   "why": "Faded vintage-wash rug with leather and wood"
+  },
+  {
+   "id": "gr-4-ex3",
+   "code": "GR.4",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "rug",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/c0/71/35/c07135c64988dddccc0a5ede53dcede5.jpg",
+   "source_url": "https://www.pinterest.com/ideas/vintage-leather-sofa-living-rooms/956840565644/",
+   "why": "Neutral rug, leather sofa and an industrial coffee table"
+  },
+  {
+   "id": "gr-5-ex1",
+   "code": "GR.5",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "plant",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/f8/80/1e/f8801e52377f4b8c409ee956cdb63c2c.jpg",
+   "source_url": "https://www.pinterest.com/ideas/olive-trees-in-living-room/927213403496/",
+   "why": "Tall olive tree in a plain pot with a plug-in uplight"
+  },
+  {
+   "id": "gr-5-ex2",
+   "code": "GR.5",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "plant",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/af/2c/40/af2c405fe96764857d3f020fbb812e0c.jpg",
+   "source_url": "https://www.pinterest.com/ideas/olive-trees-in-living-room/927213403496/",
+   "why": "Olive tree in a big stone-look pot"
+  },
+  {
+   "id": "gr-6-ex1",
+   "code": "GR.6",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "proj-mount",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/f7/b5/38/f7b538645752dd4484d3cfdff7ceee41.jpg",
+   "source_url": "https://www.pinterest.com/ideas/projector-in-living-room/928773597288/",
+   "why": "Picture straight on a blank wall over a low console: the plan's setup"
+  },
+  {
+   "id": "gr-6-ex2",
+   "code": "GR.6",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "proj-mount",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/71/76/0a/71760a8770d6cc4a5b85d54d2e25c2f6.jpg",
+   "source_url": "https://www.pinterest.com/ideas/projector-in-living-room/928773597288/",
+   "why": "Big wall image with a sectional and warm lamps"
+  },
+  {
+   "id": "gr-6-ex3",
+   "code": "GR.6",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "proj-mount",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/df/a4/aa/dfa4aab1a231155ea5beea9825bc66a6.jpg",
+   "source_url": "https://www.pinterest.com/ideas/projector-in-living-room/928773597288/",
+   "why": "Wall projection with a leather sling chair"
+  },
+  {
+   "id": "gr-7-ex1",
+   "code": "GR.7",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "lamp1",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/1b/6a/8f/1b6a8fae19438e833331c33df619b9af.jpg",
+   "source_url": "https://www.pinterest.com/ideas/industrial-floor-lamp-living-room/916175545519/",
+   "why": "Black arc lamp with a dome shade"
+  },
+  {
+   "id": "gr-7-ex2",
+   "code": "GR.7",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "lamp1",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/13/b5/03/13b503005ddd5369029f75d3ff9f8393.jpg",
+   "source_url": "https://www.pinterest.com/ideas/industrial-floor-lamp-living-room/916175545519/",
+   "why": "Black task-arm floor lamp over a sofa"
+  },
+  {
+   "id": "gr-7-ex3",
+   "code": "GR.7",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "lamp1",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/a2/40/bc/a240bc9af754905b7cd92ce7c7f62a72.jpg",
+   "source_url": "https://www.pinterest.com/ideas/industrial-floor-lamp-living-room/916175545519/",
+   "why": "Copper + wood tripod spotlight lamp"
+  },
+  {
+   "id": "gr-8-ex1",
+   "code": "GR.8",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "games",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/c3/a7/a5/c3a7a5ee1a3bcde49cbe7e0757efdd73.jpg",
+   "source_url": "https://www.pinterest.com/ideas/industrial-pipe-bookcase/896604313783/",
+   "why": "Pipe-and-board bookcase with bins on the low shelves"
+  },
+  {
+   "id": "gr-8-ex2",
+   "code": "GR.8",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "games",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/7e/e9/63/7ee963b17b8014d88a242c57411727ec.jpg",
+   "source_url": "https://www.pinterest.com/ideas/industrial-pipe-bookcase/896604313783/",
+   "why": "Narrow pipe shelf: fits the 2'10\" (34\") spot"
+  },
+  {
+   "id": "gr-9-ex1",
+   "code": "GR.9",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "curtains",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/59/cc/8f/59cc8fbc20ccf5c7105612a54e0b2528.jpg",
+   "source_url": "https://www.pinterest.com/ideas/curtains-black-rod/905565502234/",
+   "why": "Dark curtains on a black rod over light sheers"
+  },
+  {
+   "id": "gr-9-ex2",
+   "code": "GR.9",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "curtains",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/e0/f0/a6/e0f0a6d369af39f32af7ad69aba4cd99.jpg",
+   "source_url": "https://www.pinterest.com/ideas/curtains-black-rod/905565502234/",
+   "why": "Warm gray-brown panels on a black rod"
+  },
+  {
+   "id": "gr-11-ex1",
+   "code": "GR.11",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa-console",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/1c/7f/02/1c7f026bb0c4f3b3e2abc7bddb64ca11.jpg",
+   "source_url": "https://www.pinterest.com/ideas/sectional-with-console-table-behind/898612849607/",
+   "why": "Steel X-frame console behind a sofa, lamps and baskets"
+  },
+  {
+   "id": "gr-11-ex2",
+   "code": "GR.11",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa-console",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/a2/dd/30/a2dd307060eeefa621dcdab718f90e49.jpg",
+   "source_url": "https://www.pinterest.com/ideas/sectional-with-console-table-behind/898612849607/",
+   "why": "Narrow console behind the sofa with baskets underneath"
+  }
+ ]
 }

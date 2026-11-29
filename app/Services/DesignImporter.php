@@ -2,7 +2,10 @@
 
 namespace App\Services;
 
+use App\Models\Piece;
 use App\Models\Room;
+use App\Models\WishlistExample;
+use App\Models\WishlistItem;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -105,7 +108,109 @@ class DesignImporter
 
         $images = $imagesDir && is_dir($imagesDir) ? $this->importImages($imagesDir) : 0;
 
-        return ['rooms' => $count, 'images' => $images, 'unmatched' => $unmatched, 'picks' => $this->downloadPicks($design)];
+        $pieces = $this->importPieces($design);
+        $examples = $this->importExamples($design);
+
+        return ['rooms' => $count, 'images' => $images, 'unmatched' => $unmatched, 'pieces' => $pieces, 'examples' => $examples, 'picks' => $this->downloadPicks($design)];
+    }
+
+    /**
+     * One piece per code on the plans, linked to the wishlist items that shop for it: the design
+     * book's wishlist_id, plus any "codes" listed on items in database/seeders/data/wishlist.json.
+     * Links Rich made by hand are kept.
+     */
+    private function importPieces(array $design): int
+    {
+        $byCode = [];
+        $sources = collect($design['rooms'] ?? [])->map(fn ($r) => [$r['id'], array_merge($r['items'] ?? [], $r['extras'] ?? [])]);
+        if (! empty($design['entry']['code'])) {
+            $sources->push([$design['entry']['id'], [$design['entry']]]);
+        }
+        foreach ($sources as [$roomKey, $items]) {
+            foreach ($items as $i) {
+                if (empty($i['code'])) {
+                    continue;
+                }
+                $byCode[$i['code']]['room'] ??= self::ROOM_MAP[$roomKey] ?? null;
+                $byCode[$i['code']]['items'][] = $i;
+            }
+        }
+
+        $seedPath = database_path('seeders/data/wishlist.json');
+        $seedCodes = is_file($seedPath) ? collect(json_decode(File::get($seedPath), true)['items'] ?? [])
+            ->filter(fn ($i) => ! empty($i['codes']))->mapWithKeys(fn ($i) => [$i['id'] => $i['codes']])->all() : [];
+
+        $roomIds = Room::pluck('id', 'name');
+        $slugs = WishlistItem::pluck('id', 'slug');
+        $order = collect(array_keys($byCode))->sortBy(fn ($c) => (array_search($byCode[$c]['room'], array_values(self::ROOM_MAP), true) ?: 0).'-'.Piece::sortKey($c))->values()->flip();
+
+        foreach ($byCode as $code => $g) {
+            $items = $g['items'];
+            $main = collect($items)->first(fn ($i) => ! empty($i['look_for'])) ?? $items[0];
+            $piece = Piece::updateOrCreate(['code' => $code], [
+                'room_id' => $roomIds[$g['room']] ?? null,
+                'name' => count($items) > 1 ? self::commonName(array_column($items, 'name')) : $items[0]['name'],
+                'parts' => count($items) > 1 ? collect($items)->map(fn ($i) => ['name' => $i['name'], 'size' => $i['size'] ?? null, 'w' => $i['w'] ?? null, 'd' => $i['d'] ?? null])->all() : null,
+                'size' => count($items) > 1 ? null : ($items[0]['size'] ?? null),
+                'width_in' => $main['w'] ?? null, 'depth_in' => $main['d'] ?? null,
+                'look_for' => $main['look_for'] ?? null, 'budget' => $main['thrift_budget_usd'] ?? null,
+                'sort' => $order[$code],
+            ]);
+            $ids = collect($items)->pluck('wishlist_id')->filter()
+                ->merge(collect($seedCodes)->filter(fn ($codes) => in_array($code, $codes, true))->keys())
+                ->unique()->map(fn ($slug) => $slugs[$slug] ?? null)->filter()->values();
+            $piece->wishlistItems()->wherePivot('from_design', true)->whereNotIn('wishlist_items.id', $ids)->detach();
+            $piece->wishlistItems()->syncWithoutDetaching($ids->mapWithKeys(fn ($id) => [$id => ['from_design' => true]])->all());
+        }
+        Piece::whereNotIn('code', array_keys($byCode))->delete();
+        WishlistExample::whereNull('piece_id')->whereNotNull('code')->get()->each->save();
+
+        return count($byCode);
+    }
+
+    /** "L sectional: main run", "L sectional: return" => "L sectional"; "Nightstand", "Dresser" => "Nightstand + Dresser" */
+    private static function commonName(array $names): string
+    {
+        $heads = array_unique(array_map(fn ($n) => trim(Str::before($n, ':')), $names));
+
+        return count($heads) === 1 ? $heads[0] : implode(' + ', $heads);
+    }
+
+    /** The design book's top-level examples (Pinterest looks per code). Ones dropped from the book are removed. */
+    private function importExamples(array $design): int
+    {
+        $itemWishlist = collect($design['rooms'] ?? [])->flatMap(fn ($r) => array_merge($r['items'] ?? [], $r['extras'] ?? []))
+            ->filter(fn ($i) => ! empty($i['code']) && ! empty($i['wishlist_id']))
+            ->groupBy('code')->map(fn ($g) => $g->pluck('wishlist_id', 'id'));
+        $slugs = WishlistItem::pluck('id', 'slug');
+        $keep = [];
+        foreach ($design['examples'] ?? [] as $e) {
+            if (empty($e['id']) || empty($e['code']) || empty($e['image_url'])) {
+                continue;
+            }
+            $map = $itemWishlist[$e['code']] ?? collect();
+            $slug = $map[$e['item_id'] ?? ''] ?? $map->first();
+            $why = (string) ($e['why'] ?? '');
+            // New suggestions wait for Rich's Keep or Skip; a re-import never changes his answer.
+            $ex = WishlistExample::firstOrNew(['design_id' => $e['id']]);
+            $ex->status ??= 'suggested';
+            $ex->fill([
+                'code' => $e['code'], 'piece_id' => Piece::where('code', $e['code'])->value('id'),
+                'wishlist_item_id' => $slug ? ($slugs[$slug] ?? null) : null,
+                'source' => $e['source'] ?? 'pinterest', 'url' => $e['source_url'] ?? null,
+                'store' => ($e['source'] ?? 'pinterest') === 'pinterest' ? 'Pinterest' : Examples::storeName($e['source_url'] ?? ''),
+                'title' => Str::limit($why ?: 'Design book example', 250, ''), 'image_url' => $e['image_url'],
+                'words' => Examples::lookWords($why), 'notes' => $e['note'] ?? null,
+            ])->save();
+            $keep[] = $e['id'];
+            // A pick Rich chose earlier from the same image is now this example, kept.
+            if (WishlistExample::whereNull('design_id')->where('source', 'pick')->where('image_url', $e['image_url'])->delete()) {
+                $ex->update(['status' => 'kept']);
+            }
+        }
+        WishlistExample::whereNotNull('design_id')->whereNotIn('design_id', $keep)->delete();
+
+        return count($keep);
     }
 
     /** Where a Pinterest pick's image is kept, so it shows even if Pinterest is slow or the pin goes away. */
@@ -119,7 +224,7 @@ class DesignImporter
     {
         $n = 0;
         $items = collect($design['rooms'] ?? [])->flatMap(fn ($r) => array_merge($r['items'] ?? [], $r['extras'] ?? []));
-        foreach ($items->flatMap(fn ($i) => $i['examples'] ?? []) as $p) {
+        foreach ($items->flatMap(fn ($i) => $i['examples'] ?? [])->merge($design['examples'] ?? [])->unique('image_url') as $p) {
             $url = $p['image_url'] ?? null;
             if (! $url) {
                 continue;

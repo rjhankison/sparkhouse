@@ -1,0 +1,133 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Filament\Resources\Rooms\Pages\ReviewExamples;
+use App\Filament\Resources\Rooms\RoomResource;
+use App\Models\Listing;
+use App\Models\Piece;
+use App\Models\Room;
+use App\Models\User;
+use App\Models\WishlistExample;
+use App\Models\WishlistItem;
+use Database\Seeders\HomePlanSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
+use Tests\TestCase;
+
+class RoomPiecesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(HomePlanSeeder::class);
+        $this->artisan('sparkhouse:sync-wishlist')->assertSuccessful();
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $this->actingAs(User::factory()->create());
+    }
+
+    private function item(string $slug): WishlistItem
+    {
+        return WishlistItem::where('slug', $slug)->firstOrFail();
+    }
+
+    public function test_every_wishlist_item_has_a_room_and_code(): void
+    {
+        foreach (WishlistItem::with('pieces.room')->get() as $item) {
+            $this->assertNotEmpty($item->codes(), "{$item->slug} has no code");
+            $this->assertNotEmpty($item->planRooms(), "{$item->slug} has no room");
+        }
+        $this->assertSame(['GR.1'], $this->item('sofa')->codes());
+        $this->assertSame(['GR.5', 'GR.12'], $this->item('tall-plant')->codes());
+        $this->assertSame(['GR.7', 'BA.18'], $this->item('lamps')->codes());
+        $this->assertSame(['Great Room', 'Basement'], $this->item('lamps')->planRooms());
+        $this->assertSame('LA.1', $this->item('cubbies')->codeLabel());
+        $this->assertSame('Laundry', Piece::where('code', 'LA.1')->first()->room->name);
+    }
+
+    public function test_pieces_merge_parts_and_keep_plan_order(): void
+    {
+        $gr1 = Piece::where('code', 'GR.1')->first();
+        $this->assertSame('L sectional', $gr1->name);
+        $this->assertCount(2, $gr1->parts);
+        $this->assertSame(400, $gr1->budget);
+        $codes = Room::where('name', 'Great Room')->first()->pieces->pluck('code')->all();
+        $this->assertSame('GR.1', $codes[0]);
+        $this->assertLessThan(array_search('GR.10', $codes), array_search('GR.2', $codes));
+        // Pieces nobody is shopping for are still on the plan (Rich's own bookshelf).
+        $this->assertTrue(Piece::where('code', 'B3.5')->doesntExist() || Piece::where('code', 'B3.5')->first()->wishlistItems->isEmpty());
+    }
+
+    public function test_examples_belong_to_codes_and_reimport_is_stable(): void
+    {
+        $n = WishlistExample::whereNotNull('design_id')->count();
+        $this->assertGreaterThan(0, $n);
+        $ex = WishlistExample::where('code', 'GR.1')->first();
+        $this->assertSame('GR.1', $ex->piece->code);
+        $this->assertSame($this->item('sofa')->id, $ex->wishlist_item_id);
+        // A code with examples but no wishlist item keeps them on the code.
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $this->assertSame($n, WishlistExample::whereNotNull('design_id')->count());
+    }
+
+    public function test_hand_links_survive_reimport(): void
+    {
+        $bench = Piece::where('code', 'BA.3')->first();
+        $this->item('gym-rack')->pieces()->attach($bench->id, ['from_design' => false]);
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $this->assertSame(['BA.2', 'BA.3'], $this->item('gym-rack')->fresh()->codes());
+    }
+
+    public function test_example_added_on_an_item_lands_on_its_code(): void
+    {
+        $ex = $this->item('stools')->examples()->create(['title' => 'Swing-out stool', 'source' => 'link']);
+        $this->assertSame('KI.1', $ex->code);
+        $this->assertNotNull($ex->piece_id);
+    }
+
+    public function test_room_page_shows_pieces_examples_and_matches_with_galleries(): void
+    {
+        $sofa = $this->item('sofa');
+        Listing::create(['wishlist_item_id' => $sofa->id, 'external_id' => 'rp-1', 'url' => 'https://madison.craigslist.org/x/1.html',
+            'title' => 'Cognac leather sectional', 'status' => 'new', 'score' => 12, 'price' => 300,
+            'image_url' => 'https://images.craigslist.org/a_600x450.jpg', 'images' => ['https://images.craigslist.org/b_600x450.jpg'],
+            'first_seen_at' => now(), 'last_seen_at' => now()]);
+        $room = Room::where('name', 'Great Room')->first();
+        WishlistExample::where('code', 'GR.1')->update(['status' => 'kept']);
+        $this->get(RoomResource::getUrl('view', ['record' => $room]))->assertOk()
+            ->assertSee('What this room needs')
+            ->assertSee('id="code-gr-1"', false)
+            ->assertSee('L sectional')
+            ->assertSee('data-gallery="ex-gr-1"', false)
+            ->assertSee('data-gallery="l-', false)
+            ->assertSee('2 photos')
+            ->assertSee('Cognac leather sectional')
+            ->assertSee('Two tall plants');
+    }
+
+    public function test_review_examples_keep_and_skip(): void
+    {
+        $room = Room::where('name', 'Great Room')->first();
+        $ex = WishlistExample::where('code', 'GR.1')->first();
+        $this->assertSame('suggested', $ex->status);
+        // Suggestions don't guide matching or show on the room until kept.
+        $this->get(RoomResource::getUrl('view', ['record' => $room]))->assertSee('to review')->assertDontSee('data-gallery="ex-gr-1"', false);
+        $this->get(RoomResource::getUrl('examples', ['record' => $room]))->assertOk()
+            ->assertSee('GR.4')->assertSee('Keep')->assertSee('data-gallery="rv-gr-1"', false);
+
+        $page = Livewire::test(ReviewExamples::class, ['record' => $room->getRouteKey()]);
+        $page->call('setStatus', $ex->id, 'kept')->assertSee('✓ Kept');
+        $other = WishlistExample::where('code', 'GR.2')->first();
+        $page->call('setStatus', $other->id, 'skipped');
+        $this->assertSame('kept', $ex->fresh()->status);
+        $this->assertSame('skipped', $other->fresh()->status);
+        $page->set('show', 'kept')->assertSee($ex->title)->assertDontSee($other->title);
+
+        // Re-import keeps his answers.
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $this->assertSame('kept', $ex->fresh()->status);
+        $this->get(RoomResource::getUrl('view', ['record' => $room]))->assertSee('data-gallery="ex-gr-1"', false);
+    }
+}

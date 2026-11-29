@@ -147,7 +147,7 @@
                             <p class="sw-idea">{{ $card->suggestion ?? 'See the room plan for where it would go.' }}</p>
                         </div>
                     @endif
-                    @php($examples = $card->wishlistItem?->examples()->take(3)->get() ?? collect())
+                    @php($examples = $card->wishlistItem?->examples()->where('status', 'kept')->take(3)->get() ?? collect())
                     <div class="sw-examples">
                         @if ($examples->isNotEmpty())
                             <p class="sw-kicker">Your example{{ $examples->count() > 1 ? 's' : '' }}</p>
