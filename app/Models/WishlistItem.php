@@ -19,6 +19,7 @@ class WishlistItem extends Model
             'must_any' => 'array',
             'exclude' => 'array',
             'boost' => 'array',
+            'avoid' => 'array',
             'craigslist_categories' => 'array',
             'is_guess' => 'boolean',
             'active' => 'boolean',

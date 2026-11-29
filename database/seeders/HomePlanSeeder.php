@@ -48,6 +48,7 @@ class HomePlanSeeder extends Seeder
                 'must_any' => $it['must_any'] ?? [],
                 'exclude' => $it['exclude'] ?? [],
                 'boost' => $it['boost'] ?? [],
+                'avoid' => $it['avoid'] ?? null,
                 'craigslist_categories' => $it['craigslist_categories'] ?? null,
                 'min_weight_lbs' => $it['min_weight_lbs'] ?? null,
                 'max_length_in' => $it['max_length_in'] ?? null,

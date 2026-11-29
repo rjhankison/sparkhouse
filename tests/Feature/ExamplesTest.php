@@ -78,11 +78,13 @@ class ExamplesTest extends TestCase
         $sofa = $this->item('sofa');
         $sofa->examples()->delete(); // start without the design book's looks
         $base = ['title' => 'Sectional', 'price' => 200, 'location' => 'Fitchburg'];
-        $before = (new ListingScorer)->score($base + ['body' => 'Brown leather sofa, walnut legs, 85 x 38'], $sofa)['score'];
-        $sofa->examples()->create(['title' => 'Cognac leather sofa', 'words' => ['leather', 'walnut', 'cognac'], 'width_in' => 84]);
-        $after = (new ListingScorer)->score($base + ['body' => 'Brown leather sofa, walnut legs, 85 x 38'], $sofa->fresh());
-        $this->assertSame($before + 3, $after['score']);
-        $this->assertContains('like your example: leather, walnut', $after['reasons']);
+        $body = 'Rust tweed sofa, walnut legs, chenille, 85 x 38';
+        $before = (new ListingScorer)->score($base + ['body' => $body], $sofa)['score'];
+        // Leather in an example never counts: Rich wants fabric.
+        $sofa->examples()->create(['title' => 'Rust tweed sofa', 'words' => ['tweed', 'walnut', 'chenille', 'leather'], 'width_in' => 84]);
+        $after = (new ListingScorer)->score($base + ['body' => $body], $sofa->fresh());
+        $this->assertSame($before + 4, $after['score']);
+        $this->assertContains('like your example: tweed, walnut, chenille', $after['reasons']);
         $this->assertContains("about the size of your example, 7' (84\")", $after['reasons']);
     }
 
@@ -124,6 +126,19 @@ class ExamplesTest extends TestCase
         $this->assertSame(1, Swipe::queue()->count());
         $this->item('office')->update(['active' => false]);
         $this->assertSame(0, Swipe::queue()->count());
+    }
+
+    public function test_leather_sectionals_score_down(): void
+    {
+        $sofa = $this->item('sofa');
+        $this->assertContains('leather', $sofa->avoid);
+        $base = ['title' => 'Sectional sofa', 'price' => 200, 'location' => 'Fitchburg'];
+        $fabric = (new ListingScorer)->score($base + ['body' => 'Charcoal fabric sectional, 104 x 38'], $sofa);
+        $leather = (new ListingScorer)->score($base + ['body' => 'Cognac leather sectional, 104 x 38'], $sofa);
+        $this->assertNotNull($leather['score']); // still shown, just lower
+        $this->assertLessThan($fabric['score'] - 3, $leather['score']);
+        $this->assertContains('not what you want: leather', $leather['reasons']);
+        $this->assertEmpty(array_filter($leather['reasons'], fn ($r) => str_contains($r, 'quality: leather') || str_contains($r, 'style: leather')));
     }
 
     public function test_import_saves_example_images(): void

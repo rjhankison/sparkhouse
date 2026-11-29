@@ -25,12 +25,12 @@
    "https://www.pinterest.com/pin/497858933811848824/",
    "https://www.pinterest.com/homesihavemade/renter-friendly-decorating/"
   ],
-  "summary": "Black steel, rustic wood and cognac leather on the house's greige walls, gray floors and espresso cabinets. Soft industrial, not cold: warm wood, wool and Edison-warm light balance the metal. Everything freestanding or removable for a rental.",
+  "summary": "Black steel, rustic wood and warm cognac and olive fabrics on the house's greige walls, gray floors and espresso cabinets. Soft industrial, not cold: warm wood, wool and Edison-warm light balance the metal. Everything freestanding or removable for a rental.",
   "keywords": [
    "warm industrial",
    "black steel",
    "reclaimed wood",
-   "cognac leather",
+   "cognac accents",
    "Edison light",
    "renter-friendly",
    "kid-proof"
@@ -81,9 +81,9 @@
   },
   {
    "token": "cognac",
-   "name": "Cognac Leather",
+   "name": "Cognac",
    "hex": "#94552D",
-   "role": "sofa or chair, stools, the warm accent"
+   "role": "warm accent: rust or cognac sofa fabric, stool seats, pillows"
   },
   {
    "token": "olive",
@@ -120,8 +120,13 @@
    "why": "Rugged, washable"
   },
   {
+   "name": "Performance fabric (chenille, tweed, washable)",
+   "use": "sectional",
+   "why": "Soft and warm, kid-proof, covers come off to wash"
+  },
+  {
    "name": "Top-grain cognac leather",
-   "use": "sofa or chair, stools",
+   "use": "stool seats, an ottoman or small accents (not the sofa)",
    "why": "Wipes clean and looks better with age"
   },
   {
@@ -260,7 +265,7 @@
    "width_in": 233,
    "depth_in": 172,
    "dims": "19'5\" x 14'4\"",
-   "intent": "Movie nights and lounging: leather, steel, a big soft rug",
+   "intent": "Movie nights and lounging: a deep fabric sectional, steel, a big soft rug",
    "palette": [
     "cognac",
     "iron",
@@ -333,7 +338,7 @@
      "size": "main ~8'8\" (104\") L x 3'2\" (38\") D",
      "wishlist_id": "sofa",
      "thrift_budget_usd": 400,
-     "look_for": "leather or performance fabric L sectional, 8'4\"-9' (100-108\") x 6'6\"-7' (78-84\"), kiln-dried frame"
+     "look_for": "fabric L sectional (not leather): performance fabric, chenille or tweed in rust, olive, charcoal or warm oatmeal; deep seats, 8'4\"-9' (100-108\") x 6'6\"-7' (78-84\"), kiln-dried frame, removable or washable covers"
     },
     {
      "id": "sofa-return",
@@ -1653,7 +1658,7 @@
    "source": "pinterest",
    "image_url": "https://i.pinimg.com/736x/f8/ba/99/f8ba99c4169fe5a0c745807f6b05f577.jpg",
    "source_url": "https://www.pinterest.com/ideas/cognac-sectional-living-room/950996266240/",
-   "why": "Cognac leather L with a wood + steel coffee table: closest to the plan"
+   "why": "Shape and look only (go fabric, not leather): Cognac leather L with a wood + steel coffee table: closest to the plan"
   },
   {
    "id": "gr-1-ex2",
@@ -1664,7 +1669,7 @@
    "source": "pinterest",
    "image_url": "https://i.pinimg.com/736x/85/e8/9c/85e89c388a81c55fe539a95dec08c3b5.jpg",
    "source_url": "https://www.pinterest.com/ideas/cognac-leather-sectional/917583168448/",
-   "why": "Tufted vintage-style leather L with an ottoman"
+   "why": "Shape and look only (go fabric, not leather): Tufted vintage-style leather L with an ottoman"
   },
   {
    "id": "gr-1-ex3",
@@ -1675,7 +1680,51 @@
    "source": "pinterest",
    "image_url": "https://i.pinimg.com/736x/28/91/e5/2891e5875b054b10267c159ff67a6a71.jpg",
    "source_url": "https://www.pinterest.com/ideas/cognac-sectional-living-room/950996266240/",
-   "why": "Low cognac L paired with a round table and leather ottomans"
+   "why": "Shape and look only (go fabric, not leather): Low cognac L paired with a round table and leather ottomans"
+  },
+  {
+   "id": "gr-1-ex4",
+   "code": "GR.1",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/9c/62/91/9c62918104c1370b84f3ee4fdbc7784c.jpg",
+   "source_url": "https://www.pinterest.com/ideas/rust-sectional-living-room/913343373019/",
+   "why": "Rust fabric L sectional: keeps the warm cognac tone without leather"
+  },
+  {
+   "id": "gr-1-ex5",
+   "code": "GR.1",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/c1/bc/3e/c1bc3e25201abcb2d6da5a430967497f.jpg",
+   "source_url": "https://www.pinterest.com/ideas/rust-sectional-living-room/913343373019/",
+   "why": "Clean-lined rust fabric L with a low round table"
+  },
+  {
+   "id": "gr-1-ex6",
+   "code": "GR.1",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/d4/33/8e/d4338eee3923e1e4111c4dd10de646b6.jpg",
+   "source_url": "https://www.pinterest.com/ideas/olive-green-sectional-living-rooms/929831511471/",
+   "why": "Olive fabric L with dark wood and moody walls"
+  },
+  {
+   "id": "gr-1-ex7",
+   "code": "GR.1",
+   "room_id": "great-room",
+   "room": "Great Room",
+   "item_id": "sofa",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/86/49/b4/8649b439ac08bd4188d83e15a1a6db1c.jpg",
+   "source_url": "https://www.pinterest.com/ideas/olive-green-sectional-living-rooms/929831511471/",
+   "why": "Deep olive L sectional with an industrial coffee table"
   },
   {
    "id": "gr-2-ex1",

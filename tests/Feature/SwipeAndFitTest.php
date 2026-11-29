@@ -83,14 +83,14 @@ class SwipeAndFitTest extends TestCase
     {
         $a = $this->listing('sofa', 'Glossy white leather sectional');
         $b = $this->listing('sofa', 'Glossy white sectional', ['score' => 8]);
-        $c = $this->listing('sofa', 'Cognac leather sectional', ['score' => 7]);
+        $c = $this->listing('sofa', 'Charcoal tweed sectional', ['score' => 7]);
 
         $page = Livewire::test(Swipe::class)->assertSee('Glossy white leather sectional')->assertSee('3 matches to go');
 
         $page->call('decline', $a->id)->assertSee("What didn't you like?", false)
             ->call('toggleReason', 'wrong_style')->call('toggleReason', 'too_pricey')
             ->set('note', 'Too shiny')->call('saveFeedback')
-            ->assertSee('Cognac leather sectional');
+            ->assertSee('Charcoal tweed sectional');
         $this->assertSame('dismissed', $a->fresh()->status);
         $this->assertSame(['wrong_style', 'too_pricey'], ListingFeedback::first()->reasons);
 

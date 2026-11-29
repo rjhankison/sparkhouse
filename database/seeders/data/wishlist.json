@@ -293,7 +293,7 @@
         "sectional",
         "L shaped sectional",
         "sectional sofa",
-        "leather sectional"
+        "fabric sectional"
       ],
       "must_any": [
         "sectional"
@@ -325,12 +325,23 @@
         "smoke-free",
         "pet-free",
         "washable",
-        "like new"
+        "like new",
+        "fabric",
+        "performance fabric",
+        "microfiber",
+        "stain resistant"
       ],
-      "notes": "Main run 8'4\"-9' (100-108\"), return 6'6\" (78\") max (no more than 7' (84\")), 3'-3'4\" (36-40\") deep. The return's back faces the Kitchen. Smoke- and pet-free listings get a boost.",
+      "notes": "Fabric, not leather (Rich, Nov 29). Main run 8'4\"-9' (100-108\"), return 6'6\" (78\") max (no more than 7' (84\")), 3'-3'4\" (36-40\") deep. The return's back faces the Kitchen. Smoke- and pet-free listings get a boost.",
       "max_length_in": 108,
       "max_width_in": 95,
-      "room_name": "Great Room"
+      "room_name": "Great Room",
+      "avoid": [
+        "leather",
+        "faux leather",
+        "bonded leather",
+        "pleather",
+        "vinyl"
+      ]
     },
     {
       "id": "dining",

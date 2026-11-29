@@ -148,6 +148,13 @@ class ListingScorer
 
         $s = 3;
         $why = [];
+        // Things Rich would rather not have (leather on the sectional): a markdown, and no bonus for them below.
+        $avoid = array_values(array_filter($item->avoid ?? [], fn ($w) => self::hasWord($text, $w)));
+        $notAvoided = fn (string $w) => ! collect($item->avoid ?? [])->contains(fn ($a) => str_contains($w, mb_strtolower($a)) || str_contains(mb_strtolower($a), $w));
+        if ($avoid) {
+            $s -= 4;
+            $why[] = 'not what you want: '.implode(', ', array_slice($avoid, 0, 2));
+        }
         $hits = array_values(array_filter($item->boost ?? [], fn ($b) => self::hasWord($text, $b)));
         if ($hits) {
             $s += min(count($hits), 3);
@@ -177,7 +184,7 @@ class ListingScorer
             $words = self::qualityWords();
             // "smoke free" and "pet free" are good news, not warnings.
             $plain = preg_replace('/\b(smoke|smoking|pet|pets)[\s-]*free\b|\bnon[\s-]*smok\w*|\bno (smoke|smoking|pets)\b/', ' ', $text);
-            $good = array_values(array_filter($words['good'], fn ($w) => self::hasWord($text, $w)));
+            $good = array_values(array_filter($words['good'], fn ($w) => $notAvoided($w) && self::hasWord($text, $w)));
             $bad = array_values(array_filter($words['bad'], fn ($w) => self::hasWord($plain, $w)));
             if ($good) {
                 $s += min(count($good), 3);
@@ -191,7 +198,7 @@ class ListingScorer
 
         if ($item->quality_matters ?? true) {
             $style = self::styleWords();
-            $fits = array_values(array_filter($style['positive'], fn ($w) => self::hasWord($text, $w)));
+            $fits = array_values(array_filter($style['positive'], fn ($w) => $notAvoided($w) && self::hasWord($text, $w)));
             $clash = array_values(array_filter($style['negative'], fn ($w) => self::hasWord($text, $w)));
             if ($fits) {
                 $s += min(count($fits), 2);

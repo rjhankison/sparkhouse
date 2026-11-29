@@ -60,6 +60,8 @@ class WishlistItemForm
                         TagsInput::make('must_any')->label('Must mention one of'),
                         TagsInput::make('exclude')->label('Rule out if it mentions'),
                         TagsInput::make('boost')->label('Better if it mentions'),
+                        TagsInput::make('avoid')->label('Rather not (scores lower)')
+                            ->helperText('Still shown, but ranked lower, and these never earn a style or quality bonus. For example leather on the sectional.'),
                         TagsInput::make('craigslist_categories')->label('Craigslist sections')
                             ->helperText('fua furniture, sga sporting goods, ela electronics, sss everything. Blank means furniture.'),
                     ]),

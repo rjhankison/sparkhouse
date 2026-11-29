@@ -25,7 +25,7 @@ class SyncWishlist extends Command
                 'slug' => $it['id'], 'name' => $it['name'], 'area' => $it['room'] ?? null,
                 'room_id' => isset($it['room_name']) ? Room::where('name', $it['room_name'])->value('id') : null,
                 'is_guess' => ($it['source'] ?? 'guess') !== 'rich', 'priority' => $it['priority'] ?? 2, 'max_price' => $it['max_price'] ?? null,
-                'queries' => $it['queries'], 'must_any' => $it['must_any'] ?? [], 'exclude' => $it['exclude'] ?? [], 'boost' => $it['boost'] ?? [],
+                'queries' => $it['queries'], 'must_any' => $it['must_any'] ?? [], 'exclude' => $it['exclude'] ?? [], 'boost' => $it['boost'] ?? [], 'avoid' => $it['avoid'] ?? null,
                 'craigslist_categories' => $it['craigslist_categories'] ?? null, 'min_weight_lbs' => $it['min_weight_lbs'] ?? null,
                 'max_length_in' => $it['max_length_in'] ?? null, 'max_width_in' => $it['max_width_in'] ?? null,
                 'quality_matters' => $it['quality_matters'] ?? true, 'notes' => $it['notes'] ?? null,

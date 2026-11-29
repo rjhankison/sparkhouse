@@ -161,7 +161,9 @@ class Examples
         if ($examples->isEmpty()) {
             return [0, []];
         }
-        $words = $examples->flatMap(fn ($e) => $e->words ?? [])->unique()->values();
+        $avoid = array_map('mb_strtolower', $item->avoid ?? []);
+        $words = $examples->flatMap(fn ($e) => $e->words ?? [])->unique()
+            ->reject(fn ($w) => collect($avoid)->contains(fn ($a) => str_contains($w, $a) || str_contains($a, $w)))->values();
         $has = fn ($w) => (bool) preg_match('/(?<![a-z])'.preg_quote($w, '/').'(?![a-z])/', $text);
         $shared = $words->filter($has)->values();
         $s = min($shared->count(), 3);
