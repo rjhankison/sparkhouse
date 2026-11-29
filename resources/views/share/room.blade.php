@@ -29,6 +29,12 @@
         .photos { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px; }
         .photos a { flex: 0 0 auto; scroll-snap-align: start; }
         .photos img { height: 9.5rem; width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .7rem; display: block; background: var(--line); }
+        .counter { position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: calc(.55rem + env(safe-area-inset-top)) 16px .55rem; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-size: .95rem; }
+        .counter strong { color: var(--accent); font-size: 1.15rem; }
+        .piece.done { opacity: .55; }
+        .piece.done .strip { display: none; }
+        .muted-badge { background: var(--line); color: var(--muted); }
+        .chips a.done { background: var(--line); color: var(--muted); }
         .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
         .chips a { padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--soft); color: var(--accent); text-decoration: none; }
         main > *, .piece > * { min-width: 0; }
@@ -87,15 +93,22 @@
         <a class="plan" href="{{ $planUrl }}" data-lb="plan" data-cap="{{ $room->name }} plan, to scale (1 square = 1 ft)"><img src="{{ $planUrl }}" alt="{{ $room->name }} plan with numbered pieces"><span>The plan, with the numbers below · tap to zoom</span></a>
     @endif
 
+    @php
+        $needed = $pieces->filter->stillNeeded()->count();
+    @endphp
+    <div class="counter" aria-live="polite"><strong>{{ $needed }}</strong> of {{ $pieces->count() }} pieces still needed in {{ \App\Support\PlanRooms::the($room->name) }}</div>
     <nav class="chips" aria-label="Pieces">
-        @foreach ($pieces as $p)<a href="#{{ \App\Models\Piece::anchor($p->code) }}">{{ $p->code }}</a>@endforeach
+        @foreach ($pieces as $p)<a href="#{{ \App\Models\Piece::anchor($p->code) }}" class="{{ $p->stillNeeded() ? '' : 'done' }}">{{ $p->stillNeeded() ? '' : '✓ ' }}{{ $p->code }}</a>@endforeach
     </nav>
 
     @foreach ($pieces as $p)
-        @php($gallery = 'ex-'.strtolower(str_replace('.', '-', $p->code)))
-        <section class="piece" id="{{ \App\Models\Piece::anchor($p->code) }}">
+        @php
+            $gallery = 'ex-'.strtolower(str_replace('.', '-', $p->code));
+        @endphp
+        <section class="piece {{ $p->stillNeeded() ? '' : 'done' }}" id="{{ \App\Models\Piece::anchor($p->code) }}">
             <div>
                 <span class="code">{{ $p->code }}</span>
+                @if ($p->status === 'selected')<span class="badge">✓ Found</span>@elseif ($p->status === 'not_needed')<span class="badge muted-badge">Not needed</span>@elseif ($p->haveIt())<span class="badge">Already have one</span>@endif
                 <h2>{{ $p->name }}</h2>
             </div>
             @if ($p->parts)
@@ -119,8 +132,8 @@
             @else
                 <p class="muted">Examples of the look coming soon.</p>
             @endif
-            @if ($p->haveIt())
-                <p class="muted">Already covered.</p>
+            @if (! $p->stillNeeded())
+                <p class="muted">{{ $p->status === 'selected' ? 'Rich already found this one. Thank you!' : ($p->status === 'not_needed' ? 'Not needed anymore.' : 'Already covered.') }}</p>
             @else
                 <details class="find">
                     <summary>I found one</summary>

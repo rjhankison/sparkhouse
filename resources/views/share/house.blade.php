@@ -64,6 +64,9 @@
         .photos { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px; }
         .photos a { flex: 0 0 auto; scroll-snap-align: start; }
         .photos img { height: 11rem; width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .7rem; display: block; background: var(--line); }
+        .need { display: block; font-size: .9rem; margin: .1rem 0; } .need b { color: var(--accent); font-size: 1.05rem; }
+        .total { background: var(--card); border: 1px solid var(--line); border-radius: .9rem; padding: .7rem 1rem; font-size: 1rem; }
+        .total b { color: var(--accent); font-size: 1.3rem; }
         .floor { font-size: .75rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: .5rem 0 -.25rem; }
     </style>
 </head>
@@ -88,6 +91,11 @@
         <a class="plan" href="{{ $plan }}" data-lb="plan" data-cap="Floor plan: main floor and upstairs"><img src="{{ $plan }}" alt="Floor plan, main floor and upstairs"><span>Floor plan · tap to zoom</span></a>
     @endif
 
+    @php
+        $allNeed = $rooms->sum(fn ($r) => $r->pieces->filter->stillNeeded()->count());
+    @endphp
+    <p class="total"><b>{{ $allNeed }}</b> pieces still needed across {{ $rooms->count() }} rooms</p>
+
     @foreach ($rooms->groupBy(fn ($r) => PlanRooms::ROOMS[$r->name]['floor'] ?? 'Other') as $floor => $group)
         <p class="floor">{{ $floor }}</p>
         <div class="rooms">
@@ -95,13 +103,15 @@
                 @php
                     $card = collect($r->style_images ?? [])->first(fn ($p) => ! str_contains($p, '-plan.'));
                     $kept = $r->pieces->sum(fn ($p) => $p->examples->count());
+                    $need = $r->pieces->filter->stillNeeded()->count();
                     $size = PlanRooms::ROOMS[$r->name]['size'] ?? null;
                 @endphp
                 <a class="room {{ $r->reviewed ? '' : 'later' }}" href="{{ $link->roomPath($r) }}">
                     @if ($card)<img src="{{ Storage::disk('public')->url($card) }}" alt="" loading="lazy">@else<span class="ph"></span>@endif
                     <span>
                         <strong style="display:block;font-size:1.05rem">{{ $r->name }}</strong>
-                        <span class="muted">@if ($size){{ $size }} · @endif{{ $r->pieces->count() }} {{ \Illuminate\Support\Str::plural('piece', $r->pieces->count()) }}@if (! $r->reviewed) · <em>not planned yet</em> @elseif ($kept) · {{ $kept }} {{ \Illuminate\Support\Str::plural('example', $kept) }}@endif</span>
+                        <span class="need"><b>{{ $need }}</b> of {{ $r->pieces->count() }} still needed</span>
+                        <span class="muted">{{ collect([$size, ! $r->reviewed ? 'not planned yet' : ($kept ? $kept.' '.\Illuminate\Support\Str::plural('example', $kept) : null)])->filter()->implode(' · ') }}</span>
                     </span>
                     <span class="go" aria-hidden="true">›</span>
                 </a>

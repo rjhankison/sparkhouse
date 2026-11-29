@@ -14,9 +14,35 @@ class Piece extends Model
 {
     protected $guarded = [];
 
+    public const STATUSES = ['needed' => 'Needed', 'selected' => 'Selected', 'not_needed' => 'Not needed'];
+
     protected function casts(): array
     {
-        return ['parts' => 'array'];
+        return ['parts' => 'array', 'status_at' => 'datetime'];
+    }
+
+    /** Still to find: not selected, not dropped, and not something Rich already has. */
+    public function stillNeeded(): bool
+    {
+        return ($this->status ?? 'needed') === 'needed' && ! $this->haveIt();
+    }
+
+    /**
+     * Rich's call on this code. A wishlist item stops searching once every code it shops for is
+     * selected or not needed, and starts again if one goes back to needed.
+     */
+    public function setStatus(string $status): void
+    {
+        if (! array_key_exists($status, self::STATUSES)) {
+            return;
+        }
+        $this->update(['status' => $status, 'status_at' => now()]);
+        foreach ($this->wishlistItems()->with('pieces')->get() as $item) {
+            $open = $item->pieces->contains(fn (self $p) => ($p->status ?? 'needed') === 'needed');
+            if ($item->bought_at === null && $item->active !== $open) {
+                $item->update(['active' => $open]);
+            }
+        }
     }
 
     public function room(): BelongsTo

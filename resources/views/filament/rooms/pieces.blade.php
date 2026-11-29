@@ -23,12 +23,18 @@
             <span>Plan with the numbers below · tap to zoom</span>
         </a>
     @endif
+    @php
+        $counts = ['needed' => $pieces->filter->stillNeeded()->count(), 'total' => $pieces->count()];
+    @endphp
+    @if ($pieces->isNotEmpty())
+        <p class="shp-counter"><strong>{{ $counts['needed'] }}</strong> of {{ $counts['total'] }} pieces still needed</p>
+    @endif
     @if ($pieces->isEmpty())
         <p class="shp-muted">No numbered pieces for this room yet. They come from the design book.</p>
     @else
         <nav class="shp-chips" aria-label="Codes in this room">
             @foreach ($pieces as $p)
-                <a href="#{{ \App\Models\Piece::anchor($p->code) }}" class="shp-chip {{ $p->wishlistItems->isEmpty() ? 'own' : '' }}">{{ $p->code }}</a>
+                <a href="#{{ \App\Models\Piece::anchor($p->code) }}" class="shp-chip {{ $p->stillNeeded() ? '' : 'own' }}">{{ $p->stillNeeded() ? '' : '✓ ' }}{{ $p->code }}</a>
             @endforeach
         </nav>
     @endif
@@ -42,7 +48,12 @@
             $examples = $kept->filter(fn ($e) => $e->gallery());
             $plain = $kept->reject(fn ($e) => $e->gallery());
         @endphp
-        <section class="shp-piece" id="{{ \App\Models\Piece::anchor($p->code) }}">
+        <section class="shp-piece {{ $p->stillNeeded() ? '' : 'done' }}" id="{{ \App\Models\Piece::anchor($p->code) }}" wire:key="piece-{{ $p->id }}">
+            <div class="shp-status" role="group" aria-label="Status of {{ $p->code }}">
+                @foreach (\App\Models\Piece::STATUSES as $key => $label)
+                    <button type="button" class="{{ ($p->status ?? 'needed') === $key ? 'on '.$key : '' }}" wire:click="setPieceStatus({{ $p->id }}, '{{ $key }}')" wire:loading.attr="disabled">{{ $key === 'selected' ? '✓ ' : '' }}{{ $label }}</button>
+                @endforeach
+            </div>
             <header class="shp-head">
                 <span class="shp-code">{{ $p->code }}</span>
                 <div>
@@ -104,7 +115,9 @@
                         @if ($matches->isNotEmpty())
                             <div class="shp-strip">
                                 @foreach ($matches as $l)
-                                    @php($photos = $l->gallery())
+                                    @php
+                                        $photos = $l->gallery();
+                                    @endphp
                                     <figure class="shp-match">
                                         @forelse ($photos as $k => $src)
                                             <a href="{{ $src }}" data-gallery="l-{{ $l->id }}" data-caption="{{ $l->title }} · {{ $l->priceLabel() }}" data-link="{{ $l->url }}" @if ($k) hidden @endif class="shp-thumb">
@@ -182,6 +195,14 @@
         .shp-thumb, .shp-match { width: 8.25rem; }
         .shp-thumb img, .shp-nophoto { width: 8.25rem; }
     }
+    .shp-counter { font-size: .95rem; }
+    .shp-counter strong { font-size: 1.15rem; color: #1d6b52; }
+    .shp-piece.done > :not(.shp-status) { opacity: .55; }
+    .shp-status { display: flex; gap: .3rem; flex-wrap: wrap; }
+    .shp-status button { font-size: .75rem; font-weight: 600; padding: .25rem .65rem; border-radius: 999px; border: 1px solid rgb(120 113 108 / .35); }
+    .shp-status button.on { background: rgb(120 113 108 / .2); }
+    .shp-status button.on.needed { background: #1d6b52; border-color: #1d6b52; color: #fff; }
+    .shp-status button.on.selected { background: #1d6b52; border-color: #1d6b52; color: #fff; }
     .shp-review { display: inline-block; margin-top: .3rem; font-size: .82rem; font-weight: 700; color: #1d6b52; }
     .shp-badge.ok { background: rgb(29 107 82 / .15); color: #1d6b52; }
 </style>

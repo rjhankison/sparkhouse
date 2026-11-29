@@ -54,4 +54,12 @@ class Room extends Model
 
         return $photos->values()->all();
     }
+
+    /** @return array{needed:int, total:int} pieces still to find, of all the numbered pieces */
+    public function pieceCounts(): array
+    {
+        $pieces = $this->relationLoaded('pieces') ? $this->pieces : $this->pieces()->get();
+
+        return ['needed' => $pieces->filter->stillNeeded()->count(), 'total' => $pieces->count()];
+    }
 }

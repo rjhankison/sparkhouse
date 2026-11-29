@@ -4,12 +4,15 @@ namespace Tests\Feature;
 
 use App\Filament\Resources\Finds\FindResource;
 use App\Filament\Resources\Finds\Pages\ListFinds;
+use App\Filament\Resources\Rooms\Pages\ViewRoom;
 use App\Models\Find;
 use App\Models\Listing;
+use App\Models\Piece;
 use App\Models\Room;
 use App\Models\ShareLink;
 use App\Models\User;
 use App\Models\WishlistExample;
+use App\Models\WishlistItem;
 use Database\Seeders\HomePlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -63,7 +66,7 @@ class ShareTest extends TestCase
         $this->get('/share/'.$link->token)->assertOk()->assertSee('The new house')
             ->assertSee('Great Room')->assertSee('Bedroom #2')->assertSee('/share/'.$link->token.'/bedroom-2', false)
             ->assertSee('Dec 2 to Dec 17')->assertSee('2741 Spark St')
-            ->assertSee('class="room "', false)->assertSee('class="room later"', false)->assertSee('not planned yet')->assertDontSee('Front Porch');
+            ->assertSee('still needed')->assertSee('class="room "', false)->assertSee('class="room later"', false)->assertSee('not planned yet')->assertDontSee('Front Porch');
         $this->assertTrue($this->greatRoom()->reviewed);
         $this->assertFalse(Room::where('name', 'Bedroom #2')->first()->reviewed);
         $this->get('/share/'.$link->token.'/bedroom-2')->assertOk()->assertSee('Bedroom #2: what we')->assertSee('planned this room yet')->assertSee('B2.1')->assertSee('The whole house');
@@ -129,5 +132,34 @@ class ShareTest extends TestCase
         $ex = WishlistExample::where('source', 'friend')->first();
         $this->assertSame('GR.10', $ex->code);
         $this->assertSame('kept', $ex->status);
+    }
+
+    public function test_marking_codes_updates_the_counters_and_pauses_searches(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $room = $this->greatRoom();
+        $before = $room->pieceCounts();
+        $this->assertSame(14, $before['total']);
+        $gr1 = Piece::where('code', 'GR.1')->first();
+        Livewire::test(ViewRoom::class, ['record' => $room->getRouteKey()])
+            ->assertSee('pieces still needed')
+            ->call('setPieceStatus', $gr1->id, 'selected');
+        $this->assertSame('selected', $gr1->fresh()->status);
+        $this->assertSame($before['needed'] - 1, $room->fresh()->pieceCounts()['needed']);
+        // The sofa search pauses, and comes back if GR.1 is needed again.
+        $sofa = WishlistItem::where('slug', 'sofa')->first();
+        $this->assertFalse($sofa->fresh()->active);
+        // Tall plants shop for GR.5 and GR.12: still searching until both are done.
+        Piece::where('code', 'GR.5')->first()->setStatus('not_needed');
+        $this->assertTrue(WishlistItem::where('slug', 'tall-plant')->first()->active);
+
+        $link = ShareLink::create(['room_id' => $room->id]);
+        $this->get('/share/'.$link->token)->assertSee(($before['needed'] - 2).'</strong> of 14 pieces still needed', false)
+            ->assertSee('Found')->assertSee('Not needed anymore');
+        $this->artisan('sparkhouse:import-design')->assertSuccessful();
+        $this->assertSame('selected', $gr1->fresh()->status); // re-import keeps his call
+
+        $gr1->fresh()->setStatus('needed');
+        $this->assertTrue($sofa->fresh()->active);
     }
 }

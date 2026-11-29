@@ -24,6 +24,11 @@ class ViewRoom extends ViewRecord
         return $this->record->feel;
     }
 
+    public function setPieceStatus(int $id, string $status): void
+    {
+        $this->record->pieces()->whereKey($id)->first()?->setStatus($status);
+    }
+
     private function roomLink(): ShareLink
     {
         return ShareLink::firstOrCreate(['room_id' => $this->record->id, 'active' => true], ['label' => 'Family']);
