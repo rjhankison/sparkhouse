@@ -21,8 +21,8 @@ Schedule::command('sparkhouse:friends')
     ->withoutOverlapping(30)
     ->runInBackground();
 
-// Friends: an evening email with new strong matches, if there are any.
-Schedule::command('sparkhouse:friends --digest')
+// One summary a day at 6 PM Central instead of a push per match: Rich's phone push, and each friend's email.
+Schedule::command('sparkhouse:daily')
     ->dailyAt('18:00')
     ->timezone('America/Chicago')
     ->runInBackground();

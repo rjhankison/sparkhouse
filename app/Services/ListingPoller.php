@@ -158,23 +158,7 @@ class ListingPoller
             return;
         }
 
-        $max = (int) config('sparkhouse.max_alerts_per_run');
-        foreach ($hits->take($max) as $h) {
-            $item = $h->wishlistItem;
-            $this->ntfy->send(
-                trim($h->priceLabel().' '.$h->title),
-                ($h->suggested_room ? 'For '.PlanRooms::the($h->suggested_room).': ' : "For: {$item->name}. ").($h->suggestion ?? '')
-                    ."\n".implode('; ', $h->reasons ?? []).($h->location ? " · {$h->location}" : ''),
-                click: $h->url,
-                attach: $h->image_url,
-                roomUrl: $h->suggested_room ? rtrim(config('sparkhouse.public_url'), '/').PlanRooms::url($h->suggested_room) : null,
-                priority: $item->priority === 1 ? 'high' : 'default',
-            );
-            $h->update(['notified_at' => now()]);
-        }
-        if ($hits->count() > $max) {
-            $this->ntfy->send('+'.($hits->count() - $max).' more Sparkhouse matches', 'Tap to swipe through them.', click: rtrim(config('sparkhouse.public_url'), '/').'/swipe');
-        }
+        // After the first run, matches wait for the evening summary (sparkhouse:daily) instead of one push each.
     }
 
     private function isRepost(int $itemId, array $L): bool

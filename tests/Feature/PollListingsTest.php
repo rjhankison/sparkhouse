@@ -45,7 +45,7 @@ class PollListingsTest extends TestCase
         return Http::recorded(fn (Request $r) => str_contains($r->url(), 'ntfy.sh'))->map(fn ($p) => $p[0]->header('Title')[0])->values()->all();
     }
 
-    public function test_first_run_sends_one_summary_then_one_push_per_new_listing(): void
+    public function test_first_run_sends_one_summary_then_new_matches_wait_for_the_daily_push(): void
     {
         $this->fakeCraigslist();
         $this->artisan('sparkhouse:poll')->assertSuccessful();
@@ -61,9 +61,16 @@ class PollListingsTest extends TestCase
         $this->fakeCraigslist($html);
         $this->artisan('sparkhouse:poll')->assertSuccessful();
 
+        $this->assertCount(1, $this->pushes()); // no push per match anymore
+
+        // 6 PM: one summary of the day's new matches, then nothing again until there's more.
+        $this->artisan('sparkhouse:daily')->assertSuccessful();
         $pushes = array_slice($this->pushes(), 1);
-        $this->assertCount(1, $pushes);
-        $this->assertStringContainsString('Free Solid oak kids cubby bench', $pushes[0]);
+        $this->assertSame(['Today: 1 new match to swipe'], $pushes);
+        $last = Http::recorded(fn (Request $r) => str_contains($r->url(), 'ntfy.sh'))->last()[0];
+        $this->assertStringContainsString('Free Solid oak kids cubby bench', $last->body());
+        $this->artisan('sparkhouse:daily')->assertSuccessful();
+        $this->assertCount(2, $this->pushes());
     }
 
     public function test_alerts_say_which_room_and_how_to_use_it(): void
@@ -79,8 +86,10 @@ class PollListingsTest extends TestCase
 
         $this->fakeCraigslist(str_replace(['7801234569', 'Kids cubby bench w/ hooks'], ['7801234570', 'Solid oak kids cubby bench w/ hooks'], file_get_contents(base_path('tests/fixtures/craigslist-search.html'))));
         $this->artisan('sparkhouse:poll')->assertSuccessful();
+        $this->assertStringContainsString('Use it as the cubby bench', (string) Listing::where('external_id', 'cl-7801234570')->orderByDesc('score')->value('suggestion'));
+        $this->artisan('sparkhouse:daily')->assertSuccessful();
         $push = Http::recorded(fn (Request $r) => str_contains($r->url(), 'ntfy.sh'))->last()[0];
-        $this->assertStringContainsString('For the Laundry: Use it as the cubby bench', $push->body());
+        $this->assertStringContainsString('for the Laundry', $push->body());
     }
 
     public function test_reposts_do_not_alert_twice(): void
