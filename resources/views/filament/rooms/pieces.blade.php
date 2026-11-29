@@ -29,6 +29,7 @@
     @if ($pieces->isNotEmpty())
         <p class="shp-counter"><strong>{{ $counts['needed'] }}</strong> of {{ $counts['total'] }} pieces still needed</p>
     @endif
+    @include('partials.selected-furniture', ['selected' => $pieces->filter(fn ($p) => $p->status === 'selected'), 'attr' => 'data-gallery', 'edit' => true])
     @if ($pieces->isEmpty())
         <p class="shp-muted">No numbered pieces for this room yet. They come from the design book.</p>
     @else
@@ -51,7 +52,7 @@
         <section class="shp-piece {{ $p->stillNeeded() ? '' : 'done' }}" id="{{ \App\Models\Piece::anchor($p->code) }}" wire:key="piece-{{ $p->id }}">
             <div class="shp-status" role="group" aria-label="Status of {{ $p->code }}">
                 @foreach (\App\Models\Piece::STATUSES as $key => $label)
-                    <button type="button" class="{{ ($p->status ?? 'needed') === $key ? 'on '.$key : '' }}" wire:click="setPieceStatus({{ $p->id }}, '{{ $key }}')" wire:loading.attr="disabled">{{ $key === 'selected' ? '✓ ' : '' }}{{ $label }}</button>
+                    <button type="button" class="{{ ($p->status ?? 'needed') === $key ? 'on '.$key : '' }}" @if ($key === 'selected') wire:click="mountAction('selectPiece', { piece: {{ $p->id }} })" @else wire:click="setPieceStatus({{ $p->id }}, '{{ $key }}')" @endif wire:loading.attr="disabled">{{ $key === 'selected' ? '✓ ' : '' }}{{ $label }}</button>
                 @endforeach
             </div>
             <header class="shp-head">

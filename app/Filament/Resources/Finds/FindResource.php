@@ -70,6 +70,14 @@ class FindResource extends Resource
                         app(Rescorer::class)->run();
                         Notification::make()->title('Kept as an example for '.$r->code)->success()->send();
                     }),
+                Action::make('pick')->label(fn (Find $r) => 'Select for '.$r->code)->icon('heroicon-m-check-badge')->color('success')
+                    ->visible(fn (Find $r) => $r->piece && $r->piece->selected_find_id !== $r->id)
+                    ->requiresConfirmation()->modalDescription('Marks the code as selected with this find, so it shows under Furniture selected in the room.')
+                    ->action(function (Find $r) {
+                        $r->piece->select(['find_id' => $r->id]);
+                        $r->update(['status' => 'approved']);
+                        Notification::make()->title($r->code.' marked selected')->success()->send();
+                    }),
                 Action::make('dismiss')->label('Dismiss')->icon('heroicon-m-x-mark')->color('gray')
                     ->visible(fn (Find $r) => $r->status === 'pending')
                     ->action(fn (Find $r) => $r->update(['status' => 'dismissed'])),

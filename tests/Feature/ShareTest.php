@@ -162,4 +162,38 @@ class ShareTest extends TestCase
         $gr1->fresh()->setStatus('needed');
         $this->assertTrue($sofa->fresh()->active);
     }
+
+    public function test_selected_piece_shows_in_the_room(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $room = $this->greatRoom();
+        $gr2 = Piece::where('code', 'GR.2')->first();
+        $item = WishlistItem::where('slug', 'coffee-table')->first();
+        $l = Listing::create(['wishlist_item_id' => $item->id, 'external_id' => 'sel-1', 'url' => 'https://madison.craigslist.org/x/9.html',
+            'title' => 'Reclaimed wood and steel coffee table 32 x 32', 'status' => 'interested', 'score' => 12, 'price' => 60,
+            'image_url' => 'https://images.craigslist.org/c_600x450.jpg', 'first_seen_at' => now(), 'last_seen_at' => now()]);
+        Livewire::test(ViewRoom::class, ['record' => $room->getRouteKey()])
+            ->mountAction('selectPiece', ['piece' => $gr2->id])
+            ->setActionData(['listing_id' => $l->id, 'price' => 55, 'note' => 'Picking it up Saturday'])
+            ->callMountedAction()->assertHasNoActionErrors()
+            ->assertSee('Furniture selected')->assertSee('Reclaimed wood and steel coffee table')->assertSee('$55');
+        $gr2->refresh();
+        $this->assertSame('selected', $gr2->status);
+        $this->assertSame($l->id, $gr2->selected_listing_id);
+        $this->assertSame(['https://images.craigslist.org/c_600x450.jpg'], $gr2->selection()['photos']);
+
+        // The shared page shows it too, without the price paid.
+        $link = ShareLink::create(['room_id' => $room->id]);
+        $this->get('/share/'.$link->token)->assertSee('Furniture selected')->assertSee('Reclaimed wood and steel coffee table')
+            ->assertSee('data-lb="sel-gr-2"', false)->assertDontSee('$55');
+
+        // A family find can be the pick too; going back to Needed clears it.
+        $find = Find::create(['share_link_id' => $link->id, 'piece_id' => $gr2->id, 'code' => 'GR.2', 'note' => 'Steel X-frame table', 'url' => 'https://x.test/t']);
+        Livewire::test(ListFinds::class)->callTableAction('pick', $find);
+        $this->assertSame($find->id, $gr2->fresh()->selected_find_id);
+        $this->assertSame('Steel X-frame table', $gr2->fresh()->selection()['title']);
+        $gr2->fresh()->setStatus('needed');
+        $this->assertNull($gr2->fresh()->selected_find_id);
+        $this->assertNull($gr2->fresh()->selection());
+    }
 }

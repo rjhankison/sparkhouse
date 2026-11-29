@@ -97,6 +97,7 @@
         $needed = $pieces->filter->stillNeeded()->count();
     @endphp
     <div class="counter" aria-live="polite"><strong>{{ $needed }}</strong> of {{ $pieces->count() }} pieces still needed in {{ \App\Support\PlanRooms::the($room->name) }}</div>
+    @include('partials.selected-furniture', ['selected' => $pieces->filter(fn ($p) => $p->status === 'selected'), 'attr' => 'data-lb', 'edit' => false])
     <nav class="chips" aria-label="Pieces">
         @foreach ($pieces as $p)<a href="#{{ \App\Models\Piece::anchor($p->code) }}" class="{{ $p->stillNeeded() ? '' : 'done' }}">{{ $p->stillNeeded() ? '' : '✓ ' }}{{ $p->code }}</a>@endforeach
     </nav>

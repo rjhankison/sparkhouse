@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /** A numbered spot on a room plan (GR.1, B2.3): a piece of furniture the room needs. Imported from the design book. */
 class Piece extends Model
@@ -18,7 +20,7 @@ class Piece extends Model
 
     protected function casts(): array
     {
-        return ['parts' => 'array', 'status_at' => 'datetime'];
+        return ['parts' => 'array', 'status_at' => 'datetime', 'selected_photos' => 'array'];
     }
 
     /** Still to find: not selected, not dropped, and not something Rich already has. */
@@ -36,13 +38,71 @@ class Piece extends Model
         if (! array_key_exists($status, self::STATUSES)) {
             return;
         }
-        $this->update(['status' => $status, 'status_at' => now()]);
+        $this->update(['status' => $status, 'status_at' => now()] + ($status === 'selected' ? [] : [
+            'selected_listing_id' => null, 'selected_find_id' => null, 'selected_title' => null, 'selected_url' => null,
+            'selected_price' => null, 'selected_photos' => null, 'selected_note' => null,
+        ]));
         foreach ($this->wishlistItems()->with('pieces')->get() as $item) {
             $open = $item->pieces->contains(fn (self $p) => ($p->status ?? 'needed') === 'needed');
             if ($item->bought_at === null && $item->active !== $open) {
                 $item->update(['active' => $open]);
             }
         }
+    }
+
+    public function selectedListing(): BelongsTo
+    {
+        return $this->belongsTo(Listing::class, 'selected_listing_id');
+    }
+
+    public function selectedFind(): BelongsTo
+    {
+        return $this->belongsTo(Find::class, 'selected_find_id');
+    }
+
+    /**
+     * Mark the code selected with the piece Rich chose. $chosen may name a listing or a find, and/or
+     * give a title, link, price, photos and a note (for something he already owns).
+     */
+    public function select(array $chosen = []): void
+    {
+        $this->forceFill([
+            'selected_listing_id' => $chosen['listing_id'] ?? null,
+            'selected_find_id' => $chosen['find_id'] ?? null,
+            'selected_title' => $chosen['title'] ?? null,
+            'selected_url' => $chosen['url'] ?? null,
+            'selected_price' => $chosen['price'] ?? null,
+            'selected_photos' => array_values(array_filter((array) ($chosen['photos'] ?? []))) ?: null,
+            'selected_note' => $chosen['note'] ?? null,
+        ])->save();
+        $this->setStatus('selected');
+    }
+
+    /**
+     * What was chosen, for the "Furniture selected" list: what Rich typed wins, then the listing or find.
+     *
+     * @return array{title:string, url:?string, price:?int, photos:array<string>, note:?string, size:?string, from:?string}|null
+     */
+    public function selection(): ?array
+    {
+        if ($this->status !== 'selected') {
+            return null;
+        }
+        $l = $this->selectedListing;
+        $f = $this->selectedFind;
+        $disk = Storage::disk('public');
+        $own = collect($this->selected_photos ?? [])->map(fn ($p) => str_starts_with($p, 'http') || str_starts_with($p, '/') ? $p : $disk->url($p));
+        $photos = $own->merge($l?->gallery() ?? [])->merge($f?->photoUrls() ?? [])->unique()->values()->all();
+
+        return [
+            'title' => $this->selected_title ?: ($l?->title ?? ($f ? Str::limit($f->note ?: $f->fromLabel().'\'s find', 80) : $this->name)),
+            'url' => $this->selected_url ?: ($l?->url ?? $f?->url),
+            'price' => $this->selected_price ?? $l?->price ?? $f?->price,
+            'photos' => $photos,
+            'note' => $this->selected_note,
+            'size' => $l?->dimensionsLabel(),
+            'from' => $l ? ($l->source === 'friend' ? 'Family find' : Str::headline($l->source ?: 'craigslist')) : ($f ? $f->fromLabel().'\'s find' : null),
+        ];
     }
 
     public function room(): BelongsTo
