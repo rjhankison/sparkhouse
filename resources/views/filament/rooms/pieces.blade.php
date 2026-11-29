@@ -12,6 +12,16 @@
     $status = ['new' => 'New', 'interested' => 'Kept', 'later' => 'Later', 'bought' => 'Bought'];
 @endphp
 <div class="shp">
+    @php
+        $plan = collect($room->style_images ?? [])->first(fn ($p) => str_contains($p, '-plan.'));
+        $planUrl = $plan ? \Illuminate\Support\Facades\Storage::disk('public')->url($plan) : null;
+    @endphp
+    @if ($plan)
+        <a href="{{ $planUrl }}" class="shp-plan" data-gallery="plan" data-caption="{{ $room->name }} plan, to scale (1 square = 1 ft)">
+            <img src="{{ $planUrl }}" alt="{{ $room->name }} plan with numbered pieces" loading="lazy">
+            <span>Plan with the numbers below · tap to zoom</span>
+        </a>
+    @endif
     @if ($pieces->isEmpty())
         <p class="shp-muted">No numbered pieces for this room yet. They come from the design book.</p>
     @else
@@ -44,7 +54,11 @@
                         <p class="shp-size">{{ $p->sizeLabel() }}</p>
                     @endif
                     @if ($p->look_for)<p class="shp-look"><strong>Look for:</strong> {{ Dim::rewrite($p->look_for) }}</p>@endif
-                    @if ($p->budget)<p class="shp-muted">Thrift budget up to ${{ $p->budget }}</p>@endif
+                    @if ($p->note)<p class="shp-note">{{ Dim::rewrite($p->note) }}</p>@endif
+                    <p class="shp-tags">
+                        @if ($p->budget)<span class="shp-badge">Budget up to ${{ $p->budget }}</span>@elseif ($items->firstWhere('max_price'))<span class="shp-badge">Budget up to ${{ $items->firstWhere('max_price')->max_price }}</span>@endif
+                        @if ($items->isEmpty())<span class="shp-badge {{ $p->haveIt() ? 'ok' : '' }}">{{ $p->haveIt() ? 'You have one' : 'Optional · not on the wishlist' }}</span>@endif
+                    </p>
                 </div>
             </header>
 
@@ -66,7 +80,7 @@
                     <p class="shp-muted">@if ($e->url)<a class="underline" href="{{ $e->url }}" target="_blank" rel="noopener">{{ $e->title }}</a>@else{{ $e->title }}@endif</p>
                 @endforeach
                 @if ($kept->isEmpty())
-                    <p class="shp-muted">No examples kept yet.</p>
+                    <p class="shp-muted">None kept yet.</p>
                 @endif
                 @if ($toReview)
                     <a class="shp-review" href="{{ $reviewUrl }}#{{ \App\Models\Piece::anchor($p->code) }}" wire:navigate>{{ $toReview }} to review →</a>
@@ -83,7 +97,9 @@
                             @if ($item->max_price)<span class="shp-muted">up to ${{ $item->max_price }}</span>@endif
                             @if ($item->pieces->count() > 1)<span class="shp-muted">· also {{ $item->pieces->where('id', '!=', $p->id)->pluck('code')->implode(', ') }}</span>@endif
                         </p>
-                        @php($matches = $item->listings->take(6))
+                        @php
+                            $matches = $item->active || $item->bought_at ? $item->listings->take(8) : collect();
+                        @endphp
                         @if ($matches->isNotEmpty())
                             <div class="shp-strip">
                                 @foreach ($matches as $l)
@@ -109,7 +125,7 @@
                         @endif
                     </div>
                 @empty
-                    <p class="shp-muted">Nothing on the wishlist for this one{{ preg_match("/Rich's|existing/i", $p->name) ? ': you already have it' : '' }}.</p>
+                    <p class="shp-muted">{{ $p->haveIt() ? 'Nothing to buy: use one you have.' : 'Not on the wishlist, so nothing is searching for it. Add it if you want one.' }}</p>
                 @endforelse
             </div>
         </section>
@@ -125,7 +141,9 @@
     @endif
 </div>
 <style>
-    .shp { display: grid; gap: 1rem; }
+    .shp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .shp > *, .shp-piece > *, .shp-head > div, .shp-item { min-width: 0; }
+    .shp-head h3, .shp-look, .shp-note, .shp-parts { overflow-wrap: anywhere; }
     .shp-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
     .shp-chip { padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: rgb(29 107 82 / .1); color: #1d6b52; }
     .shp-chip.own { background: rgb(120 113 108 / .12); color: rgb(120 113 108); }
@@ -149,7 +167,20 @@
     .shp-item { display: grid; gap: .4rem; }
     .shp-item + .shp-item { border-top: 1px dashed rgb(120 113 108 / .25); padding-top: .6rem; }
     .shp-item-head { display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; font-weight: 600; }
-    .shp-badge { font-size: .7rem; padding: .05rem .45rem; border-radius: 999px; background: rgb(120 113 108 / .15); }
+    .shp-badge { font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; background: rgb(120 113 108 / .15); }
+    .shp-plan { display: grid; gap: .3rem; font-size: .78rem; opacity: .95; }
+    .shp-plan img { width: 100%; max-height: 70vh; object-fit: contain; background: #fff; border-radius: .6rem; border: 1px solid rgb(120 113 108 / .2); }
+    .shp-plan span { opacity: .7; }
+    .shp-note { font-size: .85rem; margin-top: .2rem; opacity: .85; font-style: italic; }
+    .shp-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
+    .shp-tags:empty { display: none; }
+    @media (max-width: 640px) {
+        .shp-piece { padding: .75rem; border-radius: .75rem; }
+        .shp-head { display: block; }
+        .shp-code { display: inline-block; margin-bottom: .35rem; }
+        .shp-thumb, .shp-match { width: 8.25rem; }
+        .shp-thumb img, .shp-nophoto { width: 8.25rem; }
+    }
     .shp-review { display: inline-block; margin-top: .3rem; font-size: .82rem; font-weight: 700; color: #1d6b52; }
     .shp-badge.ok { background: rgb(29 107 82 / .15); color: #1d6b52; }
 </style>

@@ -58,6 +58,12 @@ class Piece extends Model
         return $this->code.' '.$this->name;
     }
 
+    /** For a code nothing on the wishlist shops for: Rich already has one, or it's optional. */
+    public function haveIt(): bool
+    {
+        return (bool) preg_match("/\\bRich's\\b|\\(existing\\)/i", $this->name.' '.$this->note);
+    }
+
     /** Size in feet and inches: the design book's own wording, else the footprint. */
     public function sizeLabel(): ?string
     {

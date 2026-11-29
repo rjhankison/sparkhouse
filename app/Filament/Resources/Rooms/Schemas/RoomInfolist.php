@@ -19,27 +19,27 @@ class RoomInfolist
         return $schema
             ->columns(1)
             ->components([
-                Section::make('Photos')
-                    ->description('From the rental listing.')
-                    ->collapsible()
-                    ->schema([
-                        ViewEntry::make('photos')->hiddenLabel()->view('filament.rooms.photos'),
-                    ])
-                    ->visible(fn (Room $record) => filled($record->photos)),
-                Section::make('Design')
-                    ->collapsible()
-                    ->schema([
-                        ViewEntry::make('style_images')
-                            ->hiddenLabel()
-                            ->view('filament.rooms.gallery'),
-                    ])
-                    ->visible(fn (Room $record) => filled($record->style_images)),
                 Section::make('What this room needs')
                     ->description('By code on the plan: the piece, examples of the look, and what you can buy. Tap a photo for the gallery.')
                     ->collapsible()
                     ->schema([
                         ViewEntry::make('pieces')->hiddenLabel()->view('filament.rooms.pieces'),
                     ]),
+                Section::make('Photos')
+                    ->description('From the rental listing.')
+                    ->collapsible()->collapsed()
+                    ->schema([
+                        ViewEntry::make('photos')->hiddenLabel()->view('filament.rooms.photos'),
+                    ])
+                    ->visible(fn (Room $record) => filled($record->photos)),
+                Section::make('Design')
+                    ->collapsible()->collapsed()
+                    ->schema([
+                        ViewEntry::make('style_images')
+                            ->hiddenLabel()
+                            ->view('filament.rooms.gallery'),
+                    ])
+                    ->visible(fn (Room $record) => filled($record->style_images)),
                 Grid::make(['default' => 1, 'lg' => 3])->schema([
                     Section::make('The look')
                         ->columnSpan(['lg' => 2])

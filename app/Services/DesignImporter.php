@@ -154,6 +154,7 @@ class DesignImporter
                 'size' => count($items) > 1 ? null : ($items[0]['size'] ?? null),
                 'width_in' => $main['w'] ?? null, 'depth_in' => $main['d'] ?? null,
                 'look_for' => $main['look_for'] ?? null, 'budget' => $main['thrift_budget_usd'] ?? null,
+                'note' => collect($items)->pluck('note')->filter()->unique()->implode(' ') ?: ($main['location_note'] ?? null),
                 'sort' => $order[$code],
             ]);
             $ids = collect($items)->pluck('wishlist_id')->filter()
@@ -168,12 +169,13 @@ class DesignImporter
         return count($byCode);
     }
 
-    /** "L sectional: main run", "L sectional: return" => "L sectional"; "Nightstand", "Dresser" => "Nightstand + Dresser" */
+    /** "L sectional: main run", "L sectional: return" => "L sectional"; different parts keep the first part's name (the parts are listed below it). */
     private static function commonName(array $names): string
     {
-        $heads = array_unique(array_map(fn ($n) => trim(Str::before($n, ':')), $names));
+        // Split on ": " only, so sizes like (16:9) stay whole.
+        $heads = array_unique(array_map(fn ($n) => trim(Str::before($n, ': ')), $names));
 
-        return count($heads) === 1 ? $heads[0] : implode(' + ', $heads);
+        return count($heads) === 1 ? $heads[0] : $names[0];
     }
 
     /** The design book's top-level examples (Pinterest looks per code). Ones dropped from the book are removed. */

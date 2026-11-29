@@ -53,6 +53,9 @@ class RoomPiecesTest extends TestCase
         $this->assertSame('L sectional', $gr1->name);
         $this->assertCount(2, $gr1->parts);
         $this->assertSame(400, $gr1->budget);
+        $this->assertStringStartsWith('Ceiling projector', Piece::where('code', 'GR.6')->first()->name);
+        $this->assertTrue(Piece::where('code', 'GR.8')->first()->haveIt());
+        $this->assertFalse(Piece::where('code', 'GR.10')->first()->haveIt());
         $codes = Room::where('name', 'Great Room')->first()->pieces->pluck('code')->all();
         $this->assertSame('GR.1', $codes[0]);
         $this->assertLessThan(array_search('GR.10', $codes), array_search('GR.2', $codes));

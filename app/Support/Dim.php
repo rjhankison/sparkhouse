@@ -50,10 +50,10 @@ class Dim
         return implode(' x ', array_map(fn ($i) => self::feetOnly($i), $in)).' ('.implode(' x ', array_map(fn ($i) => $i.'"', $in)).')';
     }
 
-    /** Rewrites "100-108 in" or "60\"" in free text as 8'4"-9' (100-108") and 5' (60"). Leaves sizes under 30" alone. */
+    /** Rewrites "100-108 in" or "60\"" in free text as 8'4"-9' (100-108") and 5' (60"). Leaves sizes under 30" alone, and text already in feet (the "108\"" in "(100-108\")"). */
     public static function rewrite(string $text): string
     {
-        return preg_replace_callback('/(?<![\'\d(])(\d{2,3})(?:\s*(-|to)\s*(\d{2,3}))?\s*(?:in\b\.?|inches\b|")/', function ($m) {
+        return preg_replace_callback('/(?<![\'\d(\-])(\d{2,3})(?:\s*(-|to)\s*(\d{2,3}))?\s*(?:in\b\.?|inches\b|")/', function ($m) {
             $a = (int) $m[1];
             $b = isset($m[3]) && $m[3] !== '' ? (int) $m[3] : null;
             if (max($a, $b ?? 0) < 30) {
