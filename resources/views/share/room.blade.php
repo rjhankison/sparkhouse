@@ -52,7 +52,7 @@
         details.find[open] summary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
         form { display: grid; gap: .6rem; margin-top: .7rem; }
         label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 600; }
-        input, textarea { font: inherit; font-size: 16px; width: 100%; padding: .6rem .7rem; border-radius: .6rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+        input, textarea, select { font: inherit; font-size: 16px; width: 100%; padding: .6rem .7rem; border-radius: .6rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
         textarea { min-height: 4.5rem; resize: vertical; }
         .row { display: grid; grid-template-columns: 1fr 7rem; gap: .6rem; }
         button[type=submit] { font: inherit; font-weight: 700; padding: .7rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
@@ -62,6 +62,7 @@
         .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
         .previews { display: flex; gap: .4rem; }
         .previews img { width: 4rem; height: 4rem; object-fit: cover; border-radius: .4rem; }
+        .piece.fun { border-style: dashed; border-color: var(--accent); }
         footer { color: var(--muted); font-size: .8rem; text-align: center; }
         .lb { position: fixed; inset: 0; background: rgb(12 10 9 / .94); display: grid; place-items: center; z-index: 10; padding: 3.5rem .5rem calc(3.5rem + env(safe-area-inset-bottom)); }
         .lb[hidden] { display: none; }
@@ -138,25 +139,20 @@
             @else
                 <details class="find">
                     <summary>I found one</summary>
-                    <form method="post" action="{{ $post }}" enctype="multipart/form-data" data-find>
-                        @csrf
-                        <input type="hidden" name="code" value="{{ $p->code }}">
-                        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-                        <label>Link to it <input type="url" name="url" inputmode="url" placeholder="https://…" maxlength="2048"></label>
-                        <label>Or photos (up to 3) <input type="file" name="photos[]" accept="image/*" multiple data-photos></label>
-                        <div class="previews" data-previews></div>
-                        <div class="row">
-                            <label>Your name <input type="text" name="from_name" maxlength="80" autocomplete="given-name" data-name></label>
-                            <label>Price $ <input type="number" name="price" min="0" max="100000" inputmode="numeric"></label>
-                        </div>
-                        <label>Anything else? <textarea name="note" maxlength="1000" placeholder="Where it is, size, condition…"></textarea></label>
-                        <p class="err" data-err hidden></p>
-                        <button type="submit">Send to Rich</button>
-                    </form>
+                    @include('share.partials.find-form', ['post' => $post, 'code' => $p->code])
                 </details>
             @endif
         </section>
     @endforeach
+
+    <section class="piece fun" id="fun-find">
+        <div><span class="code">Fun find</span><h2>Something else for the {{ $room->name }}?</h2>
+        <p class="muted" style="margin:.2rem 0 0">Not on the list, but it made you think of this room? Send it anyway.</p></div>
+        <details class="find">
+            <summary>Send a fun find</summary>
+            @include('share.partials.find-form', ['post' => $post, 'room' => \App\Models\ShareLink::slug($room), 'placeholder' => 'What caught your eye? Where it is, size, condition…'])
+        </details>
+    </section>
 
     <footer>A private link from Rich. Please don't share it further.</footer>
 </main>
@@ -187,47 +183,7 @@
     lb.addEventListener('touchend', (e) => { if (x0 === null || set.length < 2) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); }, { passive: true });
     document.addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') lb.hidden = true; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
 
-    // Remember her name between finds.
-    let saved = ''; try { saved = localStorage.getItem('find-name') || ''; } catch (_) {}
-    document.querySelectorAll('[data-name]').forEach((i) => { if (saved && !i.value) i.value = saved; });
-
-    // Phone photos are big: shrink them to 2000px JPEGs before sending, so uploads are quick and small.
-    const shrink = (file) => new Promise((resolve) => {
-        if (!file.type.startsWith('image/')) return resolve(file);
-        const url = URL.createObjectURL(file), im = new Image();
-        im.onload = () => {
-            const k = Math.min(1, 2000 / Math.max(im.naturalWidth, im.naturalHeight));
-            const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
-            c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-            c.toBlob((b) => resolve(b ? new File([b], (file.name || 'photo').replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file), 'image/jpeg', .85);
-        };
-        im.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
-        im.src = url;
-    });
-    document.querySelectorAll('[data-photos]').forEach((input) => input.addEventListener('change', () => {
-        const box = input.closest('form').querySelector('[data-previews]'); box.innerHTML = '';
-        [...input.files].slice(0, 3).forEach((f) => { const i = document.createElement('img'); i.src = URL.createObjectURL(f); i.alt = ''; box.appendChild(i); });
-    }));
-    document.querySelectorAll('form[data-find]').forEach((form) => form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const err = form.querySelector('[data-err]'), btn = form.querySelector('button[type=submit]');
-        const files = [...form.querySelector('[data-photos]').files];
-        err.hidden = true;
-        if (!form.url.value.trim() && !files.length) { err.textContent = 'Add a link or at least one photo.'; err.hidden = false; return; }
-        if (files.length > 3) { err.textContent = 'Up to 3 photos, please.'; err.hidden = false; return; }
-        btn.disabled = true; btn.textContent = 'Sending…';
-        const fd = new FormData(form); fd.delete('photos[]');
-        for (const f of files) fd.append('photos[]', await shrink(f));
-        try { localStorage.setItem('find-name', form.from_name.value.trim()); } catch (_) {}
-        try {
-            const res = await fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content } });
-            if (res.ok) { form.innerHTML = '<p class="ok">Sent. Thank you! Rich just got a notification.</p>'; return; }
-            const j = await res.json().catch(() => ({}));
-            err.textContent = res.status === 429 ? 'That\'s a lot of finds at once. Please try again in a bit.'
-                : (j.errors ? Object.values(j.errors).flat()[0] : 'Something went wrong. Please try again.');
-        } catch (_) { err.textContent = 'No connection. Please try again.'; }
-        err.hidden = false; btn.disabled = false; btn.textContent = 'Send to Rich';
-    }));
+    @include('share.partials.find-script')
 })();
 </script>
 </body>

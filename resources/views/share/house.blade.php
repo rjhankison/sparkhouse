@@ -1,6 +1,7 @@
 @php
     use App\Support\PlanRooms;
     use Illuminate\Support\Facades\Storage;
+    $post = url('/share/'.$link->token.'/finds');
 @endphp
 <!doctype html>
 <html lang="en">
@@ -9,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>House wish list</title>
     <style>
         :root { --bg: #f7f5f2; --card: #fff; --ink: #1c1917; --muted: #78716c; --line: rgb(120 113 108 / .22); --accent: #1d6b52; --accent-ink: #fff; --soft: rgb(29 107 82 / .08); --rust: #a4532b; }
@@ -37,7 +39,7 @@
         details.find[open] summary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
         form { display: grid; gap: .6rem; margin-top: .7rem; }
         label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 600; }
-        input, textarea { font: inherit; font-size: 16px; width: 100%; padding: .6rem .7rem; border-radius: .6rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+        input, textarea, select { font: inherit; font-size: 16px; width: 100%; padding: .6rem .7rem; border-radius: .6rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
         textarea { min-height: 4.5rem; resize: vertical; }
         .row { display: grid; grid-template-columns: 1fr 7rem; gap: .6rem; }
         button[type=submit] { font: inherit; font-weight: 700; padding: .7rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
@@ -47,6 +49,7 @@
         .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
         .previews { display: flex; gap: .4rem; }
         .previews img { width: 4rem; height: 4rem; object-fit: cover; border-radius: .4rem; }
+        .piece.fun { border-style: dashed; border-color: var(--accent); }
         footer { color: var(--muted); font-size: .8rem; text-align: center; }
         .lb { position: fixed; inset: 0; background: rgb(12 10 9 / .94); display: grid; place-items: center; z-index: 10; padding: 3.5rem .5rem calc(3.5rem + env(safe-area-inset-bottom)); }
         .lb[hidden] { display: none; }
@@ -75,7 +78,7 @@
     <header>
         <h1>The new house: what we're looking for</h1>
         <p class="addr"><strong>{{ config('sparkhouse.address') }}</strong><br>Moving in {{ \Illuminate\Support\Carbon::parse(config('sparkhouse.early_access'))->format('M j') }} to {{ \Illuminate\Support\Carbon::parse(config('sparkhouse.move_in'))->format('M j') }}: things can go in from {{ \Illuminate\Support\Carbon::parse(config('sparkhouse.early_access'))->format('D, M j') }}, official move-in around {{ \Illuminate\Support\Carbon::parse(config('sparkhouse.move_in'))->format('M j') }}.</p>
-        <p class="lede">Tap a room to see what it needs, the sizes that fit, and examples of the look. If you spot something secondhand, tap <strong>I found one</strong> on that piece and send a link or a few photos. Thank you!</p>
+        <p class="lede">Tap a room to see what it needs, the sizes that fit, and examples of the look. If you spot something secondhand, tap <strong>I found one</strong> on that piece and send a link or a few photos. Saw something fun and not sure where it goes? Use <a href="#fun-find">Fun find</a> at the bottom. Thank you!</p>
     </header>
 
     @if ($photos)
@@ -119,6 +122,15 @@
         </div>
     @endforeach
 
+    <section class="piece fun" id="fun-find">
+        <div><span class="code">Fun find</span><h2>Found something fun?</h2>
+        <p class="muted" style="margin:.2rem 0 0">Not sure where it would go, or it's not on any list? Send it anyway. Rich will figure out where it fits.</p></div>
+        <details class="find">
+            <summary>Send a fun find</summary>
+            @include('share.partials.find-form', ['post' => $post, 'rooms' => $rooms, 'placeholder' => 'What caught your eye? Where it is, size, condition…'])
+        </details>
+    </section>
+
     <footer>A private link from Rich. Please don't share it further.</footer>
 </main>
 
@@ -148,7 +160,8 @@
     lb.addEventListener('touchend', (e) => { if (x0 === null || set.length < 2) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); }, { passive: true });
     document.addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') lb.hidden = true; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
 
-    })();
+    @include('share.partials.find-script')
+})();
 </script>
 </body>
 </html>

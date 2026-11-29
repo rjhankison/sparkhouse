@@ -78,7 +78,8 @@ class ShareController extends Controller
         $rooms = $link->rooms();
         $codes = Piece::whereIn('room_id', $rooms->pluck('id'))->pluck('code')->all();
         $data = $request->validate([
-            'code' => ['required', 'string', 'in:'.implode(',', $codes)],
+            'code' => ['nullable', 'string', 'in:'.implode(',', $codes)], // none: a fun find, not for any piece
+            'room' => ['nullable', 'string', 'in:'.$rooms->map(fn ($r) => ShareLink::slug($r))->implode(',')],
             'from_name' => ['nullable', 'string', 'max:80'],
             'url' => ['nullable', 'url:http,https', 'max:2048'],
             'note' => ['nullable', 'string', 'max:1000'],
@@ -90,17 +91,18 @@ class ShareController extends Controller
             throw ValidationException::withMessages(['url' => 'Add a link or at least one photo.']);
         }
 
-        $piece = Piece::where('code', $data['code'])->first();
+        $piece = filled($data['code'] ?? null) ? Piece::where('code', $data['code'])->first() : null;
+        $room = $piece?->room ?? $rooms->first(fn ($r) => filled($data['room'] ?? null) && ShareLink::slug($r) === $data['room']);
         $paths = collect($request->file('photos', []))->map(fn ($f) => $f->storeAs('finds/'.now()->format('Ym'), Str::random(20).'.'.($f->guessExtension() ?: 'jpg'), 'public'))->all();
         $find = Find::create([
-            'share_link_id' => $link->id, 'room_id' => $piece?->room_id, 'piece_id' => $piece?->id, 'code' => $data['code'],
+            'share_link_id' => $link->id, 'room_id' => $room?->id, 'piece_id' => $piece?->id, 'code' => $piece?->code,
             'from_name' => $data['from_name'] ?? null, 'url' => $data['url'] ?? null, 'note' => $data['note'] ?? null,
             'price' => $data['price'] ?? null, 'photos' => $paths ?: null,
             'ip_hash' => hash('sha256', $request->ip().config('app.key')),
         ]);
         $this->notify($find);
 
-        return $this->done($request, $link, $piece?->room);
+        return $this->done($request, $link, $room);
     }
 
     private function done(Request $request, ShareLink $link, ?Room $room = null)
@@ -113,10 +115,12 @@ class ShareController extends Controller
     private function notify(Find $find): void
     {
         try {
-            $find->loadMissing('piece', 'shareLink');
+            $find->loadMissing('piece', 'room', 'shareLink');
             $review = rtrim(config('sparkhouse.public_url'), '/').FindResource::getUrl('index', isAbsolute: false);
             app(Ntfy::class)->send(
-                $find->fromLabel().' found something: '.trim($find->code.' '.$find->piece?->name),
+                $find->piece
+                    ? $find->fromLabel().' found something: '.trim($find->code.' '.$find->piece->name)
+                    : $find->fromLabel().' sent a fun find'.($find->room ? ' (maybe for the '.$find->room->name.')' : ''),
                 collect([$find->price !== null ? '$'.$find->price : null, Str::limit((string) $find->note, 140), $find->url])->filter()->implode(' · ') ?: 'Tap to see it.',
                 click: $review, tags: 'gift', priority: 'high', attach: $find->photoUrls(true)[0] ?? null,
             );

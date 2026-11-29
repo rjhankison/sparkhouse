@@ -4,10 +4,12 @@ namespace App\Filament\Resources\Finds;
 
 use App\Filament\Resources\Finds\Pages\ListFinds;
 use App\Models\Find;
+use App\Models\Piece;
 use App\Services\FindReview;
 use App\Services\Rescorer;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
@@ -42,8 +44,8 @@ class FindResource extends Resource
             ->modifyQueryUsing(fn ($query) => $query->with(['piece.wishlistItems', 'room', 'shareLink', 'listing']))
             ->columns([
                 ViewColumn::make('photos')->label('')->view('filament.finds.photos'),
-                TextColumn::make('code')->label('For')->weight('bold')
-                    ->description(fn (Find $r) => Str::limit(trim(($r->piece?->name ?? '').($r->room ? ' · '.$r->room->name : '')), 60)),
+                TextColumn::make('code')->label('For')->weight('bold')->default('Fun find')
+                    ->description(fn (Find $r) => Str::limit($r->piece ? $r->piece->name.($r->room ? ' · '.$r->room->name : '') : ($r->room ? 'maybe the '.$r->room->name : 'not sure where it goes'), 60)),
                 TextColumn::make('note')->label('Their note')->wrap()->limit(160)->placeholder('—')
                     ->description(fn (Find $r) => collect([$r->price !== null ? '$'.$r->price : null, 'from '.$r->fromLabel(), $r->created_at?->diffForHumans()])->filter()->implode(' · ')),
                 TextColumn::make('url')->label('Link')->formatStateUsing(fn ($state) => $state ? Str::limit(parse_url($state, PHP_URL_HOST) ?: $state, 30) : null)
@@ -57,6 +59,21 @@ class FindResource extends Resource
                 SelectFilter::make('status')->options(Find::STATUSES)->default('pending'),
             ])
             ->recordActions([
+                Action::make('assign')->label(fn (Find $r) => $r->piece ? 'Change code' : 'Assign a code')->icon('heroicon-m-tag')
+                    ->color(fn (Find $r) => $r->piece ? 'gray' : 'primary')
+                    ->visible(fn (Find $r) => $r->status !== 'approved' || ! $r->piece)
+                    ->modalHeading('Which piece is it for?')->modalSubmitActionLabel('Assign')
+                    ->fillForm(fn (Find $r) => ['piece_id' => $r->piece_id])
+                    ->schema(fn (Find $r) => [Select::make('piece_id')->label('Code on the plan')->required()->searchable()
+                        ->options(fn () => Piece::with('room')->inPlanOrder()->get()
+                            ->sortBy(fn (Piece $p) => $r->room_id && $p->room_id === $r->room_id ? 0 : 1, SORT_REGULAR)
+                            ->groupBy(fn (Piece $p) => $p->room?->name ?? 'Other')
+                            ->map(fn ($g) => $g->mapWithKeys(fn (Piece $p) => [$p->id => $p->label()])->all())->all())])
+                    ->action(function (Find $r, array $data) {
+                        $p = Piece::findOrFail($data['piece_id']);
+                        $r->update(['piece_id' => $p->id, 'code' => $p->code, 'room_id' => $p->room_id]);
+                        Notification::make()->title('Now a find for '.$p->label())->success()->send();
+                    }),
                 Action::make('swipe')->label('Add to Swipe')->icon('heroicon-m-hand-thumb-up')->color('primary')
                     ->visible(fn (Find $r) => $r->status !== 'approved' && app(FindReview::class)->item($r))
                     ->action(function (Find $r) {
@@ -64,7 +81,7 @@ class FindResource extends Resource
                         Notification::make()->title('Added to Swipe')->body('It\'s at the front of your queue.')->success()->send();
                     }),
                 Action::make('example')->label('Keep as example')->icon('heroicon-m-bookmark')->color('gray')
-                    ->visible(fn (Find $r) => $r->status !== 'approved')
+                    ->visible(fn (Find $r) => $r->status !== 'approved' && $r->piece)
                     ->action(function (Find $r) {
                         app(FindReview::class)->asExample($r);
                         app(Rescorer::class)->run();

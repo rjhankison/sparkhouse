@@ -101,6 +101,38 @@ class ShareTest extends TestCase
         $this->assertSame(1, Find::count());
     }
 
+    public function test_fun_find_needs_no_code_and_can_be_assigned_later(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $link = ShareLink::create(['label' => 'Sister']);
+        $this->get('/share/'.$link->token)->assertOk()->assertSee('Found something fun?')->assertSee('No idea, Rich can decide');
+        $this->get($link->roomPath($this->greatRoom()))->assertOk()->assertSee('Something else for the Great Room?');
+
+        // No code, no room: just a fun find.
+        $this->postJson('/share/'.$link->token.'/finds', ['url' => 'https://x.test/lamp', 'note' => 'Cool vintage lamp', 'from_name' => 'Amy'])->assertOk();
+        // A guess at the room, from the house page or a room page.
+        $this->postJson('/share/'.$link->token.'/finds', ['room' => ShareLink::slug($this->greatRoom()), 'photos' => [UploadedFile::fake()->image('m.jpg')]])->assertOk();
+        $this->postJson('/share/'.$link->token.'/finds', ['room' => 'garden-shed', 'url' => 'https://x.test/y'])->assertStatus(422);
+        [$lamp, $mirror] = Find::orderBy('id')->get();
+        $this->assertNull($lamp->code);
+        $this->assertNull($lamp->room_id);
+        $this->assertSame($this->greatRoom()->id, $mirror->room_id);
+        $this->assertNull($mirror->piece_id);
+        Http::assertSent(fn ($r) => str_contains($r->header('Title')[0] ?? '', 'Amy sent a fun find'));
+        Http::assertSent(fn ($r) => str_contains($r->header('Title')[0] ?? '', 'fun find (maybe for the Great Room)'));
+
+        $this->get(FindResource::getUrl('index'))->assertOk()->assertSee('Fun find')->assertSee('not sure where it goes');
+        $lampPiece = Piece::where('code', 'GR.7')->first();
+        Livewire::test(ListFinds::class)
+            ->assertTableActionHidden('example', $lamp)->assertTableActionHidden('pick', $lamp)
+            ->callTableAction('assign', $lamp, ['piece_id' => $lampPiece->id])
+            ->assertHasNoTableActionErrors();
+        $lamp->refresh();
+        $this->assertSame('GR.7', $lamp->code);
+        $this->assertSame($lampPiece->room_id, $lamp->room_id);
+        Livewire::test(ListFinds::class)->assertTableActionVisible('pick', $lamp)->assertTableActionVisible('example', $lamp);
+    }
+
     public function test_finds_are_rate_limited_per_link(): void
     {
         $link = ShareLink::create(['label' => 'Sister']);
