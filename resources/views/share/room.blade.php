@@ -154,7 +154,7 @@
         </details>
     </section>
 
-    <footer>A private link from Rich. Please don't share it further.</footer>
+    <footer>A link from Rich. Thank you for helping!</footer>
 </main>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
