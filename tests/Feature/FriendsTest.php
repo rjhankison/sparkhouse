@@ -232,6 +232,19 @@ class FriendsTest extends TestCase
         Livewire::withQueryParams(['m' => $match->id])->test(Swipe::class)->assertSee($match->title)->assertDontSee('Top scorer sofa');
         Livewire::withQueryParams([])->test(Swipe::class)->assertSee('Top scorer sofa');
 
+        // "Contact seller" in the email keeps the match and opens the seller sheet with the note ready.
+        $this->assertStringContainsString('https://app.test/swipe?contact='.$match->id.'&amp;brand=upthrift', $html);
+        $this->assertStringContainsString('Contact seller', $html);
+        $this->assertStringContainsString('View listing', $html);
+        Livewire::withQueryParams(['contact' => $match->id])->test(Swipe::class)->assertSet('contactFor', $match->id)->assertSee('still available');
+        Livewire::withQueryParams([]);
+        $this->assertSame('interested', $match->fresh()->status);
+        // Someone else's listing id does nothing.
+        $other = Listing::withoutGlobalScopes()->create(['wishlist_item_id' => WishlistItem::withoutGlobalScopes()->whereNull('user_id')->value('id'), 'source' => 'craigslist', 'external_id' => 'cl-rich', 'url' => 'https://x.test/rich', 'title' => 'Rich only', 'price' => 10, 'score' => 9, 'status' => 'new', 'notified_at' => now(), 'first_seen_at' => now(), 'last_seen_at' => now()]);
+        Livewire::withQueryParams(['contact' => $other->id])->test(Swipe::class)->assertSet('contactFor', null);
+        Livewire::withQueryParams([]);
+        $this->assertSame('new', $other->fresh()->status);
+
         // Sent once; the evening roundup only has new strong matches.
         $this->artisan('sparkhouse:friends')->assertSuccessful();
         $this->artisan('sparkhouse:friends --digest')->assertSuccessful();

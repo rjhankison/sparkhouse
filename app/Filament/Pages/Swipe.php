@@ -65,6 +65,23 @@ class Swipe extends Page
     /** Kept listing whose "contact the seller" sheet is open (right after a right swipe). */
     public ?int $contactFor = null;
 
+    /** "Contact seller" from an email: /swipe?contact=123 keeps it and opens the seller sheet. */
+    #[\Livewire\Attributes\Url(as: 'contact')]
+    public ?int $contactLink = null;
+
+    public function mount(): void
+    {
+        if ($this->contactLink) {
+            $l = Listing::find($this->contactLink); // only their own, through the shopper scope
+            if ($l && $l->status === 'new' && ! $l->decided_at) {
+                $this->keep($l->id); // asking the seller is a right swipe
+            } elseif ($l) {
+                $this->contactFor = $l->id;
+            }
+            $this->contactLink = null;
+        }
+    }
+
     public static function getNavigationBadge(): ?string
     {
         $n = self::queue()->count();

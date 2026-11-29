@@ -23,7 +23,8 @@
     </td></tr>
     @foreach ($matches as $m)
         <tr><td style="padding:6px 0">
-            <a href="{{ $matchUrl($m) }}" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e7e5e4;border-radius:14px;overflow:hidden">
+          <div style="background:#fff;border:1px solid #e7e5e4;border-radius:14px;overflow:hidden">
+            <a href="{{ $matchUrl($m) }}" style="display:block;text-decoration:none;color:inherit">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
                     @if ($m->image_url)
                         <td width="112" style="width:112px"><img src="{{ $m->image_url }}" width="112" height="112" alt="" style="display:block;width:112px;height:112px;object-fit:cover"></td>
@@ -35,6 +36,18 @@
                     </td>
                 </tr></table>
             </a>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #f0eeec"><tr>
+                <td style="padding:10px 14px;font-size:14px">
+                    <a href="{{ $contactUrl($m) }}" style="display:inline-block;background:#1d6b52;color:#fff;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px">Contact seller</a>
+                    @if ($sms = $smsUrl($m))
+                        <a href="{{ $sms }}" style="display:inline-block;margin-left:8px;color:#1d6b52;font-weight:700;text-decoration:none;padding:8px 4px">Text seller</a>
+                    @endif
+                    @if ($m->url)
+                        <a href="{{ $m->url }}" style="display:inline-block;margin-left:8px;color:#57534e;text-decoration:none;padding:8px 4px">View listing</a>
+                    @endif
+                </td>
+            </tr></table>
+          </div>
         </td></tr>
     @endforeach
     <tr><td align="center" style="padding:18px 0 8px">

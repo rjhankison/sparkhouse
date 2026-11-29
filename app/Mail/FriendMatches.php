@@ -34,6 +34,9 @@ class FriendMatches extends Mailable
             'swipeUrl' => $base.'/swipe?brand=upthrift',
             // Each match opens on its own card in Swipe (after signing in, if needed).
             'matchUrl' => fn ($m) => $base.'/swipe?m='.$m->id.'&brand=upthrift',
+            // Opens the contact-the-seller sheet for that match (and keeps it).
+            'contactUrl' => fn ($m) => $base.'/swipe?contact='.$m->id.'&brand=upthrift',
+            'smsUrl' => fn ($m) => app(\App\Services\SellerMessage::class)->smsUrl($m),
             'styleUrl' => $base.'/my-style?brand=upthrift',
         ]);
     }
