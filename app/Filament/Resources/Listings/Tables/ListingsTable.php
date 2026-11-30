@@ -30,7 +30,9 @@ class ListingsTable
     {
         return $table
             ->defaultSort('score', 'desc')
-            ->modifyQueryUsing(fn (Builder $query) => $query->with('wishlistItem'))
+            ->modifyQueryUsing(fn (Builder $query, $livewire) => $query->with('wishlistItem')
+                // Contacted tab: open conversations first, newest message first; sold and passed ones last.
+                ->when(($livewire->activeTab ?? null) === 'contacted', fn (Builder $q) => $q->orderByRaw("status in ('sold', 'dismissed', 'bought')")->orderByDesc('contacted_at')))
             ->columns([
                 ImageColumn::make('image_url')
                     ->label('')
@@ -109,15 +111,21 @@ class ListingsTable
                     ->badge()
                     ->formatStateUsing(fn (string $state) => Listing::STATUSES[$state] ?? $state)
                     ->color(fn (string $state) => match ($state) {
-                        'interested' => 'warning', 'later' => 'info', 'bought' => 'success', 'dismissed', 'rejected' => 'gray', default => 'primary',
+                        'interested' => 'warning', 'later' => 'info', 'bought' => 'success', 'dismissed', 'rejected', 'sold' => 'gray', default => 'primary',
                     }),
+                TextColumn::make('contacted_at')->label('Messaged')->since()->sortable()
+                    ->visible(fn ($livewire) => ($livewire->activeTab ?? null) === 'contacted')
+                    ->description(fn (Listing $r) => collect([\App\Services\SellerMessage::prettyPhone($r->seller_phone), $r->seller_email])->filter()->implode(' · ') ?: null),
                 TextColumn::make('first_seen_at')->label('Found')->since()->sortable(),
             ])
             ->filters([
                 SelectFilter::make('status')
                     ->options(Listing::STATUSES)
                     ->multiple()
-                    ->default(['new', 'interested', 'later']),
+                    ->default(['new', 'interested', 'later'])
+                    // The Contacted tab shows every status (sold ones too), so this filter steps aside there.
+                    ->query(fn (Builder $query, array $data, $livewire) => (($livewire->activeTab ?? null) === 'contacted' || empty($data['values']))
+                        ? $query : $query->whereIn('status', $data['values'])),
                 SelectFilter::make('wishlist_item_id')
                     ->label('Looking for')
                     ->options(fn () => WishlistItem::orderBy('priority')->pluck('name', 'id'))
@@ -125,10 +133,9 @@ class ListingsTable
                 TernaryFilter::make('good')
                     ->label('Good matches only')
                     ->default(true)
-                    ->queries(
-                        true: fn (Builder $query) => $query->where('score', '>=', config('sparkhouse.alert_score') - 2),
-                        false: fn (Builder $query) => $query,
-                    ),
+                    // Not on the Contacted tab: a seller you're talking to shows whatever the score.
+                    ->query(fn (Builder $query, array $data, $livewire) => (($livewire->activeTab ?? null) !== 'contacted' && ($data['value'] ?? null))
+                        ? $query->where('score', '>=', config('sparkhouse.alert_score') - 2) : $query),
             ])
             ->recordActions([
                 Action::make('decline')
@@ -170,6 +177,23 @@ class ListingsTable
                         ->action(function (Listing $r) {
                             $r->update(['status' => 'interested', 'decided_at' => now()]);
                             app(PreferenceLearner::class)->record($r, 'keep');
+                        }),
+                    Action::make('contacted')
+                        ->label('I messaged them')
+                        ->icon('heroicon-m-chat-bubble-left-right')
+                        ->visible(fn (Listing $r) => ! $r->contacted_at && ! in_array($r->status, ['sold', 'bought'], true))
+                        ->action(function (Listing $r) {
+                            $r->update(['contacted_at' => now()] + (in_array($r->status, ['new', 'rejected'], true) ? ['status' => 'interested', 'decided_at' => now()] : []));
+                            Notification::make()->title('Added to Contacted')->success()->send();
+                        }),
+                    Action::make('sold')
+                        ->label('Sold / gone')
+                        ->icon('heroicon-m-no-symbol')
+                        ->color('gray')
+                        ->visible(fn (Listing $r) => ! in_array($r->status, ['sold', 'bought'], true))
+                        ->action(function (Listing $r) {
+                            $r->update(['status' => 'sold', 'decided_at' => $r->decided_at ?? now()]);
+                            Notification::make()->title('Marked sold')->body($r->title)->send();
                         }),
                     Action::make('bought')
                         ->label('Bought it')

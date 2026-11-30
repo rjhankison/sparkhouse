@@ -18,6 +18,7 @@ class Listing extends Model
         'later' => 'Later (need info)',
         'dismissed' => 'Dismissed',
         'bought' => 'Bought',
+        'sold' => 'Sold / gone',
         'rejected' => 'Filtered out',
     ];
 

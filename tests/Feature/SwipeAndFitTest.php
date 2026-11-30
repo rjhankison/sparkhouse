@@ -78,6 +78,24 @@ class SwipeAndFitTest extends TestCase
         \Illuminate\Support\Facades\Http::assertSentCount(1);
     }
 
+    public function test_contacted_tab_lists_messaged_sellers_and_marks_sold(): void
+    {
+        $a = $this->listing('sofa', 'Beautiful Sectional Couch', ['status' => 'interested', 'contacted_at' => now()->subHour(), 'seller_phone' => '+16088864598']);
+        $b = $this->listing('sofa', 'Gray sofa', ['status' => 'interested']);
+        $c = $this->listing('sofa', 'Low score couch', ['status' => 'later', 'score' => 1, 'contacted_at' => now()]);
+
+        $page = Livewire::test(\App\Filament\Resources\Listings\Pages\ListListings::class)->set('activeTab', 'contacted')
+            ->assertCanSeeTableRecords([$a, $c])->assertCanNotSeeTableRecords([$b])->assertSee('(608) 886-4598');
+        Livewire::test(\App\Filament\Resources\Listings\Pages\ListListings::class)->callTableAction('contacted', $b);
+        $page = Livewire::test(\App\Filament\Resources\Listings\Pages\ListListings::class)->set('activeTab', 'contacted')->assertCanSeeTableRecords([$b, $c, $a], inOrder: true);
+        $this->assertNotNull($b->fresh()->contacted_at);
+
+        // Sold ones stay in Contacted (at the bottom) but leave the Matches list.
+        $page->callTableAction('sold', $a)->assertCanSeeTableRecords([$a]);
+        $this->assertSame('sold', $a->fresh()->status);
+        Livewire::test(\App\Filament\Resources\Listings\Pages\ListListings::class)->assertCanNotSeeTableRecords([$a])->assertCanSeeTableRecords([$b]);
+    }
+
     public function test_keeping_opens_the_contact_the_seller_sheet(): void
     {
         $l = $this->listing('sofa', 'Rust tweed sectional', ['body' => 'Great shape. Call or text 608-555-0142.']);
