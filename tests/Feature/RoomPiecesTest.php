@@ -47,6 +47,27 @@ class RoomPiecesTest extends TestCase
         $this->assertSame('Laundry', Piece::where('code', 'LA.1')->first()->room->name);
     }
 
+    public function test_codes_the_kids_choose_are_on_hold_and_pause_their_searches(): void
+    {
+        $b2 = Room::where('name', 'Bedroom #2')->first();
+        $dresser = Piece::where('code', 'B2.2')->first();
+        $this->assertTrue($dresser->onHold());
+        $this->assertSame('Kids choose', $dresser->holdLabel());
+        $this->assertFalse($dresser->stillNeeded());
+        $this->assertTrue(Piece::where('code', 'B2.1')->first()->stillNeeded()); // the bunk is still on
+        $this->assertFalse($this->item('kids-dresser')->fresh()->active); // only shops for B2.2
+        $this->assertTrue($this->item('toy-storage')->fresh()->active); // Bedroom #3's B3.6 still needs it
+        $this->assertTrue($this->item('bunk-bed')->fresh()->active);
+
+        $this->get(RoomResource::getUrl('view', ['record' => $b2]))->assertOk()->assertSee('Kids choose');
+        $link = \App\Models\ShareLink::create(['room_id' => $b2->id, 'label' => 'Sister']);
+        $this->get('/share/'.$link->token)->assertOk()->assertSee('Kids choose')->assertSee('The kids are choosing this one');
+
+        // Rich can still pick one himself: then it's selected, not on hold.
+        $dresser->setStatus('selected');
+        $this->assertFalse($dresser->fresh()->onHold());
+    }
+
     public function test_pieces_merge_parts_and_keep_plan_order(): void
     {
         $gr1 = Piece::where('code', 'GR.1')->first();

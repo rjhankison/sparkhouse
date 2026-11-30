@@ -23,10 +23,44 @@ class Piece extends Model
         return ['parts' => 'array', 'status_at' => 'datetime', 'selected_photos' => 'array'];
     }
 
-    /** Still to find: not selected, not dropped, and not something Rich already has. */
+    /** Still to find: not selected, not dropped, not on hold, and not something Rich already has. */
     public function stillNeeded(): bool
     {
-        return ($this->status ?? 'needed') === 'needed' && ! $this->haveIt();
+        return ($this->status ?? 'needed') === 'needed' && ! $this->onHold() && ! $this->haveIt();
+    }
+
+    /** On hold in the design book (the kids pick their own theme), unless Rich already chose one. */
+    public function onHold(): bool
+    {
+        return filled($this->deferred) && ($this->status ?? 'needed') === 'needed';
+    }
+
+    /** "Kids choose (theme and decor on hold)" => "Kids choose" */
+    public function holdLabel(): ?string
+    {
+        return $this->onHold() ? trim(Str::before($this->deferred, ' (')) : null;
+    }
+
+    /** Detail after the label: "theme and decor on hold". */
+    public function holdNote(): ?string
+    {
+        return $this->onHold() && str_contains($this->deferred, '(') ? trim(Str::between($this->deferred, '(', ')')) : null;
+    }
+
+    /**
+     * A wishlist item keeps searching while any code it shops for is still needed and not on hold.
+     * Items Rich bought stay as they are.
+     */
+    public static function syncItemActive(WishlistItem $item): void
+    {
+        $item->loadMissing('pieces');
+        if ($item->bought_at !== null || $item->pieces->isEmpty()) {
+            return;
+        }
+        $open = $item->pieces->contains(fn (self $p) => ($p->status ?? 'needed') === 'needed' && blank($p->deferred));
+        if ($item->active !== $open) {
+            $item->update(['active' => $open]);
+        }
     }
 
     /**
@@ -43,10 +77,7 @@ class Piece extends Model
             'selected_price' => null, 'selected_photos' => null, 'selected_note' => null,
         ]));
         foreach ($this->wishlistItems()->with('pieces')->get() as $item) {
-            $open = $item->pieces->contains(fn (self $p) => ($p->status ?? 'needed') === 'needed');
-            if ($item->bought_at === null && $item->active !== $open) {
-                $item->update(['active' => $open]);
-            }
+            self::syncItemActive($item);
         }
     }
 

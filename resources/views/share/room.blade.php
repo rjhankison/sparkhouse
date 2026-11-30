@@ -101,7 +101,7 @@
     <div class="counter" aria-live="polite"><strong>{{ $needed }}</strong> of {{ $pieces->count() }} pieces still needed in {{ \App\Support\PlanRooms::the($room->name) }}</div>
     @include('partials.selected-furniture', ['selected' => $pieces->filter(fn ($p) => $p->status === 'selected'), 'attr' => 'data-lb', 'edit' => false])
     <nav class="chips" aria-label="Pieces">
-        @foreach ($pieces as $p)<a href="#{{ \App\Models\Piece::anchor($p->code) }}" class="{{ $p->stillNeeded() ? '' : 'done' }}">{{ $p->stillNeeded() ? '' : '✓ ' }}{{ $p->code }}</a>@endforeach
+        @foreach ($pieces as $p)<a href="#{{ \App\Models\Piece::anchor($p->code) }}" class="{{ $p->stillNeeded() ? '' : 'done' }}">{{ $p->onHold() ? '' : ($p->stillNeeded() ? '' : '✓ ') }}{{ $p->code }}</a>@endforeach
     </nav>
 
     @foreach ($pieces as $p)
@@ -111,7 +111,7 @@
         <section class="piece {{ $p->stillNeeded() ? '' : 'done' }}" id="{{ \App\Models\Piece::anchor($p->code) }}">
             <div>
                 <span class="code">{{ $p->code }}</span>
-                @if ($p->status === 'selected')<span class="badge">✓ Found</span>@elseif ($p->status === 'not_needed')<span class="badge muted-badge">Not needed</span>@elseif ($p->haveIt())<span class="badge">Already have one</span>@endif
+                @if ($p->status === 'selected')<span class="badge">✓ Found</span>@elseif ($p->status === 'not_needed')<span class="badge muted-badge">Not needed</span>@elseif ($p->onHold())<span class="badge muted-badge">{{ $p->holdLabel() }}</span>@elseif ($p->haveIt())<span class="badge">Already have one</span>@endif
                 <h2>{{ $p->name }}</h2>
             </div>
             @if ($p->parts)
@@ -136,7 +136,7 @@
                 <p class="muted">Examples of the look coming soon.</p>
             @endif
             @if (! $p->stillNeeded())
-                <p class="muted">{{ $p->status === 'selected' ? 'Rich already found this one. Thank you!' : ($p->status === 'not_needed' ? 'Not needed anymore.' : 'Already covered.') }}</p>
+                <p class="muted">{{ $p->status === 'selected' ? 'Rich already found this one. Thank you!' : ($p->status === 'not_needed' ? 'Not needed anymore.' : ($p->onHold() ? ($p->holdLabel() === 'Kids choose' ? 'The kids are choosing this one themselves, so no need to look yet.' : 'On hold for now, so no need to look yet.') : 'Already covered.')) }}</p>
             @else
                 <details class="find">
                     <summary>I found one</summary>

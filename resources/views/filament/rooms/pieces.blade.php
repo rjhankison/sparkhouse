@@ -35,7 +35,7 @@
     @else
         <nav class="shp-chips" aria-label="Codes in this room">
             @foreach ($pieces as $p)
-                <a href="#{{ \App\Models\Piece::anchor($p->code) }}" class="shp-chip {{ $p->stillNeeded() ? '' : 'own' }}">{{ $p->stillNeeded() ? '' : '✓ ' }}{{ $p->code }}</a>
+                <a href="#{{ \App\Models\Piece::anchor($p->code) }}" class="shp-chip {{ $p->stillNeeded() ? '' : 'own' }}">{{ $p->onHold() ? '◷ ' : ($p->stillNeeded() ? '' : '✓ ') }}{{ $p->code }}</a>
             @endforeach
         </nav>
     @endif
@@ -70,6 +70,7 @@
                     @if ($p->note)<p class="shp-note">{{ Dim::rewrite($p->note) }}</p>@endif
                     <p class="shp-tags">
                         @if ($p->budget)<span class="shp-badge">Budget up to ${{ $p->budget }}</span>@elseif ($items->firstWhere('max_price'))<span class="shp-badge">Budget up to ${{ $items->firstWhere('max_price')->max_price }}</span>@endif
+                        @if ($p->onHold())<span class="shp-badge hold">{{ $p->holdLabel() }}{{ $p->holdNote() ? ' · '.$p->holdNote() : '' }}</span>@endif
                         @if ($items->isEmpty())<span class="shp-badge {{ $p->haveIt() ? 'ok' : '' }}">{{ $p->haveIt() ? 'You have one' : 'Optional · not on the wishlist' }}</span>@endif
                     </p>
                 </div>
@@ -199,6 +200,7 @@
     .shp-counter { font-size: .95rem; }
     .shp-counter strong { font-size: 1.15rem; color: #1d6b52; }
     .shp-piece.done > :not(.shp-status) { opacity: .55; }
+    .shp-badge.hold { background: rgb(200 150 62 / .2); color: rgb(146 94 20); }
     .shp-status { display: flex; gap: .3rem; flex-wrap: wrap; }
     .shp-status button { font-size: .75rem; font-weight: 600; padding: .25rem .65rem; border-radius: 999px; border: 1px solid rgb(120 113 108 / .35); }
     .shp-status button.on { background: rgb(120 113 108 / .2); }

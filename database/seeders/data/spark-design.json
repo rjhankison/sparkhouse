@@ -1007,24 +1007,13 @@
    "width_in": 138,
    "depth_in": 120,
    "dims": "11'6\" x 10'",
-   "intent": "Kids' room. Basecamp: exciting, theirs, sleeps both + you on top",
+   "intent": "Kids' room. The bunk sleeps both kids, with you on top. Theme and decor: the kids choose",
    "palette": [
     "iron",
     "ochre",
     "olive",
     "barnwood"
    ],
-   "theme": {
-    "name": "Basecamp",
-    "guess": true,
-    "ideas": [
-     "Black steel bunk like a camp cabin, with canvas fort curtain on the bottom bunk",
-     "Glow stars on the ceiling over the top bunk",
-     "Removable mountain or topo-map wall decal behind the bunk",
-     "Clip-on headlamp-style reading light per bunk",
-     "Ochre and olive bedding, a pennant with each kid's name"
-    ]
-   },
    "openings": [
     {
      "type": "door",
@@ -1078,6 +1067,7 @@
      "wishlist_id": "kids-dresser",
      "thrift_budget_usd": 120,
      "look_for": "solid wood 6-drawer or metal locker, anti-tip strap",
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B2.2"
     },
     {
@@ -1091,6 +1081,7 @@
      "size": "2'6\" (30\") x 15\"",
      "wishlist_id": "toy-storage",
      "thrift_budget_usd": 50,
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B2.3"
     },
     {
@@ -1103,6 +1094,7 @@
      "kind": "rug",
      "size": "4' round",
      "shape": "circle",
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B2.4"
     }
    ],
@@ -1979,6 +1971,39 @@
    "image_url": "https://i.pinimg.com/736x/a2/dd/30/a2dd307060eeefa621dcdab718f90e49.jpg",
    "source_url": "https://www.pinterest.com/ideas/sectional-with-console-table-behind/898612849607/",
    "why": "Narrow console behind the sofa with baskets underneath"
+  },
+  {
+   "id": "b2-1-ex1",
+   "code": "B2.1",
+   "room_id": "kids",
+   "room": "Bedroom #2",
+   "item_id": "bunk",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/b8/12/37/b81237a20c920f07a1cd0951d84a2d66.jpg",
+   "source_url": "https://www.pinterest.com/ideas/full-size-bunk-beds/906353376236/",
+   "why": "Chunky full-over-full with posts and rails heavy enough for an adult up top"
+  },
+  {
+   "id": "b2-1-ex2",
+   "code": "B2.1",
+   "room_id": "kids",
+   "room": "Bedroom #2",
+   "item_id": "bunk",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/6d/3f/ef/6d3fef5e26b2d1ff9ecec042fed7d04e.jpg",
+   "source_url": "https://www.pinterest.com/bunkbedstogo/metal-bunk-beds/",
+   "why": "Simple black steel bunk: fits the warm-industrial look, easy to find used"
+  },
+  {
+   "id": "b2-1-ex3",
+   "code": "B2.1",
+   "room_id": "kids",
+   "room": "Bedroom #2",
+   "item_id": "bunk",
+   "source": "pinterest",
+   "image_url": "https://i.pinimg.com/736x/9b/1e/17/9b1e17b7ae68219d5170cfa8aae1fa37.jpg",
+   "source_url": "https://www.pinterest.com/ideas/full-size-bunk-beds/906353376236/",
+   "why": "Solid timber full-over-full with a straight ladder and shelf rail"
   }
  ]
 }

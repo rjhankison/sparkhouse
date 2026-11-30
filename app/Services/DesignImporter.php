@@ -146,6 +146,7 @@ class DesignImporter
         $slugs = WishlistItem::pluck('id', 'slug');
         $order = collect(array_keys($byCode))->sortBy(fn ($c) => (array_search($byCode[$c]['room'], array_values(self::ROOM_MAP), true) ?: 0).'-'.Piece::sortKey($c))->values()->flip();
 
+        $holdChanged = [];
         foreach ($byCode as $code => $g) {
             $items = $g['items'];
             $main = collect($items)->first(fn ($i) => ! empty($i['look_for'])) ?? $items[0];
@@ -158,7 +159,11 @@ class DesignImporter
                 'look_for' => $main['look_for'] ?? null, 'budget' => $main['thrift_budget_usd'] ?? null,
                 'note' => collect($items)->pluck('note')->filter()->unique()->implode(' ') ?: ($main['location_note'] ?? null),
                 'sort' => $order[$code],
+                'deferred' => collect($items)->pluck('deferred')->filter()->first(),
             ]);
+            if ($piece->wasChanged('deferred') || ($piece->wasRecentlyCreated && $piece->deferred)) {
+                $holdChanged[] = $piece->id;
+            }
             $ids = collect($items)->pluck('wishlist_id')->filter()
                 ->merge(collect($seedCodes)->filter(fn ($codes) => in_array($code, $codes, true))->keys())
                 ->unique()->map(fn ($slug) => $slugs[$slug] ?? null)->filter()->values();
@@ -166,6 +171,8 @@ class DesignImporter
             $piece->wishlistItems()->syncWithoutDetaching($ids->mapWithKeys(fn ($id) => [$id => ['from_design' => true]])->all());
         }
         Piece::whereNotIn('code', array_keys($byCode))->delete();
+        // Codes put on hold (or back) pause or resume the searches that only shop for them.
+        WishlistItem::whereHas('pieces', fn ($q) => $q->whereIn('pieces.id', $holdChanged))->get()->each(fn ($i) => Piece::syncItemActive($i));
         WishlistExample::whereNull('piece_id')->whereNotNull('code')->get()->each->save();
 
         return count($byCode);
