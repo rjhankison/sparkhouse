@@ -56,7 +56,10 @@ class RoomPiecesTest extends TestCase
         $this->assertFalse($dresser->stillNeeded());
         $this->assertTrue(Piece::where('code', 'B2.1')->first()->stillNeeded()); // the bunk is still on
         $this->assertFalse($this->item('kids-dresser')->fresh()->active); // only shops for B2.2
-        $this->assertTrue($this->item('toy-storage')->fresh()->active); // Bedroom #3's B3.6 still needs it
+        $this->assertFalse($this->item('toy-storage')->fresh()->active); // B2.3 and B3.6 are both the kids' call
+        $this->assertFalse($this->item('kids-desk')->fresh()->active);
+        $this->assertTrue(Piece::where('code', 'B3.6')->first()->onHold());
+        $this->assertFalse(Piece::where('code', 'B3.5')->first()->onHold());
         $this->assertTrue($this->item('bunk-bed')->fresh()->active);
 
         $this->get(RoomResource::getUrl('view', ['record' => $b2]))->assertOk()->assertSee('Kids choose');

@@ -1110,7 +1110,7 @@
    "width_in": 133,
    "depth_in": 120,
    "dims": "11'1\" x 10'",
-   "intent": "Flex room: reading, homework and sleepovers",
+   "intent": "Kids choose the theme and furniture; on hold for now",
    "palette": [
     "barnwood",
     "iron",
@@ -1153,6 +1153,7 @@
      "wishlist_id": "guest-bed",
      "thrift_budget_usd": 150,
      "look_for": "iron or steel daybed with trundle",
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B3.1"
     },
     {
@@ -1164,6 +1165,7 @@
      "d": 76,
      "kind": "zone",
      "dashed": true,
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B3.2"
     },
     {
@@ -1178,6 +1180,7 @@
      "wishlist_id": "kids-desk",
      "thrift_budget_usd": 60,
      "look_for": "steel hairpin or pipe legs, wood top",
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B3.3"
     },
     {
@@ -1189,6 +1192,7 @@
      "d": 17,
      "kind": "seat",
      "shape": "circle",
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B3.4"
     },
     {
@@ -1213,6 +1217,7 @@
      "kind": "storage",
      "size": "2'6\" (30\") x 15\"",
      "wishlist_id": "toy-storage",
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B3.6"
     },
     {
@@ -1225,6 +1230,7 @@
      "kind": "seat",
      "size": "24\"",
      "shape": "circle",
+     "deferred": "Kids choose (theme and decor on hold)",
      "code": "B3.7"
     }
    ],
